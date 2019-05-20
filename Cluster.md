@@ -1,1 +1,13 @@
-plop
+# Cluster
+
+## Presentation
+**Cluster** are objects representing a group of devices using **the same energy**. Devices using multiple energies need multiple clusters. The objective of cluster is to **favour self or local consumption**: during the supervision, a local resolution is performed in every cluster and only the difference between production and consumption is exchanged with outsiders. Note that if the device knows its clusters, the cluster doesn't know the devices it contains.
+
+## Attributes
+* `_name` is the name used as a root in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Catalog) entries.
+* `_nature` is an object nature which defines nature of the cluster.
+* `_is_grid` is a boolean indicating if the cluster is a grid (like the general electric grid). If this is the case, it means that this cluster has access to an infinite quantity of energy (compared to the needs of the modeled problem).
+* `_catalog` is the reference to the catalog.
+
+## Methods
+* `_register` attaches a catalog to the cluster.
