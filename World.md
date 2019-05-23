@@ -9,7 +9,7 @@ It has several important roles:
 
 ## Attributes
 
-### Time Management
+### [Time management](https://github.com/GAP4HS3/code-one/wiki/Time-management)
 * `timestep_value` represents the value of one step of simulation in hours.
 * `time_limit` is the latest step of the simulation
 
