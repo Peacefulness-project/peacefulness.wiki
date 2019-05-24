@@ -30,8 +30,6 @@ The second float, on the right, is the ID of the usage: once an usage has been s
 
 It gives the following curb:
 
-![](https://github.com/tgronier/fluffy-chainsaw/blob/master/plop.png)
-
 
 2) The list is dedicated to the energy consumption once the device has started. It contains the energy consumption and the priority. Priority is given here to allow the supervisor to interrupt the device during an usage. 
 As long as an usage is running, it is this list which is read and not the `user_profile` dictionary.
