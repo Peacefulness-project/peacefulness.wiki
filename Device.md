@@ -27,9 +27,11 @@ A device instance can represent a lone device or a group of device having the sa
 * `priority` designs the priority of a need. Priority goes from 0 to 1. When priority = 1, it means that the need of the device has to be fulfilled. When a device doesn't need anything, its priority is set to 0. However, a priority of 0 doesn't mean that a device doesn't ask anything (as its the quantity of energy asked or delivered which matters for that).
 
 For each nature in `_natures`, the following entries are created:
-* `asked_energy` is the quantity of energy of nature X which 
+* `X.asked_energy` is the quantity of energy of nature X which is asked by the device at the instant t
 
-* `proposed_energy`
+* `X.proposed_energy` is the quantity of energy of nature X which is proposed by the device at the instant t
+
+Note that the quantity asked/proposed for energy X can depends on the quantity asked/proposed for energy Y (cogeneration, e.g). 
 
 ## Methods
 * `_register_device` attaches a catalog to the device and create catalog entries relevant to all devices.
