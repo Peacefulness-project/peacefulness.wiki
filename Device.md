@@ -14,9 +14,9 @@ A device instance can represent a lone device or a group of device having the sa
 
 * `_natures` is a dictionary. Keys are [natures](https://github.com/GAP4HS3/code-one/wiki/Nature) objects and values are the [clusters](https://github.com/GAP4HS3/code-one/wiki/Cluster) related to them.
 
-* `_inputs` is a dictionary
+* `_inputs` is a dictionary, which, for each nature, gives the quantity of energy needed.
 
-* `_outputs` is a dictionary
+* `_outputs` is a dictionary, which, for each nature of energy, gives the quantity of energy proposed.
 
 * `_agent` is the [agent](https://github.com/GAP4HS3/code-one/wiki/Agent) which owns the device. Note that the agent doesn't know which devices are in its possession. 
 
@@ -42,4 +42,4 @@ Note that the quantity asked/proposed for energy X can depends on the quantity a
 
 * `_update` asks the device for their needs for the current moment of the simulation. It is user-defined, as, depending of the device, this function differs a lot. Moreover, it allows to use different methods for modeling 
 
-* `_react` 
+* `_react` is an user-defined method which updates the device according to the choices made by the supervision (if it has been completely served, partially served, not served at all or served over the nominal).
