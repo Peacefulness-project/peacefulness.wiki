@@ -9,5 +9,11 @@
 * `_is_grid` is a boolean indicating if the cluster is a grid (like the general electric grid). If this is the case, it means that this cluster has access to an infinite quantity of energy (compared to the needs of the modeled problem).
 * `_catalog` is the reference to the catalog.
 
+## Catalog entries
+
+* `X.energy_flux` is the quantity of energy exchanged by the cluster with its environment. It corresponds to the current time step
+
+* `X.money_flux` is the quantity of money exchanged by the cluster with its environment. It corresponds to the current time step
+
 ## Methods
 * `_register` attaches a catalog to the cluster.
