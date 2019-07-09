@@ -13,6 +13,31 @@ These json files are written in the same order that things are declared in the `
 Once written, the json files are put into an archive named "svg.tar" and deleted. The archive is in `Case_DATE/inputs` or `Case_DATE\inputs`.
 
 ## Load
+`Load` unpack the archive, and then, file by file, reconstruct the model following the same steps as a traditional main.
 
 ## Example of use
+### Creation of the world
 
+`name_world = "Disc World"`
+
+`world = World(name_world)  # creation`
+
+### Creation of a catalog
+
+`data = Catalog()  # creation`
+
+`world.set_catalog(data)  # registration`
+
+### Definition of the results directory
+
+`pathExport = "./Results"`
+
+`world.set_directory(pathExport)  # registration`
+
+### Loading
+
+`world.load("svg.tar")`
+
+### Start-up of the simulation
+
+`world.start()`
