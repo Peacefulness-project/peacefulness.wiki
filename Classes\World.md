@@ -40,10 +40,15 @@ It has several important roles:
 * `register_supervisor`  adds a [[supervisor]] to the supervisors dictionary.
 
 ### Initialization
+* `agent_generation` can be used to generate multiple agents with the same predefined set of devices. It allows to create a massive quantity of agents and devices with few lines of code. This method is destined to the simulation.
 * `check` verifies that the [[time parameters| time management]], the path to a [[results directory|results]] and one [[supervisor]] have been defined.
 * `start` is a method which will be probably be changed(or erased). It just call `check` and starts the supervisor.
 
 ### Dynamic behavior
 * `update_time` corresponds to the operations to be performed during each round before the [[supervision|supervisor]] step. Today, it consists only in incrementing both [[physical and simulation time| time management]].
+
+### Utility
+* `save` see [the dedicated page](https://github.com/GAP4HS3/code-one/wiki/save-load-system-(work-in-progress))
+* `load` see [the dedicated page](https://github.com/GAP4HS3/code-one/wiki/save-load-system-(work-in-progress))
 
 
