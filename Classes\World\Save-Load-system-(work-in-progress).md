@@ -1,4 +1,4 @@
-### Save/Load system
+### Save-Load system
 
 ## introduction
 `Save` and `load` are methods of world. They allow to re-use easily models used before.
