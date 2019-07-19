@@ -12,7 +12,7 @@
 
 * `_catalog` is the reference to the catalog.
 
-* `_parameters` is a list containing all the parameters the user can need for his own subclasses. The only purpose of this attribute is to allow user-defined subclasses of daemons to be exported easily.
+* `_parameters` is a list containing all the parameters the user can need for his own subclasses. The only purpose of this attribute is to allow user-defined subclasses of daemons to be exported easily for the [save/load](https://github.com/GAP4HS3/code-one/wiki/Classes%5CWorld%5CSave-Load-system-%28work-in-progress%29/_edit) system.
 
 ## Methods
 * `_register` attaches a catalog to the daemon and calls `_user_register`.
