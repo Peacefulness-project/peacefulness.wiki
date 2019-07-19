@@ -6,11 +6,11 @@
 ## Save
 `Save` gathers all data needed to reconstruct a world in several json files. The choice of JSON comes from 2 main points:
 - contrary to the XML, it allows to store tables;
-- the syntax is very similar to the one used in python (with lists and dictionaries).
+- the syntax is very similar to the one used in python (it is transparent for lists and dictionaries).
 
 These json files are written in the same order that things are declared in the `main`.
 
-Once written, the json files are put into an archive named "svg.tar" and deleted. The archive is in `Case_DATE/inputs` or `Case_DATE\inputs`.
+Once written, the json files are put into an archive named "save.tar" and deleted. The archive is in `Case_DATE/inputs` or `Case_DATE\inputs`.
 
 ## Load
 `Load` unpack the archive, and then, file by file, reconstruct the model following the same steps as a traditional main.
@@ -33,6 +33,9 @@ Once written, the json files are put into an archive named "svg.tar" and deleted
 `pathExport = "./Results"`
 
 `world.set_directory(pathExport)  # registration`
+
+### definition of a supervisor
+Pour le moment, le superviseur etant en stand-by, il est redefini a la main.
 
 ### Loading
 
