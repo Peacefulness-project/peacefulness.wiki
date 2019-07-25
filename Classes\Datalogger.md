@@ -6,7 +6,7 @@
 ## Attributes
 * `_name` is the name used in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Catalog) entries.
 * `_filename` is the name of the file where the data will be written.
-* `_period` is number of simulation turns between two activations of the datalogger. As an example, a period of 10 means that the datalogger will be activated only for turns 0, 10, 20, 30, etc..
+* `_period` is number of simulation turns between two activations of the datalogger. As an example, a period of 10 means that the datalogger will be activated only for turns 0, 10, 20, 30, etc...
 * `_sum` is a Boolean indicating if, in case the period > 1, numerical data between two exports has to be integrated.
 * `_list` contains the catalog entries that will be exported. `_list` is filled by the method `add`.
 * `_buffer` stores the data between two exports if the period > 1. It allows to get the min, the max and the mean between 2 activations.
