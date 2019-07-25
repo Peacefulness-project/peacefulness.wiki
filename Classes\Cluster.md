@@ -11,9 +11,9 @@
 
 ## Catalog entries
 
-* `X.energy_flux` is the quantity of energy exchanged by the cluster with its environment. It corresponds to the current time step
+* `name.energy_flux` is the quantity of energy exchanged by the cluster with its environment. It corresponds to the current time step
 
-* `X.money_flux` is the quantity of money exchanged by the cluster with its environment. It corresponds to the current time step
+* `name.money_flux` is the quantity of money exchanged by the cluster with its environment. It corresponds to the current time step
 
 ## Methods
 * `_register` attaches a catalog to the cluster.
