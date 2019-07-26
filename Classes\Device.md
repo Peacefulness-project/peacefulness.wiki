@@ -26,7 +26,7 @@ A device instance can represent a lone device or a group of device having the sa
 
 * `_usage_profile_name` is the keyword that represents the usage profile chosen(how much it consumes or how much time it lasts). This keyword must be one of the predefined user profiles in the file linked with `_filename`.
 
-* `_usage_profile`
+* `_usage_profile`is a list containing data related to the device itself. Its content depends on the subclass to which the device belongs: a computer or a TV will have only its consumption where a heating device will have its max power specified.
 
 * `_natures` is a dictionary. Keys are [natures](https://github.com/GAP4HS3/code-one/wiki/Nature) objects and values are the [clusters](https://github.com/GAP4HS3/code-one/wiki/Cluster) related to them.
 
@@ -43,7 +43,7 @@ For each nature in `_natures`, the following entries are created:
 
 * `name.name_of_the_energy.energy_accorded` is the quantity of energy for a specific nature which is delivered or accepted by the supervisor to the device at the current iteration.
 
-Note that the quantity asked/proposed for energy X can depends on the quantity asked/proposed for energy Y (cogeneration, e.g). Later, assigning a "main energy" for muli-energy devices is considered.
+Note that the quantity asked/proposed for energy X can depends on the quantity asked/proposed for energy Y (co-generation, e.g). Later, assigning a "main energy" for multi-energy devices is considered.
 
 ## Methods
 * `_register_device` attaches a catalog to the device and create catalog entries relevant to all devices.
@@ -52,6 +52,8 @@ Note that the quantity asked/proposed for energy X can depends on the quantity a
 
 * `_user_register` performs tasks which are specific to the needs of the user when it defines her device.
 
-* `_update` asks the device for their needs for the current moment of the simulation. It is user-defined, as, depending of the device, this function differs a lot. Moreover, it allows to use different methods for modeling 
+* `_update` asks the device for their needs for the current moment of the simulation. It is user-defined, as, depending of the device, this function can differ a lot.
 
-* `_react` is an user-defined method which updates the device according to the choices made by the supervision (if it has been completely served, partially served, not served at all or served over the nominal).
+* `_react` updates the device according to the choices made by the supervision. It performs operations common  to all devices (it just updates time now) and calls `_user_react` method which performs specific operations.
+
+* `_user_react` is an user-defined method which updates the device according to the choices made by the supervision (if it has been completely served, partially served, not served at all or served over the nominal).
