@@ -41,6 +41,6 @@ Pour le moment, le superviseur etant en stand-by, il est redefini a la main.
 
 `world.load("svg.tar")`
 
-### Start-up of the simulation
+### Beginning of the simulation
 
 `world.start()`
