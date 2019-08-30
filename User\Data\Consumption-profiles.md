@@ -11,12 +11,6 @@ These profiles are written on the same file (usr/DevicesProfiles/"NameOfTheDevic
 Then, during the definition of the device, you have to specify the name of each profile.
 
 ## User profile
-
-There are parameters in common for all devices:
-- period: the length of a typical period for the user in hours. Period MUST be a multiple of the time step you have chosen
-- offset: the delay between the beginning of a period and the beginning of the year (in hours)
-- start time variation: this number represents the random variation allowed on the starting time of the device
-
 ### Non-controllable devices
 Below, an example of an user profile:
 
@@ -80,7 +74,7 @@ The way the user profile is built for adjustable devices is the following:
 
 ## Usage profile
 ### Non-controllable devices
-Below, an example of an user profile:
+Below, an example of an usage profile:
 
     "residential_light": {
       "usage_profile": {"LVE": 0.1},
@@ -89,13 +83,21 @@ Below, an example of an user profile:
 
 
 ### Shiftable devices
-Below, an example of an user profile:
+Below, an example of an usage profile:
 
     "default": {
       "usage_profile": [[0.8, {"LVE": 0.5}, 1], [0.5, {"LVE": 0.4}, 1]],
       "consumption_variation": 0.1,
       "duration_variation": 0.1
-
     }
 
 ### Adjustable devices
+Below, an example of an usage profile:
+
+    "residential_heating": {
+      "usage_profile": [[0.5, {"Heat": [15, 18, 20]}], [2, {"Heat": [19, 20, 21]}]],
+      "consumption_variation": 0.1,
+      "coeff": 1
+    }
+
+
