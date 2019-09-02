@@ -24,6 +24,8 @@ Below, an example of an user profile:
       "duration_variation": 0.1
     }
 
+![](https://user-images.githubusercontent.com/45936732/64098772-ff4be400-cd67-11e9-9688-67fa0f0c5dc7.png)
+
 The way the user profile is built for non-controllable devices is the following:
 - the name of the profile, which is used then as an argument during the creation of a device (here, "default");
 - profile: profile is a list of different usages during a period. The first number for each utilization (here, 6.5 and 19) represents the moment in the period when the device is on. The second (here, 1 and 3) represents its duration (in hours);
@@ -43,6 +45,8 @@ Below, an example of an user profile:
 
       "start_time_variation": 0
     }
+
+![](https://user-images.githubusercontent.com/45936732/64098773-007d1100-cd68-11e9-8920-cc91f37494e8.png)
 
 The way the user profile is built for shiftable devices is the following:
 - the name of the profile, which is used then as an argument during the creation of a device (here, "default");
@@ -67,19 +71,24 @@ Below, an example of an user profile:
 
 The way the user profile is built for adjustable devices is the following:
 - the name of the profile, which is used then as an argument during the creation of a device (here, "default");
-- profile: profile is a list of different usages during a period.
-- period: the length of a typical period for the user in hours. Period MUST be a multiple of the time step you have chosen
-- offset: the delay between the beginning of a period and the beginning of the year (in hours)
-- start time variation: this number represents the random variation allowed on the starting time of the device
+- profile: profile is a list of different usages during a period. The number (here, 19) represents the time elapsed in hours since the beginning of the period;
+- period: the length of a typical period for the user in hours. Period MUST be a multiple of the time step you have chosen;
+- offset: the delay between the beginning of a period and the beginning of the year (in hours);
+- start time variation: this number represents the random variation allowed on the starting time of the device.
 
 ## Usage profile
 ### Non-controllable devices
 Below, an example of an usage profile:
 
     "residential_light": {
-      "usage_profile": {"LVE": 0.1},
+      "usage_profile": {"LVE": 0.05},
+
       "consumption_variation": 0.1
     },
+
+The way the usage profile is built for non-controllable devices is the following:
+- usage profile is a dictionary which gives the energy used (here "LVE") and the power needed (here, 0.05 kW);
+- consumption variation represents the random variation allowed on the consumption of the device.
 
 
 ### Shiftable devices
@@ -87,15 +96,20 @@ Below, an example of an usage profile:
 
     "default": {
       "usage_profile": [[0.8, {"LVE": 0.5}, 1], [0.5, {"LVE": 0.4}, 1]],
+
       "consumption_variation": 0.1,
       "duration_variation": 0.1
     }
+
+![](https://user-images.githubusercontent.com/45936732/64115140-223dbe80-cd8f-11e9-99b8-9a35f2e7607d.png)
+
 
 ### Adjustable devices
 Below, an example of an usage profile:
 
     "residential_heating": {
       "usage_profile": [[0.5, {"Heat": [15, 18, 20]}], [2, {"Heat": [19, 20, 21]}]],
+
       "consumption_variation": 0.1,
       "coeff": 1
     }
