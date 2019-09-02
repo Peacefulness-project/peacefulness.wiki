@@ -87,8 +87,8 @@ Below, an example of an usage profile:
     },
 
 The way the usage profile is built for non-controllable devices is the following:
-- usage profile is a dictionary which gives the energy used (here "LVE") and the power needed (here, 0.05 kW);
-- consumption variation represents the random variation allowed on the consumption of the device.
+- usage profile: this dictionary gives the energy used (here "LVE") and the **power** (not the **energy**) needed (here, 0.05 kW);
+- consumption variation: this number represents the random variation allowed on the consumption of the device.
 
 
 ### Shiftable devices
@@ -103,6 +103,10 @@ Below, an example of an usage profile:
 
 ![](https://user-images.githubusercontent.com/45936732/64115140-223dbe80-cd8f-11e9-99b8-9a35f2e7607d.png)
 
+The way the usage profile is built for non-controllable devices is the following:
+- usage profile: this dictionary details the energy consumption of a device for one usage. It allows to have different phases for one usage. The first number represents the duration of the phase (here 0.8 and 0.5 hours). The second number represents the energy consumed (here, the 2 "LVE"). Th third number represents the priority of the device (here, the two 1). If priority < 1, it means that the device can be interrupted;
+- consumption variation: this number represents the random variation allowed on the consumption of the device;
+- duration variation: this number represents the random variation allowed on the duration of the usage. It is defined as a percentage of the duration.
 
 ### Adjustable devices
 Below, an example of an usage profile:
