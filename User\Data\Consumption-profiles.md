@@ -74,7 +74,8 @@ The way the user profile is built for adjustable devices is the following:
 - profile: profile is a list of different usages during a period. The number (here, 19) represents the time elapsed in hours since the beginning of the period;
 - period: the length of a typical period for the user in hours. Period MUST be a multiple of the time step you have chosen;
 - offset: the delay between the beginning of a period and the beginning of the year (in hours);
-- start time variation: this number represents the random variation allowed on the starting time of the device.
+- start time variation: this number represents the random variation allowed on the starting time of the device;
+- duration variation: this number represents the random variation allowed on the duration of the usage. It is defined as a percentage of the duration.
 
 ## Usage profile
 ### Non-controllable devices
