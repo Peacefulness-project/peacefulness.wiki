@@ -11,12 +11,16 @@ PEACEFULNESS is a program designed to perform real-time management of energy gri
 Its main principle is its ability to act at the scale of devices, by two means: by delaying the beginning of devices(dishwashers, washing machines,...) or by modulating the power given to them (heating or HVAC). It is able to simulate different energies at the same time and to manage interactions between them. It will take into account the possibility to store energy.
 
 ## Main features
-PEACEFULNESS is able to simulate **multi-energy grids**, including **several thousands of consumers or producers** each with its **several devices** and its **own contracts**.   
+PEACEFULNESS is able to simulate **multi-energy grids**, including **several thousands of consumers or producers** each with its **several devices** and its **own contracts**.
 
 ## General philosophy
 
 
-## Examples
+## Example of study realized with PEACEFULNESS
+The following illustration
+![A simulation including electricity and district heating network](https://user-images.githubusercontent.com/45936732/74726311-879f4200-523f-11ea-8b80-07552b5b9790.png)
+
+## publications list ?
 
 ### Initialization
 In PEACEFULNESS, each case is equivalent to a ["world"](https://github.com/GAP4HS3/code-one/wiki/Classes%5CWorld), which is the object containing all others. During the initialization phase, the user has to add in a predefined order the different elements needed. There are three main kinds of elements:
