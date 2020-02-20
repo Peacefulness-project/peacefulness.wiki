@@ -14,6 +14,9 @@ Its main principle is its ability to act at the scale of devices, by two means: 
 PEACEFULNESS is able to simulate **multi-energy grids**, including **several thousands of consumers or producers** each with its **several devices** and its **own contracts**.
 
 ## General philosophy
+PEACEFULNESS is written in Python and is [object-oriented](https://en.wikipedia.org/wiki/Object-oriented_programming): it means that the main entities in relation (devices, consumers/producers, supervisors, etc) are modeled as separated classes, each class being defined by its attributes (its characteristics) and its methods (the actions it performs).
+That being said, some classes are just global frames in which 
+Let's take the example of a PV field: like all devices, a PV field has to inform the supervisor of the quantity of energy it produces. Unlike most devices, this quantity of energy has to be calculated
 
 
 ## Example of study realized with PEACEFULNESS
