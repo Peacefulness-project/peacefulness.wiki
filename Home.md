@@ -7,21 +7,25 @@ Contributors (alphabetical order): Dr E. Franquet, Dr S. Gibout, T. Gronier
 
 
 ## Presentation
-PEACEFULNESS is a program designed to perform real-time management of energy grids. It is based on a techno-economic approach.
-Its main principle is its ability to act at the scale of devices, by two means: by delaying the beginning of devices(dishwashers, washing machines,...) or by modulating the power given to them (heating or HVAC). It is able to simulate different energies at the same time and to manage interactions between them. It will take into account the possibility to store energy.
+PEACEFULNESS is a program designed to perform real-time management of energy grids. It is based on a techno-economic approach. Its main principle is its ability to act at the scale of devices, by two means: by delaying the beginning of devices(dishwashers, washing machines,...) or by modulating the power given to them (heating or HVAC). It is able to simulate different energies at the same time and to manage interactions between them. It will take into account the possibility to store energy.
 
 ## Main features
-PEACEFULNESS is able to simulate **multi-energy grids**, including **several thousands of consumers or producers** each with its **several devices** and its **own contracts**.
+PEACEFULNESS is able to simulate **multi-energy grids**, including **several thousands of consumers or producers** each with its **several devices** and its **own contracts**. Moreover, **different strategies of supervision** are available.
 
 ## General philosophy
 PEACEFULNESS is written in Python and is [object-oriented](https://en.wikipedia.org/wiki/Object-oriented_programming): it means that the main entities in relation (devices, consumers/producers, supervisors, etc) are modeled as separated classes, each class being defined by its attributes (its characteristics) and its methods (the actions it performs).
-That being said, some classes are just global frames in which 
-Let's take the example of a PV field: like all devices, a PV field has to inform the supervisor of the quantity of energy it produces. Unlike most devices, this quantity of energy has to be calculated
+That being said, some classes gather elements whose behaviors are very different. When it is the case, we create sub-classes: while being the same for the outside, 
+Let's take the example of a PV field: like all devices, a PV field has to inform the supervisor of the quantity of energy it produces. Meanwhile, the calculation of this quantity is specific to PV panels.
 
 
 ## Example of study realized with PEACEFULNESS
-The following illustration
+The following illustration is an example of a study realized with PEACEFULNESS. 
+
 ![A simulation including electricity and district heating network](https://user-images.githubusercontent.com/45936732/74726311-879f4200-523f-11ea-8b80-07552b5b9790.png)
+
+There, we considered **two grids**. On the one hand, the **district heating network** covers the needs of domestic heating and hot water and is alimented to thermal solar captors. On the other hand, the **electric local grid** is alimented by PV panels and is linked to the national electric grid and to the DHC via a heatpump.
+Theses grids are in charge of 2000 dwellings with the following characteristics:
+_TABLEAU_
 
 ## publications list ?
 
