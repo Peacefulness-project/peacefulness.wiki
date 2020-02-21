@@ -23,8 +23,10 @@ The following illustration is an example of a study realized with PEACEFULNESS.
 
 ![A simulation including electricity and district heating network](https://user-images.githubusercontent.com/45936732/74726311-879f4200-523f-11ea-8b80-07552b5b9790.png)
 
-There, we considered **two grids**. On the one hand, the **district heating network** covers the needs of domestic heating and hot water and is alimented to thermal solar captors. On the other hand, the **electric local grid** is alimented by PV panels and is linked to the national electric grid and to the DHC via a heatpump.
+There, we considered **two grids**. On the one hand, the **district heating network** covers the needs of domestic heating and hot water and is alimented by thermal solar captors. On the other hand, the **electric local grid** is alimented by PV panels and is linked to the national electric grid and to the DHC via a heatpump.
+
 Theses grids are in charge of 2000 dwellings with the following characteristics:
+
 _TABLEAU_
 
 ## publications list ?
