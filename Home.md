@@ -61,6 +61,8 @@ Here, we need two supervisors: one for the local electric grid and another one f
 
 Here, our electric supervisor is a "light autarky" one: it exchanges with the national electric grid only when it can't balance the grid. Then, it distributes energy by decreasing [emergency](missing_link). The supervisor of the district heating asks the electric grid as soon as something is missing, and distributes by decreasing emergency.
 
+### results
+Our simulation can export a wide range of data. The global self-consumption rate of the micro-grid; the average bill paid by dwellings for each month or the quantity of energy produced/consumed for each energy and for every timestep would be good candidates here.
 
 
 The code used to generate this example is detailed [here](https://github.com/GAP4HS3/code-one/wiki/Tutorial-to-create-a-case).
