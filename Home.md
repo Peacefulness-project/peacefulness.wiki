@@ -49,7 +49,7 @@ We considered **two grids**. On the one hand, the **district heating network** c
 The idea is that if we have an excess or default of electricty in our micro-grid, we still have the possibility access to the national electric grid. If there is a default of heating, the local electric grid can supply the district heating network using the heat pump. (If there is an excess of heating, we consider that it could be always be dissipated.)
 
 ### economic description
-We considered here that contracts among our dwellings vary: they can choose a classical contract, where the supervisor is obliged to serve them; a DLC contract, where the supervisor can report some consumptions; and a curtailment contract, where the supervisor has the possibility to directly prohibits the consumption. The repartition is detailed below:
+We considered here that **contracts among our dwellings vary**: they can choose a classical contract, where the supervisor is obliged to serve them; a DLC contract, where the supervisor can report some consumptions; and a curtailment contract, where the supervisor has the possibility to directly prohibits the consumption. The repartition is detailed below:
 
 _TABLEAU CONTRATS_
 
@@ -59,12 +59,14 @@ Concerning the renewable plants, we considered that our PV panels couldn't be cu
 ### supervision
 Here, we need two supervisors: one for the local electric grid and another one for the district heating. A supervisor has two main tasks: defining what quantities he wants to the grid, and at which price; distributing the energy among devices. 
 
-Here, our electric supervisor is a "light autarky" one: it exchanges with the national electric grid only when it can't balance the grid. Then, it distributes energy by decreasing [emergency](missing_link). The supervisor of the district heating asks the electric grid as soon as something is missing, and distributes by decreasing emergency.
+Here, our **electric supervisor** is a "**light autarky**" one: it exchanges with the national electric grid only when it can't balance the grid. Then, it **distributes energy by decreasing [emergency](missing_link)**.
+
+The **supervisor of the district heating** asks the electric grid **as soon as something is missing**, and **distributes by decreasing emergency**.
 
 ### results
-Our simulation can export a wide range of data. The global self-consumption rate of the micro-grid; the average bill paid by dwellings for each month or the quantity of energy produced/consumed for each energy and for every timestep would be good candidates here.
+Our simulation can export a wide range of data. The **global self-consumption rate** of the micro-grid; the average **bill paid by dwellings** for each month or the **quantity of energy produced/consumed** for each energy and for every timestep would be good candidates here.
 
 
-The code used to generate this example is detailed [here](https://github.com/GAP4HS3/code-one/wiki/Tutorial-to-create-a-case).
+The **code** used to generate this example is detailed [here](https://github.com/GAP4HS3/code-one/wiki/Tutorial-to-create-a-case).
 
 ## publications list ?
