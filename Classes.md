@@ -1,7 +1,7 @@
 # Classes
 
 ### Initialization
-In PEACEFULNESS, each case is equivalent to a ["world"](https://github.com/GAP4HS3/code-one/wiki/Classes%5CWorld), which is an object containing all others. **Supervisors, contracts and supervisors** are the core classes of PEACEFULNESS. When creating a case, the user has to create the objects in the following order:
+In PEACEFULNESS, each case is equivalent to a ["world"](https://github.com/GAP4HS3/code-one/wiki/Classes%5CWorld), which is an object containing all others. **Supervisors, contracts and devices** are the core classes of PEACEFULNESS. When creating a case, the user has to create the objects in the following order:
 * parameters: length of the run, time step, seed used for random generation.
 * [supervisors](https://github.com/GAP4HS3/code-one/wiki/Classes\Supervisor): object in charge of maintaining the energy balance of the system.
 * [natures](https://github.com/GAP4HS3/code-one/wiki/Classes%5CAgent): each nature corresponds to a kind of energy. Nature do not bear any physical constraints.
