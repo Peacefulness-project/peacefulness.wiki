@@ -24,7 +24,7 @@ Are scheduled:
 
 
 ## Code general philosophy
-PEACEFULNESS is written in Python and is [object-oriented](https://en.wikipedia.org/wiki/Object-oriented_programming): it means that the main entities in relation (devices, consumers/producers, supervisors, etc) are modeled as separated [classes](https://github.com/GAP4HS3/code-one/wiki/Classes/), each class being defined by its attributes (its characteristics) and its methods (the actions it performs).
+PEACEFULNESS is written in **Python** and is [object-oriented](https://en.wikipedia.org/wiki/Object-oriented_programming): it means that the main entities in relation (devices, consumers/producers, supervisors, etc) are modeled as separated [classes](https://github.com/GAP4HS3/code-one/wiki/Classes/), each class being defined by its attributes (its characteristics) and its methods (the actions it performs).
 
 That being said, some classes gather elements whose behaviors are very different: devices, supervisors, daemons, contracts and dataloggers. When it is the case, we create sub-classes: while being identical from the outside, their methods can vary greatly from one subclass to another. The advantage of such an organization is to facilitate the addition of new classes.
 
