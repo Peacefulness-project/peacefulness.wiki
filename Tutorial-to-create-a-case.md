@@ -1,6 +1,7 @@
 # Case Creation: a detailed example
 
 This page details the construction of a case by deconstructing a functional main. The example taken is the one described [on the main page](https://github.com/GAP4HS3/code-one/wiki#example-of-study-realized-with-peacefulness).
+This script must be place at the root of the project.
 
 ### imports
 
@@ -15,8 +16,8 @@ This page details the construction of a case by deconstructing a functional main
     from common.Datalogger import Datalogger
     import usr.UserDefinedClasses as User
 
-### creation of the world
-Creation of a [world](), to which all the other objects are attached.
+### creation of the [world](https://github.com/GAP4HS3/code-one/wiki/Classes%5CWorld)
+Creation of a world, to which all the other objects are attached.
 
     name_world = "disc_world"
     world = World(name_world)  # creation
@@ -24,7 +25,7 @@ Creation of a [world](), to which all the other objects are attached.
 ### Parameters
 Here, we have to choose a directory where results will be written.
 
-    pathExport = "results/disc_world"
+    pathExport = "Results/disc_world"
     world.set_directory(pathExport)  # registration
 
 Here, we choose the [random seed](https://en.wikipedia.org/wiki/Random_seed) used when generating random numbers is needed. The random seed can be a number or a string.
@@ -38,28 +39,32 @@ Last but not least, we have to set a temporal environment: the length of a time 
                    1,  # value of a time step (in hours)
                    24*365)  # number of time steps simulated
 
-### Creation of supervisor
-Here, we create the supervisors.
+### Creation of [supervisor](https://github.com/GAP4HS3/code-one/wiki/Classes%5CSupervisor)
+Here begins the real case construction. Basically, objects are first created then registered into world. All objects need an unique name (two objects of different classes can't have the same).
+
+we create the supervisors. In our case, we manage 2 energy grids: a district heating and a local electrical grid. Each of theses grids need a supervisor.
 
     # the electrical supervisor
-    description = "Always serves everybody, whatever it can cost to him."
+    description = "Calls the grid only if can't balance the grid"
     name_supervisor = "elec_supervisor"
     supervisor_elec = User.Supervisors.AlwaysSatisfied.AlwaysSatisfied(name_supervisor, description)
     world.register_supervisor(supervisor_elec)
 
     # the heat supervisor
-    description = "Always serves everybody, whatever it can cost to him."
+    description = "Always ask to buy energy when it needs something but can't sell."
     name_supervisor = "heat_supervisor"
     supervisor_heat = User.Supervisors.SubclusterHeatEmergency.SubclusterHeatEmergency(name_supervisor, description)
     world.register_supervisor(supervisor_heat)
 
-    # the supervisor grid, which always proposes an infinite quantity to sell and to buy
+Moreover, as the local electrical grid is connected to the national electrical grid, we need to create a supervisor representing this national electrical grid.
+
+    # the supervisor of the national electrical grid, which always proposes an infinite quantity to sell and to buy
     description = "this supervisor represents the ISO. Here, we consider that it has an infinite capacity to give or to accept energy"
     name_supervisor = "benevolent_operator"
     grid_supervisor = User.Supervisors.Grid.Grid(name_supervisor, description)
     world.register_supervisor(grid_supervisor)
 
-### Creation of natures
+### Creation of [natures](https://github.com/GAP4HS3/code-one/wiki/Classes%5CNature)
 
     nature_name = "LVE"
     nature_description = "Low Voltage Electricity"
@@ -71,7 +76,7 @@ Here, we create the supervisors.
     heat = Nature(nature_name, nature_description)  # creation of a nature
     world.register_nature(heat)  # registration
 
-### Creation of clusters
+### Creation of [clusters](https://github.com/GAP4HS3/code-one/wiki/Classes%5CCluster)
 
     # we create a first cluster who represents the national electrical grid
     cluster_name = "Enedis"
@@ -88,7 +93,7 @@ Here, we create the supervisors.
     cluster_heat = Cluster(cluster_name, heat, supervisor_heat, cluster_elec, 3.6, 2000)  # creation of a cluster
     world.register_cluster(cluster_heat)  # registration
 
-### Manual creation of contracts
+### Manual creation of [contracts](https://github.com/GAP4HS3/code-one/wiki/Classes%5CContract)
 
     BAU_elec = User.Contracts.TOUEgoistContract.TOUEgoistContract("BAU_elec", elec, {"selling_price": 0.1, "buying_price": 0.11})
     world.register_contract(BAU_elec)
@@ -99,7 +104,7 @@ Here, we create the supervisors.
     cooperative_contract_heat = User.Contracts.FlatCooperativeContract.FlatCooperativeContract("cooperative_contract_heat", heat, {"selling_price": 0.08, "buying_price": 0.1})
     world.register_contract(cooperative_contract_heat)
 
-### Manual creation of agents
+### Manual creation of [agents](https://github.com/GAP4HS3/code-one/wiki/Classes%5CAgent)
 
     PV_producer = Agent("PV_producer")  # creation of an agent
     world.register_agent(PV_producer)  # registration
@@ -114,7 +119,7 @@ Here, we create the supervisors.
     DHN_producer.set_contract(heat, cooperative_contract_heat)
 
 
-### Manual creation of devices
+### Manual creation of [devices](https://github.com/GAP4HS3/code-one/wiki/Classes%5CDevice)
 
     PV_field = User.Devices.NonControllableDevice.PV.PV("PV_field", BAU_elec, PV_producer, cluster_elec, "ECOS", "ECOS_field", {"surface": 2500})  # creation of a photovoltaic panel field
     world.register_device(PV_field)  # registration of a production device
@@ -125,7 +130,7 @@ Here, we create the supervisors.
     heat_production = User.Devices.NonControllableDevice.GenericProducer.GenericProducer("heat_production", cooperative_contract_heat, DHN_producer, cluster_heat, "ECOS", "ECOS")  # creation of a heat production unit
     world.register_device(heat_production)  # registration of a production device
 
-### Automated creation of agents, with their own contracts and devices
+### [Automated creation of agents](https://github.com/GAP4HS3/code-one/wiki/Agent-Generation), with their own contracts and devices
 
     # BAU contracts
     world.agent_generation(500, "usr/AgentTemplates/SFT2020/AgentSFT_1_BAU.json", [cluster_elec, cluster_heat])
@@ -142,7 +147,7 @@ Here, we create the supervisors.
     world.agent_generation(0, "usr/AgentTemplates/SFT2020/AgentSFT_2_curtailment.json", [cluster_elec, cluster_heat])
     world.agent_generation(0, "usr/AgentTemplates/SFT2020/AgentSFT_5_curtailment.json", [cluster_elec, cluster_heat])
 
-### Creation of daemons
+### Creation of [daemons](https://github.com/GAP4HS3/code-one/wiki/Classes%5CDaemon)
 
     # Price Managers
     # this daemons fix a price for a given nature of energy
@@ -178,10 +183,15 @@ Here, we create the supervisors.
     wind_daemon = User.Daemons.WindDaemon.WindDaemon("Pau")
     world.register_daemon(wind_daemon)  # registration
 
-### Creation of dataloggers
+### Creation of [dataloggers](https://github.com/GAP4HS3/code-one/wiki/Classes%5CDatalogger)
+Dataloggers are the objects in charge of exporting the results into files. For basic dataloggers, we create them first and then we add manually the keys we are interested in. Dataloggers need two additional information:
+* the name of the file where data will be exported
+* the period at which data will be exported. This period must be given in time steps.
+
+The following datalogger exports data related to the producers.
 
     # datalogger used to get back producer outputs
-    producer_datalogger = Datalogger("producer_datalogger", "ProducerBalances.txt")
+    producer_datalogger = Datalogger("producer_datalogger", "ProducerBalances.txt", 1)
     world.register_datalogger(producer_datalogger)  # registration
     
     producer_datalogger.add(f"{PV_producer.name}.LVE.energy_erased")
@@ -191,21 +201,24 @@ Here, we create the supervisors.
     producer_datalogger.add(f"{DHN_producer.name}.Heat.energy_sold")
     producer_datalogger.add(f"{WT_producer.name}.LVE.energy_sold")
 
+Then, there are also specialized dataloggers. The following export automatically balances related to clusters and natures. Such dataloggers correspond to subclasses defined manually.
+
     # datalogger for balances
-    # these dataloggers record the balances for each agent, contract, nature and  cluster
-    contract_balances = User.Dataloggers.Balances.ContractBalanceDatalogger()
+    # these dataloggers record the balances for nature and  cluster.
     cluster_balances = User.Dataloggers.Balances.ClusterBalanceDatalogger()
     nature_balances = User.Dataloggers.Balances.NatureBalanceDatalogger()
-    world.register_datalogger(contract_balances)  # registration
     world.register_datalogger(cluster_balances)  # registration
     world.register_datalogger(nature_balances)  # registration
-    
-    ECOS_agent_datalogger = User.Dataloggers.ECOSDatalogger.ECOSAgentDatalogger("month")
-    ECOS_cluster_datalogger = User.Dataloggers.ECOSDatalogger.ECOSClusterDatalogger()
-    global_values_datalogger = User.Dataloggers.ECOSDatalogger.GlobalValuesDatalogger()
-    world.register_datalogger(ECOS_agent_datalogger)  # registration
-    world.register_datalogger(ECOS_cluster_datalogger)  # registration
-    world.register_datalogger(global_values_datalogger)  # registration
 
-## Notes
-* two objects of different classes can't have the same name;
+### Optional step: save the case
+If you want, you can save the world you've created using the [save command](https://github.com/GAP4HS3/code-one/wiki/Save-Load-system). It is not functional yet.
+
+    world.save()  # saving the world
+
+### Starting the simulation
+Starting a simulation consists only in calling a method of world.
+
+    world.start()
+
+
+
