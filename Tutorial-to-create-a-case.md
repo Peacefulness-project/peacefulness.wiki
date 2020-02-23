@@ -6,8 +6,6 @@ This script must be place at the root of the project.
 ### imports
 
     from datetime import datetime
-    from time import process_time
-    from tools.Utilities import adapt_path
     from common.Core import World
     from common.Supervisor import Supervisor
     from common.Nature import Nature
@@ -45,9 +43,9 @@ Here begins the real case construction. Basically, objects are first created the
 we create the supervisors. In our case, we manage 2 energy grids: a district heating and a local electrical grid. Each of theses grids need a supervisor.
 
     # the electrical supervisor
-    description = "Calls the grid only if can't balance the grid"
+    description = "Calls the grid only if can't balance the grid alone"
     name_supervisor = "elec_supervisor"
-    supervisor_elec = User.Supervisors.AlwaysSatisfied.AlwaysSatisfied(name_supervisor, description)
+    supervisor_elec = User.Supervisors.LightAutarkyEmergency.LightAutarkyEmergency(name_supervisor, description)
     world.register_supervisor(supervisor_elec)
 
     # the heat supervisor
@@ -59,7 +57,7 @@ we create the supervisors. In our case, we manage 2 energy grids: a district hea
 Moreover, as the local electrical grid is connected to the national electrical grid, we need to create a supervisor representing this national electrical grid.
 
     # the supervisor of the national electrical grid, which always proposes an infinite quantity to sell and to buy
-    description = "this supervisor represents the ISO. Here, we consider that it has an infinite capacity to give or to accept energy"
+    description = "this supervisor represents the national electrical grid behavior. Here, we consider that it has an infinite capacity to give or to accept energy"
     name_supervisor = "benevolent_operator"
     grid_supervisor = User.Supervisors.Grid.Grid(name_supervisor, description)
     world.register_supervisor(grid_supervisor)
