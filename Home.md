@@ -69,4 +69,4 @@ Our simulation can export a wide range of data. The **global self-consumption ra
 
 The **code** used to generate this example is detailed [here](https://github.com/GAP4HS3/code-one/wiki/Tutorial-to-create-a-case).
 
-## publications list ?
+## publications and proceedings
