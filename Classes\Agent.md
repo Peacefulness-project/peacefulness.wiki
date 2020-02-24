@@ -26,6 +26,6 @@ If the agent is equipped with a temperature-related device, the following keys a
 
 ## Methods
 * `_register` attaches a catalog to the agent and creates the adequate keys in the catalog.
-* `make_balance` updates the balances made on nature.
+* `make_balance` updates the global balances made for each nature.
 * `reinitialize` resets the keys related to the agent, effort keys excepted.
 
