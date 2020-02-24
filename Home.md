@@ -16,6 +16,7 @@ It is able to simulate different energies at the same time and to manage interac
 ## Main features
 PEACEFULNESS is able to simulate **multi-energy grids**, including **several thousands of consumers or producers** each with its **several devices** and its **own contracts**. Moreover, **different strategies of supervision** are available.
 
+![Grid representation](https://user-images.githubusercontent.com/45936732/75159325-38ae4c80-5718-11ea-98f9-b57c86dd9d43.png)
 
 ### not added yet
 Are scheduled:
