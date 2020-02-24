@@ -13,7 +13,7 @@ Creating an agent requires the following information:
 * `_contract` is a dictionary containing the contract chosen for each energy nature. Contract are currently a keyword but it can change.
 * `_catalog` is the reference to the catalog.
 
-## Catalog entries
+## Catalog keys
 * `name.money_spent` is the dynamic value of money spent by the agent.
 * `name.money_earned` is the dynamic value of money earned by the agent.
 
