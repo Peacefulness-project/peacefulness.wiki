@@ -2,6 +2,9 @@
 
 This page details the construction of a case by deconstructing a functional main. The example taken is the one described [on the main page](https://github.com/GAP4HS3/code-one/wiki#example-of-study-realized-with-peacefulness).
 This script must be place at the root of the project.
+![general view of a case construction](https://user-images.githubusercontent.com/45936732/74725262-e06ddb00-523d-11ea-9659-92c7fa63ea02.png)
+
+
 
 ### imports
 
