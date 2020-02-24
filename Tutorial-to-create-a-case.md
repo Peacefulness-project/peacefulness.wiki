@@ -221,5 +221,5 @@ Starting a simulation consists only in calling a method of world.
 
     world.start()
 
-
+What happens during a round is explained [here](https://github.com/GAP4HS3/code-one/wiki/Progress-of-a-round)
 
