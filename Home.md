@@ -32,6 +32,8 @@ Let's take the example of a PV field: like all devices, a PV field has to inform
 
 Then, creating a case consists essentially in creating different elements of the different classes in a predefined-order.
 
+Details of what is happening during the resolution can be found [here](https://github.com/GAP4HS3/code-one/wiki/Progress-of-a-round).
+
 ## Example of a case
 The following drawing illutrates an example of a study realized with PEACEFULNESS. 
 
