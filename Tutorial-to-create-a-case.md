@@ -2,7 +2,7 @@
 
 This page details the construction of a case by deconstructing a functional main. The example taken is the one described [on the main page](https://github.com/GAP4HS3/code-one/wiki#example-of-study-realized-with-peacefulness).
 This script must be place at the root of the project.
-![general view of a case construction](https://user-images.githubusercontent.com/45936732/74725262-e06ddb00-523d-11ea-9659-92c7fa63ea02.png)
+![Global view of construction of a case](https://user-images.githubusercontent.com/45936732/75157268-11ee1700-5714-11ea-900b-f00f0f70e942.png)
 
 
 
