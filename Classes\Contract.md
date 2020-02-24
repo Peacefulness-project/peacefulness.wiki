@@ -30,8 +30,12 @@ Creating a contract requires the following information:
 
 
 ## Methods
-* ``
-* ``
-* ``
-* ``
-* ``
+* `_register`
+* `_user_register`
+* `reinitialize`
+* `_billing`
+* `_billing_buying`
+* `_billing_selling`
+* `_user_billing`
+* `effort_modification`
+* `quantity_modification`
