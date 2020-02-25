@@ -43,7 +43,7 @@ Last but not least, we have to set a temporal environment: the length of a time 
 ### Creation of [supervisor](https://github.com/GAP4HS3/code-one/wiki/Classes%5CSupervisor)
 Here begins the real case construction. Basically, objects are first created then registered into world. All objects need an unique name (two objects of different classes can't have the same).
 
-we create the supervisors. In our case, we manage 2 energy grids: a district heating and a local electrical grid. Each of theses grids need a supervisor.
+First, we create the supervisors. In our case, we manage 2 energy grids: a district heating and a local electrical grid. Each of theses grids need a supervisor.
 
     # the electrical supervisor
     description = "Calls the grid only if can't balance the grid alone"
@@ -66,6 +66,7 @@ Moreover, as the local electrical grid is connected to the national electrical g
     world.register_supervisor(grid_supervisor)
 
 ### Creation of [natures](https://github.com/GAP4HS3/code-one/wiki/Classes%5CNature)
+Here, two natures of energy are instantiated: one for energy and another one for heat.
 
     nature_name = "LVE"
     nature_description = "Low Voltage Electricity"
@@ -78,16 +79,30 @@ Moreover, as the local electrical grid is connected to the national electrical g
     world.register_nature(heat)  # registration
 
 ### Creation of [clusters](https://github.com/GAP4HS3/code-one/wiki/Classes%5CCluster)
+Just like for the supervisors, where a false supervisor was needed to represent the national electric grid, we need to create a cluster representing it. Consequently, we have to create 3 different clusters.
+
+
+Note that the order of definition is important: a cluster must choose its superior cluster (if it wants one) during its definition. Therefore, the superior has to be created before. Here the order is the following:
+* national electrical grid
+* local electrical grid, managed by the national electrical grid
+* the district heating network, managed by the local electrical grid (via the heatpump)
+
+
+The national electrical gird cluster has no superior.
 
     # we create a first cluster who represents the national electrical grid
     cluster_name = "Enedis"
     cluster_grid = Cluster(cluster_name, elec, grid_supervisor)
     world.register_cluster(cluster_grid)  # registration
 
+The local electrical grid cluster has a supervisor, who is the national electrical grid. Meanwhile, it doesn't indicate nor the efficiency with which it exchanges with it nor the maximal power of the connection between them. By default, the value of efficiency is 1 (no loss or gain) and the maximal power is the infinite (we can exchange as much energy as we want).
+
     # here we create a second one put under the orders of the first
     cluster_name = "general_cluster"
-    cluster_elec = Cluster(cluster_name, elec, supervisor_elec, cluster_grid, 1, 100000)  # creation of a cluster
+    cluster_elec = Cluster(cluster_name, elec, supervisor_elec, cluster_grid)  # creation of a cluster
     world.register_cluster(cluster_elec)  # registration
+
+The district heating network  has a supervisor, who is the local electrical grid. There, as the connection is made with a heatpump, we need a value for the efficiency ( 1 kWh elec = 3.6 kWh heat) and a maximum power (2 MW).
 
     # here we create another cluster dedicated to heat, under the order of the local electrical grid
     cluster_name = "Local_DHN"
@@ -133,20 +148,21 @@ Moreover, as the local electrical grid is connected to the national electrical g
 
 ### [Automated creation of agents](https://github.com/GAP4HS3/code-one/wiki/Agent-Generation), with their own contracts and devices
 
-    # BAU contracts
-    world.agent_generation(500, "usr/AgentTemplates/SFT2020/AgentSFT_1_BAU.json", [cluster_elec, cluster_heat])
-    world.agent_generation(1000, "usr/AgentTemplates/SFT2020/AgentSFT_2_BAU.json", [cluster_elec, cluster_heat])
-    world.agent_generation(500, "usr/AgentTemplates/SFT2020/AgentSFT_5_BAU.json", [cluster_elec, cluster_heat])
-    
-    # DLC contracts
-    world.agent_generation(0, "usr/AgentTemplates/SFT2020/AgentSFT_1_DLC.json", [cluster_elec, cluster_heat])
-    world.agent_generation(0, "usr/AgentTemplates/SFT2020/AgentSFT_2_DLC.json", [cluster_elec, cluster_heat])
-    world.agent_generation(0, "usr/AgentTemplates/SFT2020/AgentSFT_5_DLC.json", [cluster_elec, cluster_heat])
-    
-    # Curtailment contracts
-    world.agent_generation(0, "usr/AgentTemplates/SFT2020/AgentSFT_1_curtailment.json", [cluster_elec, cluster_heat])
-    world.agent_generation(0, "usr/AgentTemplates/SFT2020/AgentSFT_2_curtailment.json", [cluster_elec, cluster_heat])
-    world.agent_generation(0, "usr/AgentTemplates/SFT2020/AgentSFT_5_curtailment.json", [cluster_elec, cluster_heat])
+# BAU contracts
+world.agent_generation(165, "usr/AgentTemplates/GitHubExample/AgentGitHub_1_BAU.json", [cluster_elec, cluster_heat])
+world.agent_generation(330, "usr/AgentTemplates/GitHubExample/AgentGitHub_2_BAU.json", [cluster_elec, cluster_heat])
+world.agent_generation(165, "usr/AgentTemplates/GitHubExample/AgentGitHub_5_BAU.json", [cluster_elec, cluster_heat])
+
+# DLC contracts
+world.agent_generation(200, "usr/AgentTemplates/GitHubExample/AgentGitHub_1_DLC.json", [cluster_elec, cluster_heat])
+world.agent_generation(400, "usr/AgentTemplates/GitHubExample/AgentGitHub_2_DLC.json", [cluster_elec, cluster_heat])
+world.agent_generation(200, "usr/AgentTemplates/GitHubExample/AgentGitHub_5_DLC.json", [cluster_elec, cluster_heat])
+
+# Curtailment contracts
+world.agent_generation(135, "usr/AgentTemplates/GitHubExample/AgentGitHub_1_curtailment.json", [cluster_elec, cluster_heat])
+world.agent_generation(270, "usr/AgentTemplates/GitHubExample/AgentGitHub_2_curtailment.json", [cluster_elec, cluster_heat])
+world.agent_generation(135, "usr/AgentTemplates/GitHubExample/AgentGitHub_5_curtailment.json", [cluster_elec, cluster_heat])
+
 
 ### Creation of [daemons](https://github.com/GAP4HS3/code-one/wiki/Classes%5CDaemon)
 
