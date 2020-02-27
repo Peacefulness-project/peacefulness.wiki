@@ -1,6 +1,13 @@
 # Daemon
 ## Presentation
-**Daemon** is an object in charge of specific **tasks which can not be given to another objects**. Specifically, daemons can modify entries in the catalog or even modify "private" attributes of some objects (like changing a contract for an agent).Daemons are activated after the supervision, at a **frequency defined by the user**. Daemon, like [Device](https://github.com/GAP4HS3/code-one/wiki/Device), act as a **super-class**: **users** are expected to **create** their specific **daemon classes** and **define** the methods **`_user_register` and `process`** by themselves.
+**Daemon** is an object in charge of specific **tasks which can not be given to another objects**. Specifically, daemons can modify entries in the catalog or even modify "private" attributes of some objects (like changing a contract for an agent). Daemons are activated after the supervision, at a **frequency defined by the user**. Daemon, like [Device](https://github.com/GAP4HS3/code-one/wiki/Device), act as a **super-class**: **users** are expected to **create** their specific **daemon classes** and **define** the methods **`_user_register` and `process`** by themselves.
+
+
+## Creation
+Creating an agent requires the following information:
+* `name`, which corresponds to the `_name` attribute
+* `period`, 
+* `parameters`, 
 
 
 ## Attributes
