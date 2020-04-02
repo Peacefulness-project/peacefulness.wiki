@@ -1,18 +1,18 @@
 # Device
 
 ## Presentation
-The **device** class regroups all the points of **consumption, production, storage or conversion**. The main role of these object is to manage their energy: they ask or propose some energy and then adapt themselves to the decisions of the [supervisor](https://github.com/GAP4HS3/code-one/wiki/Supervisor).
+The **device** class regroups all the points of **consumption, production, storage or conversion**. The main role of these object is to manage their energy: they ask or propose some energy and then adapt themselves to the decisions of the [supervisor](https://github.com/GAP4HS3/code-one/wiki/Classes:Supervisor).
 
 This class serves as a basic class gathering generic methods and attributes for devices. 3 different types of devices have been defined: non-controllable devices (devices for an immediate need with no adaptation possible like TV or lights), shiftable devices (devices for a non immediate need, like washing machines) and adjustable devices (devices whose power can be adapted, like heating).
 Then, to each [specific kind of device](https://github.com/GAP4HS3/code-one/wiki/User%5CClasses%5CDevices/_edit) (PV panel, dishwasher, heating, battery, etc) corresponds a specific class (which can be user-defined) which inherits from one the above great types of devices. Thus, it gives to the user the possibility to modify the behavior of the devices. Therefore, the user has to create [profiles](https://github.com/GAP4HS3/code-one/wiki/User%5CData%5CConsumption-profiles) for each device.
 
-In Device definition, some methods are declared but not defined. It allows to have known methods to call for [world](https://github.com/GAP4HS3/code-one/wiki/World) and the [supervisor](https://github.com/GAP4HS3/code-one/wiki/Supervisor), and at the same time, allows the user to adapt the treatment that has to be done.
+In Device definition, some methods are declared but not defined. It allows to have known methods to call for [world](https://github.com/GAP4HS3/code-one/wiki/World) and the [supervisor](https://github.com/GAP4HS3/code-one/wiki/Classes:Supervisor), and at the same time, allows the user to adapt the treatment that has to be done.
 
-Each device must be attached to an [agent](https://github.com/GAP4HS3/code-one/wiki/Agent), who represents its owner and can be attached to a [cluster](https://github.com/GAP4HS3/code-one/wiki/Cluster).
+Each device must be attached to an [agent](https://github.com/GAP4HS3/code-one/wiki/Agent), who represents its owner and can be attached to a [cluster](https://github.com/GAP4HS3/code-one/wiki/Classes:Cluster).
 A device instance can represent a lone device or a group of device having the same properties (like a PV plant).
 
 ## Attributes
-* `_name` is the name used in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Catalog) entries.
+* `_name` is the name used in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Classes:Catalog) entries.
 
 * `_filename` is the path to the file containing the data used by the device. It is in this file that the different profiles of devices and users will be found. Consequently, these files are attached to a subclass of device. We recommend that the file and the subclass bear the same name and that the file is defined by default in the `__init__` function.
 

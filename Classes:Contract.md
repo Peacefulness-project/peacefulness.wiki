@@ -14,7 +14,7 @@ Creating a contract requires the following information:
 
 
 ## Attributes
-* `_name` is the root used for the name of the keys in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Classes%5CCatalog).
+* `_name` is the root used for the name of the keys in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Classes:Catalog).
 * `_catalog` is the reference to the catalog.
 * `_nature`
 * `description` is a short description of what the contract does.

@@ -1,7 +1,7 @@
 # Cluster
 
 ## Presentation
-**Cluster** are objects representing a gathering of [devices](https://github.com/GAP4HS3/code-one/wiki/Classes%5CDevice) using **the same [nature](https://github.com/GAP4HS3/code-one/wiki/Classes%5CNature) of energy**. Devices using multiple energies are attached to multiple clusters. Supervision choices are performed at the scale of a cluster. Thus, all clusters need a [supervisor](https://github.com/GAP4HS3/code-one/wiki/Classes%5CSupervisor).
+**Cluster** are objects representing a gathering of [devices](https://github.com/GAP4HS3/code-one/wiki/Classes:Device) using **the same [nature](https://github.com/GAP4HS3/code-one/wiki/Classes:Nature) of energy**. Devices using multiple energies are attached to multiple clusters. Supervision choices are performed at the scale of a cluster. Thus, all clusters need a [supervisor](https://github.com/GAP4HS3/code-one/wiki/Classes:Supervisor).
 
 Some **clusters**, called superiors, **can manage other clusters**, called subclusters, the same cay they manage devices: subclusters create couples associating a quantity of energy (to be bought or to be sold) with a price. Then, their superior chooses to serve them or not.
 
@@ -17,7 +17,7 @@ Creating a cluster requires the following information:
 
 
 ## Attributes
-* `_name` is the root used for the name of the keys in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Classes%5CCatalog).
+* `_name` is the root used for the name of the keys in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Classes:Catalog).
 * `_nature` is an object nature defining the nature of the cluster.
 * `_catalog` is the reference to the catalog.
 * `_devices` is the list of devices managed by this cluster.
@@ -39,5 +39,5 @@ Creating a cluster requires the following information:
 
 ## Methods
 * `_register` attaches a catalog to the cluster.
-* `ask` is a recursive function. The cluster calls the method `ask` for all its subclusters. Then, the cluster makes local energy balances and then formulate the couple quantity/price to its superior, according to its supervisor. This chain is initiated by [world](https://github.com/GAP4HS3/code-one/wiki/Classes%5CWorld), who calls this method for all the clusters without superiors.
+* `ask` is a recursive function. The cluster calls the method `ask` for all its subclusters. Then, the cluster makes local energy balances and then formulate the couple quantity/price to its superior, according to its supervisor. This chain is initiated by [world](https://github.com/GAP4HS3/code-one/wiki/Classes:World), who calls this method for all the clusters without superiors.
 * `distribute` is a recursive function. The cluster distributes the energy available among all its devices and subclusters. Then it calls the method `distribute` for all its subclusters. This chain is initiated by world, who calls this method for all the clusters without superiors.

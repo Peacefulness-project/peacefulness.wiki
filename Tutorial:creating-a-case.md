@@ -17,7 +17,7 @@ This script must be place at the root of the project.
     from common.Datalogger import Datalogger
     import usr.UserDefinedClasses as User
 
-### creation of the [world](https://github.com/GAP4HS3/code-one/wiki/Classes%5CWorld)
+### creation of the [world](https://github.com/GAP4HS3/code-one/wiki/Classes:World)
 Creation of a world, to which all the other objects are attached.
 
     name_world = "disc_world"
@@ -40,7 +40,7 @@ Last but not least, we have to set a temporal environment: the length of a time 
                    1,  # value of a time step (in hours)
                    24*365)  # number of time steps simulated
 
-### Creation of [supervisor](https://github.com/GAP4HS3/code-one/wiki/Classes%5CSupervisor)
+### Creation of [supervisor](https://github.com/GAP4HS3/code-one/wiki/Classes:Supervisor)
 Here begins the real case construction. Basically, objects are first created then registered into world. All objects need an unique name (two objects of different classes can't have the same).
 **Note** that when you create supervisors, contracts, devices, daemons (and sometimes dataloggers), you are in fact creating subclasses of them. This means that you have to instantiate directly an object of this subclass. Subclasses can be found in the `usr/` directory.
 
@@ -55,7 +55,7 @@ First, we create the supervisors. In our case, we manage 2 energy grids: a distr
     # the heat supervisor
     description = "Always ask to buy energy when it needs something but can't sell."
     name_supervisor = "heat_supervisor"
-    supervisor_heat = User.Supervisors.SubclusterHeatEmergency.SubclusterHeatEmergency(name_supervisor, description)
+    supervisor_heat = User.Supervisors.SubaggregatorHeatEmergency.SubaggregatorHeatEmergency(name_supervisor, description)
     world.register_supervisor(supervisor_heat)
 
 Moreover, as the local electrical grid is connected to the national electrical grid, we need to create a supervisor representing this national electrical grid.
@@ -66,7 +66,7 @@ Moreover, as the local electrical grid is connected to the national electrical g
     grid_supervisor = User.Supervisors.Grid.Grid(name_supervisor, description)
     world.register_supervisor(grid_supervisor)
 
-### Creation of [natures](https://github.com/GAP4HS3/code-one/wiki/Classes%5CNature)
+### Creation of [natures](https://github.com/GAP4HS3/code-one/wiki/Classes:Nature)
 Here, two natures of energy are instantiated: one for energy and another one for heat.
 
     nature_name = "LVE"
@@ -79,38 +79,38 @@ Here, two natures of energy are instantiated: one for energy and another one for
     heat = Nature(nature_name, nature_description)  # creation of a nature
     world.register_nature(heat)  # registration
 
-### Creation of [clusters](https://github.com/GAP4HS3/code-one/wiki/Classes%5CCluster)
-Just like for the supervisors, where a false supervisor was needed to represent the national electric grid, we need to create a cluster representing it. Consequently, we have to create 3 different clusters.
+### Creation of [aggregators](https://github.com/GAP4HS3/code-one/wiki/Classes:Cluster)
+Just like for the supervisors, where a false supervisor was needed to represent the national electric grid, we need to create a aggregator representing it. Consequently, we have to create 3 different aggregators.
 
 
-**Note** that the order of definition is important: a cluster must choose its superior cluster (if it wants one) during its definition. Therefore, the superior has to be created before. Here, the order is the following:
+**Note** that the order of definition is important: a aggregator must choose its superior aggregator (if it wants one) during its definition. Therefore, the superior has to be created before. Here, the order is the following:
 * the national electrical grid
 * the local electrical grid, managed by the national electrical grid
 * the district heating network, managed by the local electrical grid (via the heatpump)
 
 
-The national electrical grid cluster has no superior.
+The national electrical grid aggregator has no superior.
 
-    # we create a first cluster who represents the national electrical grid
-    cluster_name = "Enedis"
-    cluster_grid = Cluster(cluster_name, elec, grid_supervisor)
-    world.register_cluster(cluster_grid)  # registration
+    # we create a first aggregator who represents the national electrical grid
+    aggregator_name = "Enedis"
+    aggregator_grid = Cluster(aggregator_name, elec, grid_supervisor)
+    world.register_aggregator(aggregator_grid)  # registration
 
-The local electrical grid cluster has a supervisor, who is the national electrical grid. Meanwhile, it doesn't indicate nor the efficiency with which it exchanges with it nor the maximal power of the connection between them. By default, the value of efficiency is 1 (no loss or gain) and the maximal power is the infinite (we can exchange as much energy as we want).
+The local electrical grid aggregator has a supervisor, who is the national electrical grid. Meanwhile, it doesn't indicate nor the efficiency with which it exchanges with it nor the maximal power of the connection between them. By default, the value of efficiency is 1 (no loss or gain) and the maximal power is the infinite (we can exchange as much energy as we want).
 
     # here we create a second one put under the orders of the first
-    cluster_name = "general_cluster"
-    cluster_elec = Cluster(cluster_name, elec, supervisor_elec, cluster_grid)  # creation of a cluster
-    world.register_cluster(cluster_elec)  # registration
+    aggregator_name = "general_aggregator"
+    aggregator_elec = Cluster(aggregator_name, elec, supervisor_elec, aggregator_grid)  # creation of a aggregator
+    world.register_aggregator(aggregator_elec)  # registration
 
 The district heating network  has a supervisor, who is the local electrical grid. There, as the connection is made with a heatpump, we need a value for the efficiency ( 1 kWh elec = 3.6 kWh heat) and a maximum power (2 MW).
 
-    # here we create another cluster dedicated to heat, under the order of the local electrical grid
-    cluster_name = "Local_DHN"
-    cluster_heat = Cluster(cluster_name, heat, supervisor_heat, cluster_elec, 3.6, 2000)  # creation of a cluster
-    world.register_cluster(cluster_heat)  # registration
+    # here we create another aggregator dedicated to heat, under the order of the local electrical grid
+    aggregator_name = "Local_DHN"
+    aggregator_heat = Cluster(aggregator_name, heat, supervisor_heat, aggregator_elec, 3.6, 2000)  # creation of a aggregator
+    world.register_aggregator(aggregator_heat)  # registration
 
-### Manual creation of [contracts](https://github.com/GAP4HS3/code-one/wiki/Classes%5CContract)
+### Manual creation of [contracts](https://github.com/GAP4HS3/code-one/wiki/Classes:Contract)
 
     BAU_elec = User.Contracts.TOUEgoistContract.TOUEgoistContract("BAU_elec", elec, {"selling_price": 0.1, "buying_price": 0.11})
     world.register_contract(BAU_elec)
@@ -121,7 +121,7 @@ The district heating network  has a supervisor, who is the local electrical grid
     cooperative_contract_heat = User.Contracts.FlatCooperativeContract.FlatCooperativeContract("cooperative_contract_heat", heat, {"selling_price": 0.08, "buying_price": 0.1})
     world.register_contract(cooperative_contract_heat)
 
-### Manual creation of [agents](https://github.com/GAP4HS3/code-one/wiki/Classes%5CAgent)
+### Manual creation of [agents](https://github.com/GAP4HS3/code-one/wiki/Classes:Agent)
 
     PV_producer = Agent("PV_producer")  # creation of an agent
     world.register_agent(PV_producer)  # registration
@@ -136,36 +136,36 @@ The district heating network  has a supervisor, who is the local electrical grid
     DHN_producer.set_contract(heat, cooperative_contract_heat)
 
 
-### Manual creation of [devices](https://github.com/GAP4HS3/code-one/wiki/Classes%5CDevice)
+### Manual creation of [devices](https://github.com/GAP4HS3/code-one/wiki/Classes:Device)
 
-    PV_field = User.Devices.NonControllableDevice.PV.PV("PV_field", BAU_elec, PV_producer, cluster_elec, "ECOS", "ECOS_field", {"surface": 2500})  # creation of a photovoltaic panel field
+    PV_field = User.Devices.NonControllableDevice.PV.PV("PV_field", BAU_elec, PV_producer, aggregator_elec, "ECOS", "ECOS_field", {"surface": 2500})  # creation of a photovoltaic panel field
     world.register_device(PV_field)  # registration of a production device
     
-    wind_turbine = User.Devices.NonControllableDevice.WindTurbine.WindTurbine("wind_turbine", cooperative_contract_elec, WT_producer, cluster_elec, "ECOS", "ECOS")  # creation of a wind turbine
+    wind_turbine = User.Devices.NonControllableDevice.WindTurbine.WindTurbine("wind_turbine", cooperative_contract_elec, WT_producer, aggregator_elec, "ECOS", "ECOS")  # creation of a wind turbine
     world.register_device(wind_turbine)  # registration of a production device
     
-    heat_production = User.Devices.NonControllableDevice.GenericProducer.GenericProducer("heat_production", cooperative_contract_heat, DHN_producer, cluster_heat, "ECOS", "ECOS")  # creation of a heat production unit
+    heat_production = User.Devices.NonControllableDevice.GenericProducer.GenericProducer("heat_production", cooperative_contract_heat, DHN_producer, aggregator_heat, "ECOS", "ECOS")  # creation of a heat production unit
     world.register_device(heat_production)  # registration of a production device
 
 ### [Automated creation of agents](https://github.com/GAP4HS3/code-one/wiki/Agent-Generation), with their own contracts and devices
 
     # BAU contracts
-    world.agent_generation(165, "usr/AgentTemplates/GitHubExample/AgentGitHub_1_BAU.json", [cluster_elec, cluster_heat])
-    world.agent_generation(330, "usr/AgentTemplates/GitHubExample/AgentGitHub_2_BAU.json", [cluster_elec, cluster_heat])
-    world.agent_generation(165, "usr/AgentTemplates/GitHubExample/AgentGitHub_5_BAU.json", [cluster_elec, cluster_heat])
+    world.agent_generation(165, "usr/AgentTemplates/GitHubExample/AgentGitHub_1_BAU.json", [aggregator_elec, aggregator_heat])
+    world.agent_generation(330, "usr/AgentTemplates/GitHubExample/AgentGitHub_2_BAU.json", [aggregator_elec, aggregator_heat])
+    world.agent_generation(165, "usr/AgentTemplates/GitHubExample/AgentGitHub_5_BAU.json", [aggregator_elec, aggregator_heat])
 
     # DLC contracts
-    world.agent_generation(200, "usr/AgentTemplates/GitHubExample/AgentGitHub_1_DLC.json", [cluster_elec, cluster_heat])
-    world.agent_generation(400, "usr/AgentTemplates/GitHubExample/AgentGitHub_2_DLC.json", [cluster_elec, cluster_heat])
-    world.agent_generation(200, "usr/AgentTemplates/GitHubExample/AgentGitHub_5_DLC.json", [cluster_elec, cluster_heat])
+    world.agent_generation(200, "usr/AgentTemplates/GitHubExample/AgentGitHub_1_DLC.json", [aggregator_elec, aggregator_heat])
+    world.agent_generation(400, "usr/AgentTemplates/GitHubExample/AgentGitHub_2_DLC.json", [aggregator_elec, aggregator_heat])
+    world.agent_generation(200, "usr/AgentTemplates/GitHubExample/AgentGitHub_5_DLC.json", [aggregator_elec, aggregator_heat])
 
     # Curtailment contracts
-    world.agent_generation(135, "usr/AgentTemplates/GitHubExample/AgentGitHub_1_curtailment.json", [cluster_elec, cluster_heat])
-    world.agent_generation(270, "usr/AgentTemplates/GitHubExample/AgentGitHub_2_curtailment.json", [cluster_elec, cluster_heat])
-    world.agent_generation(135, "usr/AgentTemplates/GitHubExample/AgentGitHub_5_curtailment.json", [cluster_elec, cluster_heat])
+    world.agent_generation(135, "usr/AgentTemplates/GitHubExample/AgentGitHub_1_curtailment.json", [aggregator_elec, aggregator_heat])
+    world.agent_generation(270, "usr/AgentTemplates/GitHubExample/AgentGitHub_2_curtailment.json", [aggregator_elec, aggregator_heat])
+    world.agent_generation(135, "usr/AgentTemplates/GitHubExample/AgentGitHub_5_curtailment.json", [aggregator_elec, aggregator_heat])
 
 
-### Creation of [daemons](https://github.com/GAP4HS3/code-one/wiki/Classes%5CDaemon)
+### Creation of [daemons](https://github.com/GAP4HS3/code-one/wiki/Classes:Daemon)
 
     # Price Managers
     # this daemons fix a price for a given nature of energy
@@ -201,7 +201,7 @@ The district heating network  has a supervisor, who is the local electrical grid
     wind_daemon = User.Daemons.WindDaemon.WindDaemon("Pau")
     world.register_daemon(wind_daemon)  # registration
 
-### Creation of [dataloggers](https://github.com/GAP4HS3/code-one/wiki/Classes%5CDatalogger)
+### Creation of [dataloggers](https://github.com/GAP4HS3/code-one/wiki/Classes:Datalogger)
 Dataloggers are the objects in charge of exporting the results into files. For basic dataloggers, we create them first and then we add manually the keys we are interested in. Dataloggers need two additional information:
 * the name of the file where data will be exported
 * the period at which data will be exported. This period must be given in time steps.
@@ -219,13 +219,13 @@ The following datalogger exports data related to the producers.
     producer_datalogger.add(f"{DHN_producer.name}.Heat.energy_sold")
     producer_datalogger.add(f"{WT_producer.name}.LVE.energy_sold")
 
-Then, there are also specialized dataloggers. The following export automatically balances related to clusters and natures. Such dataloggers correspond to subclasses defined manually.
+Then, there are also specialized dataloggers. The following export automatically balances related to aggregators and natures. Such dataloggers correspond to subclasses defined manually.
 
     # datalogger for balances
-    # these dataloggers record the balances for nature and  cluster.
-    cluster_balances = User.Dataloggers.Balances.ClusterBalanceDatalogger()
+    # these dataloggers record the balances for nature and  aggregator.
+    aggregator_balances = User.Dataloggers.Balances.ClusterBalanceDatalogger()
     nature_balances = User.Dataloggers.Balances.NatureBalanceDatalogger()
-    world.register_datalogger(cluster_balances)  # registration
+    world.register_datalogger(aggregator_balances)  # registration
     world.register_datalogger(nature_balances)  # registration
 
 ### Optional step: save the case

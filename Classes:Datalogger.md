@@ -1,10 +1,10 @@
 # Datalogger
 
 ## Presentation
-**Datalogger** is an object dedicated to **exporting data in files**: if you want to save **some data** from the simulation, you have to **put them in a datalogger**. Each datalogger creates a file (you choose the name) in which data will be written. This file is put in a "output" directory being in the "path" directory defined in [World](https://github.com/GAP4HS3/code-one/wiki/World). 
+**Datalogger** is an object dedicated to **exporting data in files**: if you want to save **some data** from the simulation, you have to **put them in a datalogger**. Each datalogger creates a file (you choose the name) in which data will be written. This file is put in a "output" directory being in the "path" directory defined in [World](https://github.com/GAP4HS3/code-one/wiki/Classes:World). 
 
 ## Attributes
-* `_name` is the name used in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Catalog) entries.
+* `_name` is the name used in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Classes:Catalog) entries.
 * `_filename` is the name of the file where the data will be written.
 * `_period` is number of simulation turns between two activations of the datalogger. As an example, a period of 10 means that the datalogger will be activated only for turns 0, 10, 20, 30, etc...
 * `_sum` is a Boolean indicating if, in case the period > 1, numerical data between two exports has to be integrated.

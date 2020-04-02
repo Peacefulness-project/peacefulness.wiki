@@ -5,7 +5,7 @@ The **catalog** is an object **containing data**. All [classes](https://github.c
 
 ## Creation
 
-Catalogs are automatically instantiated by [worlds](https://github.com/GAP4HS3/code-one/wiki/World) when they are created.
+Catalogs are automatically instantiated by [worlds](https://github.com/GAP4HS3/code-one/wiki/Classes:World) when they are created.
 
 ## Attributes
 * `_data` is the dictionary containing all the data published by the other objects.
