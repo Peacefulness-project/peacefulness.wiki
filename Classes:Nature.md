@@ -14,3 +14,5 @@ A **nature** is an object which serves to identify and separate the different ty
 
 * `_grid` indicates if a grid is present or no for this nature.
 
+## Pre-defined natures
+Natures are used to define consumption profiles of devices and agent templates. Therefore, the natures used in our default profiles and templates are hard-coded.
