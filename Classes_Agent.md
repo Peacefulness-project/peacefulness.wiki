@@ -18,7 +18,7 @@ Creating an agent requires the following information:
 * `name.money_earned` is the dynamic value of money earned by the agent.
 
 The following keys exist for each nature present in the agent:
-* `name.nature.effort` is the cumulated value of effort. It aggregates the effort on all the devices owned by the agent. 
+* `name.nature.effort` is the accumulated value of effort. It aggregates the effort on all the devices owned by the agent. 
 * `name.nature.energy_bought` is the quantity of energy received during the round.
 * `name.nature.energy_sold` is the quantity of energy delivered during the round.
 * `name.nature.energy_erased` is the quantity of energy  during the round.
@@ -28,7 +28,9 @@ If the agent is equipped with a temperature-related device, the following keys a
 * `name.previous_indoor_temperature` is the temperature in the agent building at the previous time step
 
 ## Methods
-* `_register` attaches a catalog to the agent and creates the adequate keys in the catalog.
 * `make_balance` updates the global balances made for each nature.
 * `reinitialize` resets the keys related to balances, effort keys excepted.
+* `add_effort` updates the value of effort.
+
+
 

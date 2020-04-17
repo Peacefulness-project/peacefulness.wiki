@@ -30,7 +30,6 @@ Creating a contract requires the following information:
 
 
 ## Methods
-* `_register` attaches a catalog to the agent and creates the adequate keys in the catalog.
 * `_user_register` performs tasks which are specific to the need of each subclass of contract.
 * `reinitialize` resets the keys related to balances.
 * `_billing`
@@ -39,10 +38,3 @@ Creating a contract requires the following information:
 * `_user_billing`
 * `effort_modification`
 * `quantity_modification`
-
-## subclasses
-
-There are two main categories 
-
-### existing subclasses
-* 

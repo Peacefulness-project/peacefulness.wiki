@@ -1,14 +1,14 @@
 # Device
 
 ## Presentation
-The **device** class regroups all the points of **consumption, production, storage or conversion**. The main role of these object is to manage their energy: they ask or propose some energy and then adapt themselves to the decisions of the [supervisor](https://github.com/GAP4HS3/code-one/wiki/Classes:Supervisor).
+The **device** class regroups all the points of **consumption, production, storage or conversion**. The main role of these object is to manage their energy: they ask or propose some energy and then adapt themselves to the decisions of the [strategy](https://github.com/GAP4HS3/code-one/wiki/Classes:Strategy).
 
 This class serves as a basic class gathering generic methods and attributes for devices. 3 different types of devices have been defined: non-controllable devices (devices for an immediate need with no adaptation possible like TV or lights), shiftable devices (devices for a non immediate need, like washing machines) and adjustable devices (devices whose power can be adapted, like heating).
 Then, to each [specific kind of device](https://github.com/GAP4HS3/code-one/wiki/User%5CClasses%5CDevices/_edit) (PV panel, dishwasher, heating, battery, etc) corresponds a specific class (which can be user-defined) which inherits from one the above great types of devices. Thus, it gives to the user the possibility to modify the behavior of the devices. Therefore, the user has to create [profiles](https://github.com/GAP4HS3/code-one/wiki/User%5CData%5CConsumption-profiles) for each device.
 
-In Device definition, some methods are declared but not defined. It allows to have known methods to call for [world](https://github.com/GAP4HS3/code-one/wiki/World) and the [supervisor](https://github.com/GAP4HS3/code-one/wiki/Classes:Supervisor), and at the same time, allows the user to adapt the treatment that has to be done.
+In Device definition, some methods are declared but not defined. It allows to have known methods to call for [world](https://github.com/GAP4HS3/code-one/wiki/World) and the [strategy](https://github.com/GAP4HS3/code-one/wiki/Classes:Strategy), and at the same time, allows the user to adapt the treatment that has to be done.
 
-Each device must be attached to an [agent](https://github.com/GAP4HS3/code-one/wiki/Agent), who represents its owner and can be attached to a [cluster](https://github.com/GAP4HS3/code-one/wiki/Classes:Cluster).
+Each device must be attached to an [agent](https://github.com/GAP4HS3/code-one/wiki/Agent), who represents its owner and can be attached to a [aggregator](https://github.com/GAP4HS3/code-one/wiki/Classes:Aggregator).
 A device instance can represent a lone device or a group of device having the same properties (like a PV plant).
 
 ## Attributes
@@ -30,7 +30,7 @@ A device instance can represent a lone device or a group of device having the sa
 
 * `_usage_profile`is a list containing data related to the device itself. Its content depends on the subclass to which the device belongs: a computer or a TV will have only its consumption where a heating device will have its max power specified.
 
-* `_natures` is a dictionary. Keys are [natures](https://github.com/GAP4HS3/code-one/wiki/Nature) objects and values are the [clusters](https://github.com/GAP4HS3/code-one/wiki/Cluster) related to them.
+* `_natures` is a dictionary. Keys are [natures](https://github.com/GAP4HS3/code-one/wiki/Nature) objects and values are the [aggregators](https://github.com/GAP4HS3/code-one/wiki/Aggregator) related to them.
 
 * `_agent` is the [agent](https://github.com/GAP4HS3/code-one/wiki/Agent) which owns the device. Note that the agent doesn't know which devices are in its possession. 
 
@@ -43,7 +43,7 @@ A device instance can represent a lone device or a group of device having the sa
 For each nature in `_natures`, the following entries are created:
 * `name.nature.energy_wanted` is the quantity of energy for a specific nature which is asked or proposed by the device at the current iteration.
 
-* `name.name_of_the_energy.energy_accorded` is the quantity of energy for a specific nature which is delivered or accepted by the supervisor to the device at the current iteration.
+* `name.name_of_the_energy.energy_accorded` is the quantity of energy for a specific nature which is delivered or accepted by the strategy to the device at the current iteration.
 
 Note that the quantity asked/proposed for energy X can depends on the quantity asked/proposed for energy Y (co-generation, e.g). Later, assigning a "main energy" for multi-energy devices is considered.
 
@@ -181,4 +181,7 @@ Below, an example of an usage profile:
       "consumption_variation": 0.1,
       "coeff": 1
     }
+
+
+
 

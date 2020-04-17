@@ -2,7 +2,6 @@
 
 This page details the construction of a case by deconstructing a functional main. The example taken is the one described [on the main page](https://github.com/GAP4HS3/code-one/wiki#example-of-study-realized-with-peacefulness).
 This script must be place at the root of the project.
-![](https://user-images.githubusercontent.com/45936732/79547540-5b177300-8094-11ea-8b9b-f882a37847b2.png)
 
 ## Settings
 
@@ -57,9 +56,12 @@ Last but not least, we have to set a temporal environment: the length of a time 
                    24*365)  # number of time steps simulated
 
 ## Model
-Here begins the real case construction. Objects are defined classes by classes in the following order: Strategies, natures, 
+Here begins the real case construction. Objects are defined classes by classes in the following order: Strategies, natures, aggregators, contracts, agents, devices, automated generations of dwellings, daemons and dataloggers.
+![](https://user-images.githubusercontent.com/45936732/79547540-5b177300-8094-11ea-8b9b-f882a37847b2.png)
+
 **Note** that when you create supervisors, contracts, devices, daemons (and sometimes dataloggers), you are in fact creating subclasses of them. The following way is used to instantiate classes:
-`subclasses["name_of_the_principal_class"]["name_of_the_subclass"]`
+`subclasses["name_of_the_principal_class"]["name_of_the_subclass"](arguments)`
+
 **Note** that, as the software wants to study massive amount of devices, a method to generate them massively is proposed. Meanwhile, it is possible to create them manually, as detailed below. Generally, we generate consumers (thousands dwellings) automatically and producers (wind turbines or PV fields owners) manually.
 
 ### Creation of [supervisor](https://github.com/GAP4HS3/code-one/wiki/Classes:Supervisor)
