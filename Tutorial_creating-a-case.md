@@ -50,7 +50,7 @@ Here, we choose the [random seed](https://en.wikipedia.org/wiki/Random_seed) use
 
 Last but not least, we have to set a temporal environment: the length of a time step (in hours), the start date and the number of time step simulated. In the following example, we simulate the whole 2019 year with a time step of 1 hour. The start date has to be given in the datetime format, available in the [datetime library](https://docs.python.org/3.5/library/datetime.html).
 
-    start_date = start_date.replace(year=2019, month=1, day=1, hour=0, minute=0, second=0, microsecond=0)
+    start_date = datetime(year=2019, month=1, day=1, hour=0, minute=0, second=0, microsecond=0)  # a start date in the datetime format
     world.set_time(start_date,  # time management: start date
                    1,  # value of a time step (in hours)
                    24*365)  # number of time steps simulated
@@ -110,19 +110,19 @@ The national electrical grid aggregator has no superior.
 
     # we create a first aggregator who represents the national electrical grid
     aggregator_name = "Enedis"
-    aggregator_grid = Cluster(aggregator_name, elec, grid_supervisor)
+    aggregator_grid = Aggregator(aggregator_name, LVE, grid_strategy)
 
 The local electrical grid aggregator has a supervisor, who is the national electrical grid. Meanwhile, it doesn't indicate nor the efficiency with which it exchanges with it nor the maximal power of the connection between them. By default, the value of efficiency is 1 (no loss or gain) and the maximal power is the infinite (we can exchange as much energy as we want).
 
     # here we create a second one put under the orders of the first
     aggregator_name = "general_aggregator"
-    aggregator_elec = Cluster(aggregator_name, elec, supervisor_elec, aggregator_grid)  # creation of a aggregator
+    aggregator_elec = Aggregator(aggregator_name, LVE, strategy_elec, aggregator_grid)  # creation of a aggregator
 
 The district heating network  has a supervisor, who is the local electrical grid. There, as the connection is made with a heatpump, we need a value for the efficiency ( 1 kWh elec = 3.6 kWh heat) and a maximum power (2 MW).
 
     # here we create another aggregator dedicated to heat, under the order of the local electrical grid
     aggregator_name = "Local_DHN"
-    aggregator_heat = Cluster(aggregator_name, heat, supervisor_heat, aggregator_elec, 3.6, 2000)  # creation of a aggregator
+    aggregator_heat = Aggregator(aggregator_name, LTH, strategy_heat, 3.6, 2000)  # creation of a aggregator
 
 ### Manual creation of [contracts](https://github.com/GAP4HS3/code-one/wiki/Classes:Contract)
 Contracts need a name, a nature and an identifier. The identifier is used by the contract to get the relevant tariffs: for each identifier, a daemon must be created. This daemon will manage the prices for buying/selling energy. As an example, it is a daemon who is in charge of shifting from on-peak prices to off-peak ones.
@@ -152,11 +152,12 @@ Then, it needs two different profiles, specific to the device subclass: a user p
 Lastly, some subclasses require parameters. As an example, a surface is needed to create PV panels.
 **Note** that if your device is related to several energies, it needs one aggregator per energy.
 
-    PV_field = User.Devices.NonControllableDevice.PV.PV("PV_field", BAU_elec, PV_producer, aggregator_elec, "ECOS", "ECOS_field", {"surface": 2500})  # creation of a photovoltaic panel field
+    PV_field = subclasses_dictionary["Device"]["PV"]("PV_field", BAU_elec, PV_producer, aggregator_elec, "ECOS", "ECOS_field", {"surface": 2500})  # creation of a photovoltaic panel field
     
-    wind_turbine = User.Devices.NonControllableDevice.WindTurbine.WindTurbine("wind_turbine", cooperative_contract_elec, WT_producer, aggregator_elec, "ECOS", "ECOS")  # creation of a wind turbine
+    wind_turbine = subclasses_dictionary["Device"]["WindTurbine"]("wind_turbine", cooperative_contract_elec, WT_producer, aggregator_elec, "ECOS", "ECOS")  # creation of a wind turbine
     
-    heat_production = User.Devices.NonControllableDevice.GenericProducer.GenericProducer("heat_production", cooperative_contract_heat, DHN_producer, aggregator_heat, "ECOS", "ECOS")  # creation of a heat production unit
+    heat_production = subclasses_dictionary["Device"]["GenericProducer"]("heat_production", cooperative_contract_heat, DHN_producer, aggregator_heat, "ECOS", "ECOS")  # creation of a heat production unit
+
 
 ### [Automated creation of agents](https://github.com/GAP4HS3/code-one/wiki/Agent-Generation), with their own contracts and devices
 In order to create easily several thousands of dwellings, we created "agent templates". In these templates is specified the devices owned by the agent and the contracts attached to them.
