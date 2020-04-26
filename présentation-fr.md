@@ -38,7 +38,7 @@ Les messages sont transmis au travers de *ports* qualifiés "d'entrée" ou "de s
 
 > Un port d'entrée ne peut être connecté qu'à un seul port de sortie. Un port de sortie peut être connecté à plusieurs ports d'entrée.
 
-  
+![global](https://user-images.githubusercontent.com/7439775/80304827-e392c380-87b8-11ea-91cc-5db9d864ded0.png)
 
 ## Contenu des messages
 
