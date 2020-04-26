@@ -114,7 +114,8 @@ Il communique via deux ports:
 
 A chaque itération de supervision, le fonctionnement de l'agrégateur se décompose en plusieurs phases symbolisées sur le diagramme de séquence ci dessous.
 
-![](SequenceAgrégateur.png)  
+![SequenceAgrégateur](https://user-images.githubusercontent.com/7439775/80304845-0ae99080-87b9-11ea-8bb5-b1102d1b3e6c.png)
+
 
 > Le terme de "besoin" est utiliser indifféremment pour représenter une consommation à appeler ou une production à fournir.
 
