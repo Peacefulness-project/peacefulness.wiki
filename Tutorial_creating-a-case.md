@@ -96,92 +96,6 @@ It is created just to illustrate and will not be used later.
     description = "The mysterious energy of life, according to the pseudo-scientific theory of Wilhelm Reich."
     orgone = Nature(name, description)
 
-### Creation of [aggregators](https://github.com/GAP4HS3/code-one/wiki/Classes:Cluster)
-Just like for the strategies, where a false strategy was needed to represent the national electric grid, we need to create a aggregator representing it. Consequently, we have to create 3 different aggregators.
-
-
-**Note** that the order of definition is important: a aggregator must choose its superior aggregator (if it wants one) during its definition. Therefore, the superior has to be created before. Here, the order is the following:
-* the national electrical grid
-* the local electrical grid, managed by the national electrical grid
-* the district heating network, managed by the local electrical grid (via the heatpump)
-
-
-The national electrical grid aggregator has no superior.
-
-    # we create a first aggregator who represents the national electrical grid
-    aggregator_name = "Enedis"
-    aggregator_grid = Aggregator(aggregator_name, LVE, grid_strategy)
-
-The local electrical grid aggregator has a supervisor, who is the national electrical grid. Meanwhile, it doesn't indicate nor the efficiency with which it exchanges with it nor the maximal power of the connection between them. By default, the value of efficiency is 1 (no loss or gain) and the maximal power is the infinite (we can exchange as much energy as we want).
-
-    # here we create a second one put under the orders of the first
-    aggregator_name = "general_aggregator"
-    aggregator_elec = Aggregator(aggregator_name, LVE, strategy_elec, aggregator_grid)  # creation of a aggregator
-
-The district heating network  has a supervisor, who is the local electrical grid. There, as the connection is made with a heatpump, we need a value for the efficiency ( 1 kWh elec = 3.6 kWh heat) and a maximum power (2 MW).
-
-    # here we create another aggregator dedicated to heat, under the order of the local electrical grid
-    aggregator_name = "Local_DHN"
-    aggregator_heat = Aggregator(aggregator_name, LTH, strategy_heat, 3.6, 2000)  # creation of a aggregator
-
-### Manual creation of [contracts](https://github.com/GAP4HS3/code-one/wiki/Classes:Contract)
-Contracts need a name, a nature and an identifier. The identifier is used by the contract to get the relevant tariffs: for each identifier, a daemon must be created. This daemon will manage the prices for buying/selling energy. As an example, it is a daemon who is in charge of shifting from on-peak prices to off-peak ones.
-
-    # producers
-    TOU_prices = "TOU_prices"
-    BAU_elec = subclasses_dictionary["Contract"]["TOUEgoistContract"]("BAU_elec", LVE, TOU_prices)
-    
-    flat_prices_elec = "flat_prices_elec"
-    cooperative_contract_elec = subclasses_dictionary["Contract"]["FlatCooperativeContract"]("cooperative_contract_elec", LVE, flat_prices_elec)
-    
-    flat_prices_heat = "flat_prices_heat"
-    cooperative_contract_heat = subclasses_dictionary["Contract"]["FlatCooperativeContract"]("cooperative_contract_heat", LTH, flat_prices_heat)
-
-### Manual creation of [agents](https://github.com/GAP4HS3/code-one/wiki/Classes:Agent)
-An agent only needs a name to be created.
-
-    PV_producer = Agent("PV_producer")  # creation of an agent
-
-    WT_producer = Agent("WT_producer")  # creation of an agent
-    
-    DHN_producer = Agent("DHN_producer")  # creation of an agent
-
-### Manual creation of [devices](https://github.com/GAP4HS3/code-one/wiki/Classes:Device)
-Devices are quite complex to instantiate. First, they need a name, a contract and an aggregator.
-Then, it needs two different profiles, specific to the device subclass: a user profile, modelling the habits of the owner of the device, and a technical profile, modelling the characteristics of the device itself. These profiles can be found in the same directory as the subclass itself (lib/Subclasses/Device/NameOfTheSubclass).
-Lastly, some subclasses require parameters. As an example, a surface is needed to create PV panels.
-**Note** that if your device is related to several energies, it needs one aggregator per energy.
-
-    PV_field = subclasses_dictionary["Device"]["PV"]("PV_field", BAU_elec, PV_producer, aggregator_elec, "ECOS", "ECOS_field", {"surface": 2500})  # creation of a photovoltaic panel field
-    
-    wind_turbine = subclasses_dictionary["Device"]["WindTurbine"]("wind_turbine", cooperative_contract_elec, WT_producer, aggregator_elec, "ECOS", "ECOS")  # creation of a wind turbine
-    
-    heat_production = subclasses_dictionary["Device"]["GenericProducer"]("heat_production", cooperative_contract_heat, DHN_producer, aggregator_heat, "ECOS", "ECOS")  # creation of a heat production unit
-
-
-### [Automated creation of agents](https://github.com/GAP4HS3/code-one/wiki/Agent-Generation), with their own contracts and devices
-In order to create easily several thousands of dwellings, we created "agent templates". In these templates is specified the devices owned by the agent and the contracts attached to them.
-First, you need to specify the number of agents and the path to the template you have chosen (some are proposed in lib/AgentTemplates). Then, you need to specify the aggregators to which each device is linked: exactly one aggregator is needed per nature. Last, you have to specify to which range of price the contract is attached.
-
-In the following example, 9 different agent templates are used. Each block corresponds to a different kind of contract.
-In each block, three different agents are considered: a people living alone in a flat, 2 people living together in a flat and 5 people living in a house.
-
-    # BAU contracts
-    world.agent_generation(165, "cases/TutorialAndExamples/agent_templates/AgentGitHub_1_BAU.json", [aggregator_elec, aggregator_heat], {"LVE": TOU_prices, "LTH": flat_prices_heat})
-    world.agent_generation(330, "cases/TutorialAndExamples/agent_templates/AgentGitHub_2_BAU.json", [aggregator_elec, aggregator_heat], {"LVE": TOU_prices, "LTH": flat_prices_heat})
-    world.agent_generation(165, "cases/TutorialAndExamples/agent_templates/AgentGitHub_5_BAU.json", [aggregator_elec, aggregator_heat], {"LVE": TOU_prices, "LTH": flat_prices_heat})
-    
-    # DLC contracts
-    world.agent_generation(200, "cases/TutorialAndExamples/agent_templates/AgentGitHub_1_DLC.json", [aggregator_elec, aggregator_heat], {"LVE": TOU_prices, "LTH": flat_prices_heat})
-    world.agent_generation(400, "cases/TutorialAndExamples/agent_templates/AgentGitHub_2_DLC.json", [aggregator_elec, aggregator_heat], {"LVE": TOU_prices, "LTH": flat_prices_heat})
-    world.agent_generation(200, "cases/TutorialAndExamples/agent_templates/AgentGitHub_5_DLC.json", [aggregator_elec, aggregator_heat], {"LVE": TOU_prices, "LTH": flat_prices_heat})
-    
-    # Curtailment contracts
-    world.agent_generation(135, "cases/TutorialAndExamples/agent_templates/AgentGitHub_1_curtailment.json", [aggregator_elec, aggregator_heat], {"LVE": TOU_prices, "LTH": flat_prices_heat})
-    world.agent_generation(270, "cases/TutorialAndExamples/agent_templates/AgentGitHub_2_curtailment.json", [aggregator_elec, aggregator_heat], {"LVE": TOU_prices, "LTH": flat_prices_heat})
-    world.agent_generation(135, "cases/TutorialAndExamples/agent_templates/AgentGitHub_5_curtailment.json", [aggregator_elec, aggregator_heat], {"LVE": TOU_prices, "LTH": flat_prices_heat})
-
-
 ### Creation of [daemons](https://github.com/GAP4HS3/code-one/wiki/Classes:Daemon)
 As daemons assume diverse functions, their creation heavily depends on which subclass is considered.
 
@@ -189,12 +103,16 @@ Meanwhile, we can divide the following daemons in two blocks. The first manages 
 
     # Price Managers
     # this daemons fix a price for a given nature of energy
-    price_manager_elec_flat = subclasses_dictionary["Daemon"]["PriceManagerDaemon"](1, {"nature": LVE.name, "buying_price": 0.15, "selling_price": 0.11, "identifier": flat_prices_elec})  # sets prices for TOU rate
-    price_manager_elec_TOU = subclasses_dictionary["Daemon"]["PriceManagerTOUDaemon"](1, {"nature": LVE.name, "buying_price": [0.17, 0.12], "selling_price": [0.11, 0.11], "hours": [[6, 12], [14, 23]], "identifier": TOU_prices})  # sets prices for TOU rate
-    price_manager_heat = subclasses_dictionary["Daemon"]["PriceManagerDaemon"](1, {"nature": LTH.name, "buying_price": 0.1, "selling_price": 0.08, "identifier": flat_prices_heat})  # sets prices for flat rate
+    price_manager_elec_flat = subclasses_dictionary["Daemon"]["PriceManagerDaemon"]("flat_prices_elec", {"nature": LVE.name, "buying_price": 0.15, "selling_price": 0.11})  # sets prices for TOU rate
+    price_manager_elec_TOU = subclasses_dictionary["Daemon"]["PriceManagerTOUDaemon"]("TOU_prices_elec", {"nature": LVE.name, "buying_price": [0.17, 0.12], "selling_price": [0.11, 0.11], "hours": [[6, 12], [14, 23]]})  # sets prices for TOU rate
+    flat_prices_manager_heat = price_manager_heat = subclasses_dictionary["Daemon"]["PriceManagerDaemon"]("flat_prices_heat", {"nature": LTH.name, "buying_price": 0.1, "selling_price": 0.08})  # sets prices for flat rate
     
-    price_elec_grid = subclasses_dictionary["Daemon"]["GridPricesDaemon"](1, {"nature": LVE.name, "grid_buying_price": 0.2, "grid_selling_price": 0.05})  # sets prices for the system operator
-    price_heat_grid = subclasses_dictionary["Daemon"]["GridPricesDaemon"](1, {"nature": LTH.name, "grid_buying_price": 0.10, "grid_selling_price": 0.08})  # sets prices for the system operator
+    price_manager_grid = subclasses_dictionary["Daemon"]["PriceManagerDaemon"]("grid_prices", {"nature": LVE.name, "buying_price": 0.2, "selling_price": 0.05})  # sets prices for TOU rate
+    
+    # limit prices
+    # the following daemons fix the maximum and minimum price at which energy can be exchanged
+    limit_prices_elec_grid = subclasses_dictionary["Daemon"]["LimitPricesDaemon"]({"nature": LVE.name, "limit_buying_price": 0.2, "limit_selling_price": 0.05})  # sets limit price accepted
+    limit_prices_heat_grid = subclasses_dictionary["Daemon"]["LimitPricesDaemon"]({"nature": LTH.name, "limit_buying_price": 0.10, "limit_selling_price": 0.08})  # sets limit prices accepted
     
 The second block simulates meteorology. Most of these daemons need a location. The location is the place the meteorological values represent and must have been defined before the case redaction. They can be found in the same directory as the subclass itself (lib/Subclasses/Daemon/NameOfTheSubclass).
     
@@ -218,6 +136,98 @@ The second block simulates meteorology. Most of these daemons need a location. T
     # this daemon is responsible for updating the value of raw solar Wind
     wind_daemon = subclasses_dictionary["Daemon"]["WindDaemon"]({"location": "Pau"})
 
+### Manual creation of [agents](https://github.com/GAP4HS3/code-one/wiki/Classes:Agent)
+An agent only needs a name to be created.
+
+    # the first block corresponds to the producers
+    PV_producer = Agent("PV_producer")  # creation of an agent
+    
+    WT_producer = Agent("WT_producer")  # creation of an agent
+    
+    DHN_producer = Agent("DHN_producer")  # creation of an agent
+    
+    # the second block corresponds to the grid managers (i.e the owners of the aggregators)
+    grid_manager = Agent("grid_manager")  # creation of an agent
+    
+    local_electrical_grid = Agent("local_electrical_grid")  # creation of an agent
+    
+    DHN_manager = Agent("DHN_manager")  # creation of an agent
+
+### Manual creation of [contracts](https://github.com/GAP4HS3/code-one/wiki/Classes:Contract)
+Contracts need a name, a nature and an identifier. The identifier is used by the contract to get the relevant tariffs: for each identifier, a daemon must be created. This daemon will manage the prices for buying/selling energy. As an example, it is a daemon who is in charge of shifting from on-peak prices to off-peak ones.
+
+    BAU_elec = subclasses_dictionary["Contract"]["EgoistContract"]("BAU_elec", LVE, price_manager_elec_TOU)
+    
+    cooperative_contract_elec = subclasses_dictionary["Contract"]["CooperativeContract"]("cooperative_contract_elec", LVE, price_manager_elec_flat)  # a contract
+    
+    cooperative_contract_heat = subclasses_dictionary["Contract"]["CooperativeContract"]("cooperative_contract_heat", LTH, price_manager_heat)
+    
+    contract_grid = subclasses_dictionary["Contract"]["EgoistContract"]("grid_prices_manager", LVE, price_manager_grid)  # this contract is the one between the local electrical grid and the national one
+
+### Creation of [aggregators](https://github.com/GAP4HS3/code-one/wiki/Classes:Cluster)
+Just like for the strategies, where a false strategy was needed to represent the national electric grid, we need to create a aggregator representing it. Consequently, we have to create 3 different aggregators.
+
+
+**Note** that the order of definition is important: a aggregator must choose its superior aggregator (if it wants one) during its definition. Therefore, the superior has to be created before. Here, the order is the following:
+* the national electrical grid
+* the local electrical grid, managed by the national electrical grid
+* the district heating network, managed by the local electrical grid (via the heatpump)
+
+
+The national electrical grid aggregator has no superior.
+    
+    # we create a first aggregator who represents the national electrical grid
+    aggregator_name = "Enedis"
+    aggregator_grid = Aggregator(aggregator_name, LVE, grid_strategy, grid_manager)
+
+The local electrical grid aggregator has a supervisor, who is the national electrical grid. Meanwhile, it doesn't indicate nor the efficiency with which it exchanges with it nor the maximal power of the connection between them. By default, the value of efficiency is 1 (no loss or gain) and the maximal power is the infinite (we can exchange as much energy as we want).
+
+    # here we create a second one put under the orders of the first
+    aggregator_name = "general_aggregator"
+    aggregator_elec = Aggregator(aggregator_name, LVE, strategy_elec, local_electrical_grid, aggregator_grid, contract_grid)  # creation of a aggregator
+
+The district heating network  has a supervisor, who is the local electrical grid. There, as the connection is made with a heatpump, we need a value for the efficiency ( 1 kWh elec = 3.6 kWh heat) and a maximum power (2 MW).
+
+    # here we create another aggregator dedicated to heat, under the order of the local electrical grid
+    aggregator_name = "Local_DHN"
+    aggregator_heat = Aggregator(aggregator_name, LTH, strategy_heat, DHN_manager, aggregator_elec, cooperative_contract_elec, 3.6, 2000)  # creation of a aggregator
+
+### Manual creation of [devices](https://github.com/GAP4HS3/code-one/wiki/Classes:Device)
+Devices are quite complex to instantiate. First, they need a name, a contract and an aggregator.
+Then, it needs two different profiles, specific to the device subclass: a user profile, modelling the habits of the owner of the device, and a technical profile, modelling the characteristics of the device itself. These profiles can be found in the same directory as the subclass itself (lib/Subclasses/Device/NameOfTheSubclass).
+Lastly, some subclasses require parameters. As an example, a surface is needed to create PV panels.
+**Note** that if your device is related to several energies, it needs one aggregator per energy.
+
+    PV_field = subclasses_dictionary["Device"]["PV"]("PV_field", BAU_elec, PV_producer, aggregator_elec, "ECOS", "ECOS_field", {"surface": 2500, "location": "Pau"})  # creation of a photovoltaic panel field
+    
+    wind_turbine = subclasses_dictionary["Device"]["WindTurbine"]("wind_turbine", cooperative_contract_elec, WT_producer, aggregator_elec, "ECOS", "ECOS", {"location": "Pau"})  # creation of a wind turbine
+    
+    heat_production = subclasses_dictionary["Device"]["DummyProducer"]("heat_production", cooperative_contract_heat, DHN_producer, aggregator_heat, "ECOS", "ECOS")  # creation of a heat production unit
+
+
+### [Automated creation of agents](https://github.com/GAP4HS3/code-one/wiki/Agent-Generation), with their own contracts and devices
+In order to create easily several thousands of dwellings, we created "agent templates". In these templates is specified the devices owned by the agent and the contracts attached to them.
+First, you need to specify the number of agents and the path to the template you have chosen (some are proposed in lib/AgentTemplates). Then, you need to specify the aggregators to which each device is linked: exactly one aggregator is needed per nature. Last, you have to specify to which range of price the contract is attached.
+
+In the following example, 9 different agent templates are used. Each block corresponds to a different kind of contract.
+In each block, three different agents are considered: a people living alone in a flat, 2 people living together in a flat and 5 people living in a house.
+
+    # BAU contracts
+    world.agent_generation(165, "cases/TutorialAndExamples/agent_templates/AgentGitHub_1_BAU.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
+    world.agent_generation(330, "cases/TutorialAndExamples/agent_templates/AgentGitHub_2_BAU.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
+    world.agent_generation(165, "cases/TutorialAndExamples/agent_templates/AgentGitHub_5_BAU.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
+    
+    # DLC contracts
+    world.agent_generation(200, "cases/TutorialAndExamples/agent_templates/AgentGitHub_1_DLC.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
+    world.agent_generation(400, "cases/TutorialAndExamples/agent_templates/AgentGitHub_2_DLC.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
+    world.agent_generation(200, "cases/TutorialAndExamples/agent_templates/AgentGitHub_5_DLC.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
+    
+    # Curtailment contracts
+    world.agent_generation(135, "cases/TutorialAndExamples/agent_templates/AgentGitHub_1_curtailment.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
+    world.agent_generation(270, "cases/TutorialAndExamples/agent_templates/AgentGitHub_2_curtailment.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
+    world.agent_generation(135, "cases/TutorialAndExamples/agent_templates/AgentGitHub_5_curtailment.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
+
+
 ### Creation of [dataloggers](https://github.com/GAP4HS3/code-one/wiki/Classes:Datalogger)
 Dataloggers are the objects in charge of exporting the results into files. For basic dataloggers, we create them first and then we add manually the keys we are interested in. Dataloggers need two additional information:
 * the name of the file where data will be exported
@@ -226,21 +236,21 @@ Dataloggers are the objects in charge of exporting the results into files. For b
 The following datalogger exports data related to the producers.
 
     # datalogger used to get back producer outputs
-    producer_datalogger = Datalogger("producer_datalogger", "ProducerBalances.txt", 1)
+    producer_datalogger = Datalogger("producer_datalogger", "ProducerBalances.txt")
     
     producer_datalogger.add(f"{PV_producer.name}.LVE.energy_erased")
-    producer_datalogger.add(f"{DHN_producer.name}.Heat.energy_erased")
+    producer_datalogger.add(f"{DHN_producer.name}.LTH.energy_erased")
     producer_datalogger.add(f"{WT_producer.name}.LVE.energy_erased")
     producer_datalogger.add(f"{PV_producer.name}.LVE.energy_sold")
-    producer_datalogger.add(f"{DHN_producer.name}.Heat.energy_sold")
+    producer_datalogger.add(f"{DHN_producer.name}.LTH.energy_sold")
     producer_datalogger.add(f"{WT_producer.name}.LVE.energy_sold")
 
 Then, there are also specialized dataloggers. The following export automatically balances related to aggregators and natures. Such dataloggers correspond to subclasses defined manually.
 
     # datalogger for balances
-    # these dataloggers record the balances for nature and  aggregator.
-    aggregator_balances = User.Dataloggers.Balances.ClusterBalanceDatalogger()
-    nature_balances = User.Dataloggers.Balances.NatureBalanceDatalogger()
+    # these dataloggers record the balances for each agent, contract, nature and  cluster
+    nature_balances = subclasses_dictionary["Datalogger"]["NatureBalancesDatalogger"]()
+    aggregator_balances = subclasses_dictionary["Datalogger"]["AggregatorBalancesDatalogger"]()
 
 ### Optional step: save the case
 If you want, you can save the world you've created using the [save command](https://github.com/GAP4HS3/code-one/wiki/Save-Load-system). It is not functional yet.

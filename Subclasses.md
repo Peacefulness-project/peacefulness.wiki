@@ -12,40 +12,120 @@ A list of the expected arguments expected to instantiate this subclass.
 When arguments are related to some datafiles, a list of the accepted arguments is given.
 
 
+## Strategy
 
-## Contract
+### AlwaysSatisfied
+This strategy always satisfy the needs. It needs to have a superior able to fulfill these needs.
 
-### FlatCooperativeContract
+It does not need any argument.
 
-### FlatCurtailmentContract
-This contract proposes a flat tariff (_i.e_ that is always the same), and where it is possible to be curtailed.
+    subclasses_dictionary["Strategy"]["AlwaysSatisfied"]()
+    
+### AutarkyEmergency
+This strategy always refuses to exchange with outside. It distributes energy by decreasing emergency of the need.
 
-Its arguments are the following:
-- name: the name of the contract
-- nature: the nature of the energy managed by the contract
-- identifier: a keyword passed later to a daemon managing the prices relevant to this contract
+It does not need any argument.
 
+    subclasses_dictionary["Strategy"]["AutarkyEmergency"]()
 
-    subclasses_dictionary["Contract"]["FlatCurtailmentContract"]("name", nature, "identifier")
+### AutarkyPartial
+This strategy always refuses to exchange with outside. It distributes energy equally between all the devices.
 
-### FlatEgoistContract
-This contract proposes a flat tariff (_i.e_ that is always the same), and where customers always get what they desire.
+It does not need any argument.
 
-Its arguments are the following:
-- name: the name of the contract
-- nature: the nature of the energy managed by the contract
-- identifier: a keyword passed later to a daemon managing the prices relevant to this contract
+    subclasses_dictionary["Strategy"]["AutarkyPartial"]()
+    
+### AutarkyQuantity
+This strategy always refuses to exchange with outside. It distributes energy by decreasing quantity of the need.
 
+It does not need any argument.
 
-    subclasses_dictionary["Contract"]["FlatEgoistContract"]("name", nature, "identifier")
+    subclasses_dictionary["Strategy"]["AutarkyQuantity"]()
 
-### TOUCompensationContract
+### AutarkyRevenues
+This strategy always refuses to exchange with outside. It distributes energy by decreasing revenues brought by the need.
 
-### TOUCooperativeContract
+It does not need any argument.
 
-### TOUEgoistContract
+    subclasses_dictionary["Strategy"]["AutarkyRevenues"]()
 
+### Grid
+This strategy represents the national grid. It is modeled as a an infinite buyer or seller.
 
+It does not need any argument.
+
+    subclasses_dictionary["Strategy"]["Grid"]()
+    
+### LightAutarkyEmergency
+This strategy exchange with outside only when it is necessary. It distributes energy by decreasing emergency of the need.
+
+It does not need any argument.
+
+    subclasses_dictionary["Strategy"]["LightAutarkyEmergency"]()
+
+### LightAutarkyPartial
+This strategy exchange with outside only when it is necessary. It distributes energy equally between all the devices.
+
+It does not need any argument.
+
+    subclasses_dictionary["Strategy"]["LightAutarkyPartial"]()
+
+### LightAutarkyPrice
+This strategy exchange with outside only when it is necessary. It distributes energy by decreasing price associated with the need.
+
+It does not need any argument.
+
+    subclasses_dictionary["Strategy"]["LightAutarkyPrice"]()
+    
+### LightAutarkyQuantity
+This strategy exchange with outside only when it is necessary. It distributes energy by decreasing quantity of the need.
+
+It does not need any argument.
+
+    subclasses_dictionary["Strategy"]["LightAutarkyQuantity"]()
+    
+### SubaggregatorHeatEmergency
+This strategy can only buy and not sell to its superior. It distributes energy by decreasing emergency of the need.
+
+It does not need any argument.
+
+    subclasses_dictionary["Strategy"]["SubaggregatorHeatEmergency"]()
+    
+### SubaggregatorHeatPartial
+This strategy can only buy and not sell to its superior. It distributes energy equally between all the devices.
+
+It does not need any argument.
+
+    subclasses_dictionary["Strategy"]["SubaggregatorPartial"]()
+    
+### SubaggregatorHeatRevenues
+This strategy can only buy and not sell to its superior. It distributes energy by decreasing revenues brought by the need.
+
+It does not need any argument.
+
+    subclasses_dictionary["Strategy"]["SubaggregatorHeatRevenues"]()
+    
+### WhenProfitableEmergency
+This strategy exchange only when it c*makes some benefits. It distributes energy by decreasing emergency of the need.
+
+It does not need any argument.
+
+    subclasses_dictionary["Strategy"]["WhenProfitableEmergency"]()
+    
+### WhenProfitablePartial
+This strategy exchange only when it c*makes some benefits. It distributes energy equally between all the devices.
+
+It does not need any argument.
+
+    subclasses_dictionary["Strategy"]["WhenProfitablePartial"]()
+    
+### WhenProfitableRevenues
+This strategy exchange only when it c*makes some benefits. It distributes energy by decreasing revenues brought by the need.
+
+It does not need any argument.
+
+    subclasses_dictionary["Strategy"]["WhenProfitableRevenues"]()
+    
 
 ## Daemon
 
@@ -61,8 +141,6 @@ Its argument is the following:
 locations available:
 - Pau
 
-### GridPricesDaemon
-
 ### IndoorTemperatureDaemon
 This daemon actualizes indoor temperature for each agent equipped with heating or cooling. Therefore, it is necessary when heating or cooling is involved.
 
@@ -72,6 +150,27 @@ It does not need any argument.
 
 
 ### IrradiationDaemon
+This daemon actualizes the irradiation value in order to calculate the solar production. Therefore, it is necessary when PV panels or solar captors are involved.
+
+Its argument is the following:
+- location: the place data represent
+
+
+    subclasses_dictionary["Daemon"]["IrradiationDaemon"]({"location": "your_location"})
+
+locations available:
+- Pau
+
+### LimitPricesDaemon
+This daemon fixes limit prices for a nature of energy. It is necessary.
+
+Its arguments are the following:
+- the name of the nature
+- limit buying price: the maximum price at which energy can be bought
+- limit selling price: the minimum price at which energy can be sold
+
+
+    subclasses_dictionary["Daemon"]["LimitPricesDaemon"]({"nature": nature.name, "limit_buying_price": number, "limit_selling_price": number}) 
 
 ### OutdoorTemperatureDaemon
 This daemon actualizes the outdoor temperature. It is necessary when heating or cooling is involved.
@@ -86,10 +185,9 @@ locations available:
 - Pau
 
 ### PriceManagerDaemon
-This daemon manages the prices associated with an identifier. This identifier is the string used when instantiating contracts. The prices here are flat, i.e they are always the same.
+This daemon manages the prices. The name of the daemon is used when instantiating contracts. The prices here are flat, i.e they are always the same.
 
 Its arguments are the following:
-- period: tu mets 1, je viens de le virer dans le code
 - nature: the nature of energy the daemon manages.
 - buying_price: the price at which **the customer buys energy to the aggregator**
 - selling_price: the price at which **the customer sells energy to the aggregator**
@@ -99,8 +197,42 @@ Its arguments are the following:
     subclasses_dictionary["Daemon"]["OutdoorTemperatureDaemon"](period, {"nature": your_nature.name, "buying_price": your_buying_price, "selling_price": your_selling_price, "identifier": your_identifier})
 
 ### PriceManagerTOUDaemon
+This daemon manages the prices. The name of the daemon is used when instantiating contracts. The prices here are flat, i.e they are always the same.
 
+Its arguments are the following:
+- nature: the nature of energy the daemon manages.
+- buying_price: the price at which **the customer buys energy to the aggregator**
+- selling_price: the price at which **the customer sells energy to the aggregator**
+- identifier: the keyword used during the definition of contracts.
+
+
+    subclasses_dictionary["Daemon"]["OutdoorTemperatureDaemon"](period, {"nature": your_nature.name, "buying_price": your_buying_price, "selling_price": your_selling_price, "identifier": your_identifier})
+    
+### PriceManagerRTPDaemon
+This daemon manages the prices. The name of the daemon is used when instantiating contracts. The prices here are flat, i.e they are always the same.
+
+Its arguments are the following:
+- nature: the nature of energy the daemon manages.
+- buying_price: the price at which **the customer buys energy to the aggregator**
+- selling_price: the price at which **the customer sells energy to the aggregator**
+- identifier: the keyword used during the definition of contracts.
+
+
+    subclasses_dictionary["Daemon"]["OutdoorTemperatureDaemon"](period, {"nature": your_nature.name, "buying_price": your_buying_price, "selling_price": your_selling_price, "identifier": your_identifier})
+    
 ### ValidationDaemon
+This daemon is here to check that some values in the catalog correspond to precalculated values.
+If a difference is detected, reference and simulation values are displayed and a summary is made at the end of the test.
+
+Its arguments are the following:
+- name: the name of this daemon
+- description: a description of what the daemon is checking
+- reference values: a dictionary where the key is the one to be checked in the catalog and
+- filename: the file where the results of the test are written
+- tolerance: the maximum difference accepted between simulated values. It is necessary not to put 0 because of the . We take 1E-6 usually.
+
+
+    subclasses_dictionary["Daemon"]["ValidationDaemon"]("your_name", {"description": description, "reference_values": {"key": [list of reference values]}, "filename": filename, "tolerance": number})
 
 ### WindDaemon
 This daemon actualizes the wind speed. It is necessary when a wind turbine is involved.
@@ -115,25 +247,95 @@ locations available:
 - Pau
 
 
+## Contract
+
+### CooperativeContract
+In this contract, it is possible to be shifted or to undergo power adjustment.
+
+Its arguments are the following:
+- name: the name of the contract
+- nature: the nature of the energy managed by the contract
+- identifier: the name of the daemon in charge of managing prices for this contract.
+
+
+    subclasses_dictionary["Contract"]["EgoistContract"]("name", nature, name of the daemon)
+    
+### CurtailmentContract
+In this contract, it is possible to be curtailed.
+
+Its arguments are the following:
+- name: the name of the contract
+- nature: the nature of the energy managed by the contract
+- identifier: the name of the daemon in charge of managing prices for this contract.
+
+
+    subclasses_dictionary["Contract"]["CurtailmentContract"]("name", nature, name of the daemon)
+
+### EgoistContract
+In this contract, customers always get what they desire.
+
+Its arguments are the following:
+- name: the name of the contract
+- nature: the nature of the energy managed by the contract
+- identifier: the name of the daemon in charge of managing prices for this contract.
+
+
+    subclasses_dictionary["Contract"]["EgoistContract"]("name", nature, name of the daemon)
+
 
 ## Datalogger
 
-### AgentBalanceDatalogger
-
-### AggregatorBalanceDatalogger
-This datalogger saves the money and energy flux for each aggregator.
+### AgentBalancesDatalogger
+This datalogger records the money and energy flux for each agent.
 
 Its argument is the following:
-- period: the frequency at which the data is saved. It is made each turn if nothing is specified.
+- period: the frequency at which the data is saved. It is made each turn if nothing is specified. If you put "global" instead of an integer, you will get only final values: minimum, maximum, mean, sum.
 
 
-    subclasses_dictionary["Datalogger"]["AggregatorBalanceDatalogger"](period)
+    subclasses_dictionary["Datalogger"]["AgentBalancesDatalogger"](integer or "global")
+    
+### AggregatorBalancesDatalogger
+This datalogger records the money and energy flux for each aggregator.
 
-### ContractBalanceDatalogger
+Its argument is the following:
+- period: the frequency at which the data is saved. It is made each turn if nothing is specified. If you put "global" instead of an integer, you will get only final values: minimum, maximum, mean, sum.
 
-### NatureBalanceDatalogger
+
+    subclasses_dictionary["Datalogger"]["AggregatorBalancesDatalogger"](integer or "global")
+
+### ContractBalancesDatalogger
+This datalogger records the money and energy flux for each contract.
+
+Its argument is the following:
+- period: the frequency at which the data is saved. It is made each turn if nothing is specified. If you put "global" instead of an integer, you will get only final values: minimum, maximum, mean, sum.
 
 
+    subclasses_dictionary["Datalogger"]["ContractBalancesDatalogger"](integer or "global")
+    
+### NatureBalancesDatalogger
+This datalogger records the energy flux for each nature.
+
+Its argument is the following:
+- period: the frequency at which the data is saved. It is made each turn if nothing is specified. If you put "global" instead of an integer, you will get only final values: minimum, maximum, mean, sum.
+
+
+    subclasses_dictionary["Datalogger"]["NatureBalancesDatalogger"](integer or "global")
+    
+### PeakToAverageDatalogger
+This datalogger calculates the peak-to-average, i.e the difference between the peak and the mean consumption and production values, for each nature.
+
+It takes no argument.
+
+    subclasses_dictionary["Datalogger"]["PeakToAverageDatalogger"]()
+
+### SelfSufficiencyDatalogger
+This datalogger calculates the self-sufficiency values, i.e the proportion of consumption satisfied by the local production and the proportion of production absorbed by the local consumption, for each aggregator.
+
+Its argument the following:
+- period: the frequency at which the data is saved. It is made each turn if nothing is specified. If you put "global" instead of an integer, you will get only final values: minimum, maximum, mean, sum.
+
+
+    subclasses_dictionary["Datalogger"]["SelfSufficiencyDatalogger"]()
 
 ## Device
 
@@ -180,35 +382,4 @@ usage_profile_name available:
 - ECOS_high: a profile used for the ECOS conference. Its max power is 6000 kW.
 
 
-## Strategy
 
-### AlwaysSatisfied
-
-### AutarkyEmergency
-This strategy always refuses to exchange with outside. It distributes energy by decreasing emergency of the need.
-
-It does not need any argument.
-
-    subclasses_dictionary["Strategy"]["AutarkyEmergency"]()
-
-### AutarkyPartial
-
-### AutarkyRevenues
-
-### Grid
-
-### LightAutarkyEmergency
-
-### SubaggregatorHeatEmergency
-
-### SubaggregatorHeatPartial
-
-### SubaggregatorHeatRevenues
-
-### WhenProfitable
-
-### WhenProfitableEmergency
-
-### WhenProfitablePartial
-
-### WhenProfitableRevenues
