@@ -1,18 +1,29 @@
 # Device
 
 ## Presentation
-The **device** class regroups all the points of **consumption, production, storage or conversion**. The main role of these object is to manage their energy: they ask or propose some energy and then adapt themselves to the decisions of the [strategy](https://github.com/GAP4HS3/code-one/wiki/Classes:Strategy).
+The **device** class regroups all the points of **consumption, production, storage or conversion**. The main role of these object is to manage their energy: they ask or propose some energy and then adapt themselves to the decisions of the [strategy](https://github.com/GAP4HS3/code-one/wiki/Classes_Strategy).
 
 This class serves as a basic class gathering generic methods and attributes for devices. 3 different types of devices have been defined: non-controllable devices (devices for an immediate need with no adaptation possible like TV or lights), shiftable devices (devices for a non immediate need, like washing machines) and adjustable devices (devices whose power can be adapted, like heating).
 Then, to each [specific kind of device](https://github.com/GAP4HS3/code-one/wiki/User%5CClasses%5CDevices/_edit) (PV panel, dishwasher, heating, battery, etc) corresponds a specific class (which can be user-defined) which inherits from one the above great types of devices. Thus, it gives to the user the possibility to modify the behavior of the devices. Therefore, the user has to create [profiles](https://github.com/GAP4HS3/code-one/wiki/User%5CData%5CConsumption-profiles) for each device.
 
-In Device definition, some methods are declared but not defined. It allows to have known methods to call for [world](https://github.com/GAP4HS3/code-one/wiki/World) and the [strategy](https://github.com/GAP4HS3/code-one/wiki/Classes:Strategy), and at the same time, allows the user to adapt the treatment that has to be done.
+In Device definition, some methods are declared but not defined. It allows to have known methods to call for [world](https://github.com/GAP4HS3/code-one/wiki/World) and the [strategy](https://github.com/GAP4HS3/code-one/wiki/Classes_Strategy), and at the same time, allows the user to adapt the treatment that has to be done.
 
-Each device must be attached to an [agent](https://github.com/GAP4HS3/code-one/wiki/Agent), who represents its owner and can be attached to a [aggregator](https://github.com/GAP4HS3/code-one/wiki/Classes:Aggregator).
+Each device must be attached to an [agent](https://github.com/GAP4HS3/code-one/wiki/Classes_Agent), who represents its owner and is attached to a [aggregator](https://github.com/GAP4HS3/code-one/wiki/Classes_Aggregator).
 A device instance can represent a lone device or a group of device having the same properties (like a PV plant).
 
+## Creation
+Creating a device requires the following information:
+* `name`, which corresponds to the `_name` attribute.
+* `contracts`, which corresponds to the values in the `_natures` attribute.
+* `agent`, which corresponds to the `_agent` attribute.
+* `aggregator`, which corresponds to the `_name` attribute.
+* `filename`, which corresponds to the `_filename` attribute.
+* `user_profile_name`, which corresponds to the `_user_profile` attribute.
+* `usage_profile_name`, which corresponds to the `_usage_profile` attribute.
+* `parameters` are optional attribute under the form of a dictionary.
+
 ## Attributes
-* `_name` is the name used in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Classes:Catalog) entries.
+* `_name` is the name used in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Classes_Catalog) entries.
 
 * `_filename` is the path to the file containing the data used by the device. It is in this file that the different profiles of devices and users will be found. Consequently, these files are attached to a subclass of device. We recommend that the file and the subclass bear the same name and that the file is defined by default in the `__init__` function.
 
@@ -30,9 +41,9 @@ A device instance can represent a lone device or a group of device having the sa
 
 * `_usage_profile`is a list containing data related to the device itself. Its content depends on the subclass to which the device belongs: a computer or a TV will have only its consumption where a heating device will have its max power specified.
 
-* `_natures` is a dictionary. Keys are [natures](https://github.com/GAP4HS3/code-one/wiki/Nature) objects and values are the [aggregators](https://github.com/GAP4HS3/code-one/wiki/Aggregator) related to them.
+* `_natures` is a dictionary. Keys are [natures](https://github.com/GAP4HS3/code-one/wiki/Classes_Nature) objects and values are the [aggregators](https://github.com/GAP4HS3/code-one/wiki/Classes_Aggregator) related to them.
 
-* `_agent` is the [agent](https://github.com/GAP4HS3/code-one/wiki/Agent) which owns the device. Note that the agent doesn't know which devices are in its possession. 
+* `_agent` is the [agent](https://github.com/GAP4HS3/code-one/wiki/Classes_Agent) which owns the device. Note that the agent doesn't know which devices are in its possession. 
 
 * `_catalog` is the reference to the catalog.
 
@@ -48,11 +59,7 @@ For each nature in `_natures`, the following entries are created:
 Note that the quantity asked/proposed for energy X can depends on the quantity asked/proposed for energy Y (co-generation, e.g). Later, assigning a "main energy" for multi-energy devices is considered.
 
 ## Methods
-* `_register_device` attaches a catalog to the device and create catalog entries relevant to all devices.
-
-* `_register` is the method called by world. It just calls `_register_device` and `_user_register`.
-
-* `_user_register` performs tasks which are specific to the needs of the user when it defines her device.
+* `reinitialize` resets the keys related to balances.
 
 * `_update` asks the device for their needs for the current moment of the simulation. It is user-defined, as, depending of the device, this function can differ a lot.
 
@@ -62,8 +69,6 @@ Note that the quantity asked/proposed for energy X can depends on the quantity a
 
 
 ## Simulation of devices
-
-
 PEACEFULNESS can simulate energy systems. Consequently, it proposes diverse devices, but need profiles of consumption for each.
 The choice we made here was to separate profiles in two parts:
 - user profiles, which are related to the habits of the agents (like the hour they come back from work or the size of the household)

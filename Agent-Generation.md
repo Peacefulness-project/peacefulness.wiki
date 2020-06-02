@@ -3,7 +3,7 @@
 ## Introduction
 As PEACEFULNESS is intended to simulate several thousands of dwellings, a method to create several dwellings in a row is available.
 
-Each dwelling is equivalent to an [agent](https://github.com/GAP4HS3/code-one/wiki/Classes%5CAgent). For each  "basic" agent is described in a dedicated file under the JSON format. This description indicates which and how much [devices](https://github.com/GAP4HS3/code-one/wiki/Classes%5CDevice) the agent owns with their characteristics and their [contracts](https://github.com/GAP4HS3/code-one/wiki/Classes%5CContract).
+Each dwelling is equivalent to an [agent](https://github.com/GAP4HS3/code-one/wiki/Classes_Agent). For each  "basic" agent is described in a dedicated file under the JSON format. This description indicates which and how much [devices](https://github.com/GAP4HS3/code-one/wiki/Classes_Device) the agent owns with their characteristics and their [contracts](https://github.com/GAP4HS3/code-one/wiki/Classes_Contract).
 
 ## Using pre-defined templates
 
