@@ -12,4 +12,4 @@ In PEACEFULNESS, each case is equivalent to a ["world"](https://github.com/GAP4H
 * [daemons](https://github.com/GAP4HS3/code-one/wiki/Classes_Daemon): daemons are objects in charge of updating data that can't be updated by other entities. For example, meteorological data is managed by daemons.
 * [dataloggers](https://github.com/GAP4HS3/code-one/wiki/Classes_Datalogger): objects in charge of exporting the results.
 
-A script corresponding to a run is available [here](https://github.com/GAP4HS3/code-one/wiki/Tutorial_creating_a_case) with detailed explanation.
+A script corresponding to a run is available [here](https://github.com/GAP4HS3/code-one/wiki/Tutorial_creating-a-case) with detailed explanation.
