@@ -1,5 +1,13 @@
-# tyyuy
+# wiki
 
-gvhdh
+## [Presentation](https://github.com/GAP4HS3/code-one/wiki)
 
-hbn,j
+## Tutorials
+
+a step by step explanation of how to create cases.
+
+[a deconstructed example of a complex case](https://github.com/GAP4HS3/code-one/wiki/Tutorial_creating-a-case)
+
+[Some tips to create a series of cases](https://github.com/GAP4HS3/code-one/wiki/Tutorial_creating-a-series-of-cases)
+
+## Code description
