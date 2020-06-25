@@ -1,10 +1,12 @@
-# wiki
+## Presentation
+### Or what are PEACEFULNESS purpose, methodology and features
 
-## [Presentation](https://github.com/GAP4HS3/code-one/wiki)
+[Presentation](https://github.com/GAP4HS3/code-one/wiki)
 
 A description of our main algorithm without code
 
-## Tutorials
+## Basic Tutorial
+### Or how to use elements already available in the code to create cases
 
 a step by step explanation of how to create cases
 
@@ -12,7 +14,11 @@ a step by step explanation of how to create cases
 
 [Some tips to create a series of cases](https://github.com/GAP4HS3/code-one/wiki/Tutorial_creating-a-series-of-cases)
 
+## Advanced tutorial
+### Or how to create agent templates, device profiles, datafiles for daemons or subclasses.
+
 ## Code description
+### Or an extensive description of classes and of the progress of a run
 
 [A description of the classes](https://github.com/GAP4HS3/code-one/wiki/Classes)
 
