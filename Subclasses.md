@@ -7,6 +7,7 @@ A description of the subclass.
 
 A list of the expected arguments expected to instantiate this subclass.
     
+    
     subclasses_dictionary["ClassName"]["SubclassName"](arguments)
     
 When arguments are related to some datafiles, a list of the accepted arguments is given.
@@ -19,12 +20,14 @@ This strategy always satisfy the needs. It needs to have a superior able to fulf
 
 It does not need any argument.
 
+
     subclasses_dictionary["Strategy"]["AlwaysSatisfied"]()
     
 ### AutarkyEmergency
 This strategy always refuses to exchange with outside. It distributes energy by decreasing emergency of the need.
 
 It does not need any argument.
+
 
     subclasses_dictionary["Strategy"]["AutarkyEmergency"]()
 
@@ -33,12 +36,14 @@ This strategy always refuses to exchange with outside. It distributes energy equ
 
 It does not need any argument.
 
+
     subclasses_dictionary["Strategy"]["AutarkyPartial"]()
     
 ### AutarkyQuantity
 This strategy always refuses to exchange with outside. It distributes energy by decreasing quantity of the need.
 
 It does not need any argument.
+
 
     subclasses_dictionary["Strategy"]["AutarkyQuantity"]()
 
@@ -47,12 +52,14 @@ This strategy always refuses to exchange with outside. It distributes energy by 
 
 It does not need any argument.
 
+
     subclasses_dictionary["Strategy"]["AutarkyRevenues"]()
 
 ### Grid
 This strategy represents the national grid. It is modeled as a an infinite buyer or seller.
 
 It does not need any argument.
+
 
     subclasses_dictionary["Strategy"]["Grid"]()
     
@@ -61,12 +68,14 @@ This strategy exchange with outside only when it is necessary. It distributes en
 
 It does not need any argument.
 
+
     subclasses_dictionary["Strategy"]["LightAutarkyEmergency"]()
 
 ### LightAutarkyPartial
 This strategy exchange with outside only when it is necessary. It distributes energy equally between all the devices.
 
 It does not need any argument.
+
 
     subclasses_dictionary["Strategy"]["LightAutarkyPartial"]()
 
@@ -75,12 +84,14 @@ This strategy exchange with outside only when it is necessary. It distributes en
 
 It does not need any argument.
 
+
     subclasses_dictionary["Strategy"]["LightAutarkyPrice"]()
     
 ### LightAutarkyQuantity
 This strategy exchange with outside only when it is necessary. It distributes energy by decreasing quantity of the need.
 
 It does not need any argument.
+
 
     subclasses_dictionary["Strategy"]["LightAutarkyQuantity"]()
     
@@ -89,12 +100,14 @@ This strategy can only buy and not sell to its superior. It distributes energy b
 
 It does not need any argument.
 
+
     subclasses_dictionary["Strategy"]["SubaggregatorHeatEmergency"]()
     
 ### SubaggregatorHeatPartial
 This strategy can only buy and not sell to its superior. It distributes energy equally between all the devices.
 
 It does not need any argument.
+
 
     subclasses_dictionary["Strategy"]["SubaggregatorPartial"]()
     
@@ -103,12 +116,14 @@ This strategy can only buy and not sell to its superior. It distributes energy b
 
 It does not need any argument.
 
+
     subclasses_dictionary["Strategy"]["SubaggregatorHeatRevenues"]()
     
 ### WhenProfitableEmergency
 This strategy exchange only when it c*makes some benefits. It distributes energy by decreasing emergency of the need.
 
 It does not need any argument.
+
 
     subclasses_dictionary["Strategy"]["WhenProfitableEmergency"]()
     
@@ -117,12 +132,14 @@ This strategy exchange only when it c*makes some benefits. It distributes energy
 
 It does not need any argument.
 
+
     subclasses_dictionary["Strategy"]["WhenProfitablePartial"]()
     
 ### WhenProfitableRevenues
 This strategy exchange only when it c*makes some benefits. It distributes energy by decreasing revenues brought by the need.
 
 It does not need any argument.
+
 
     subclasses_dictionary["Strategy"]["WhenProfitableRevenues"]()
     
@@ -188,37 +205,40 @@ locations available:
 This daemon manages the prices. The name of the daemon is used when instantiating contracts. The prices here are flat, i.e they are always the same.
 
 Its arguments are the following:
+- name: the name of the daemon
 - nature: the nature of energy the daemon manages.
 - buying_price: the price at which **the customer buys energy to the aggregator**
 - selling_price: the price at which **the customer sells energy to the aggregator**
 - identifier: the keyword used during the definition of contracts.
 
 
-    subclasses_dictionary["Daemon"]["OutdoorTemperatureDaemon"](period, {"nature": your_nature.name, "buying_price": your_buying_price, "selling_price": your_selling_price, "identifier": your_identifier})
+    subclasses_dictionary["Daemon"]["OutdoorTemperatureDaemon"](name, {"nature": your_nature.name, "buying_price": your_buying_price, "selling_price": your_selling_price, "identifier": your_identifier})
 
 ### PriceManagerTOUDaemon
 This daemon manages the prices. The name of the daemon is used when instantiating contracts. The prices here are flat, i.e they are always the same.
 
 Its arguments are the following:
+- name: the name of the daemon
 - nature: the nature of energy the daemon manages.
 - buying_price: the price at which **the customer buys energy to the aggregator**
 - selling_price: the price at which **the customer sells energy to the aggregator**
 - identifier: the keyword used during the definition of contracts.
 
 
-    subclasses_dictionary["Daemon"]["OutdoorTemperatureDaemon"](period, {"nature": your_nature.name, "buying_price": your_buying_price, "selling_price": your_selling_price, "identifier": your_identifier})
+    subclasses_dictionary["Daemon"]["OutdoorTemperatureDaemon"](name, {"nature": your_nature.name, "buying_price": your_buying_price, "selling_price": your_selling_price, "identifier": your_identifier})
     
 ### PriceManagerRTPDaemon
 This daemon manages the prices. The name of the daemon is used when instantiating contracts. The prices here are flat, i.e they are always the same.
 
 Its arguments are the following:
+- name: the name of the daemon
 - nature: the nature of energy the daemon manages.
 - buying_price: the price at which **the customer buys energy to the aggregator**
 - selling_price: the price at which **the customer sells energy to the aggregator**
 - identifier: the keyword used during the definition of contracts.
 
 
-    subclasses_dictionary["Daemon"]["OutdoorTemperatureDaemon"](period, {"nature": your_nature.name, "buying_price": your_buying_price, "selling_price": your_selling_price, "identifier": your_identifier})
+    subclasses_dictionary["Daemon"]["OutdoorTemperatureDaemon"](name, {"nature": your_nature.name, "buying_price": your_buying_price, "selling_price": your_selling_price, "identifier": your_identifier})
     
 ### ValidationDaemon
 This daemon is here to check that some values in the catalog correspond to precalculated values.
@@ -258,7 +278,7 @@ Its arguments are the following:
 - identifier: the name of the daemon in charge of managing prices for this contract.
 
 
-    subclasses_dictionary["Contract"]["EgoistContract"]("name", nature, name of the daemon)
+    subclasses_dictionary["Contract"]["EgoistContract"]("name", nature, name_of_the_daemon)
     
 ### CurtailmentContract
 In this contract, it is possible to be curtailed.
@@ -269,7 +289,7 @@ Its arguments are the following:
 - identifier: the name of the daemon in charge of managing prices for this contract.
 
 
-    subclasses_dictionary["Contract"]["CurtailmentContract"]("name", nature, name of the daemon)
+    subclasses_dictionary["Contract"]["CurtailmentContract"]("name", nature, name_of_the_daemon)
 
 ### EgoistContract
 In this contract, customers always get what they desire.
@@ -280,8 +300,20 @@ Its arguments are the following:
 - identifier: the name of the daemon in charge of managing prices for this contract.
 
 
-    subclasses_dictionary["Contract"]["EgoistContract"]("name", nature, name of the daemon)
+    subclasses_dictionary["Contract"]["EgoistContract"]("name", nature, name_of_the_daemon)
 
+### ThresholdPricesContract
+In this contract, energy is asked/proposes only when the price is below/above a defined value.
+
+Its arguments are the following:
+- name: the name of the contract
+- nature: the nature of the energy managed by the contract
+- identifier: the name of the daemon in charge of managing prices for this contract.
+- buying_threshold: the price below which energy is bought
+- selling_threshold: the price above which energy is sold
+
+
+    subclasses_dictionary["Contract"]["ThresholdPricesContract"]("name", nature, name_of_the_daemon, {"buying_threshold": number, "selling_threshold": number})
 
 ## Datalogger
 

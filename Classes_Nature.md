@@ -3,6 +3,9 @@
 ## Presentation
 A **nature** is an object which serves to identify and separate the different types of energy present in the simulation. Once they are defined, nature objects are not active during the simulation (they have no methods called during the simulation).
 
+First, there are natures, which represent the different types of energy involved in one case, such as electricity, heat or gas. These natures are only used to separate energies and does not contain physical properties in themselves.
+Examples of nature: electricity, heat, gas.
+
 ## Creation
 Creating a device requires the following information:
 * `name`, which corresponds to the `_name` attribute.

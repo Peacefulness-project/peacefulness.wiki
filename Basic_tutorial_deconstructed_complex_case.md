@@ -38,11 +38,11 @@ Creation of a world, to which all the other objects are attached.
     name_world = "disc_world"
     world = World(name_world)  # creation
 
-### Parameters
+### Settings
 Here, we have to choose a directory where results will be written.
 
-    pathExport = "cases/TutorialAndExamples/Results/disc_world"
-    world.set_directory(pathExport)  # registration 
+    pathExport = "cases/Tutorial/DeconstructedExample/Results"
+    world.set_directory(pathExport)  # registration
 
 Here, we choose the [random seed](https://en.wikipedia.org/wiki/Random_seed) used when generating random numbers is needed. The random seed can be a number or a string.
 
@@ -63,20 +63,6 @@ Here begins the real case construction. Objects are defined classes by classes i
 `subclasses["name_of_the_principal_class"]["name_of_the_subclass"](arguments)`
 
 **Note** that, as the software wants to study massive amount of devices, a method to generate them massively is proposed. Meanwhile, it is possible to create them manually, as detailed below. Generally, we generate consumers (thousands dwellings) automatically and producers (wind turbines or PV fields owners) manually.
-
-### Creation of [supervisor](https://github.com/GAP4HS3/code-one/wiki/Classes:Supervisor)
-First, we create the supervisors. In our case, we manage 2 aggregators: a district heating and a local electrical grid. Here, they are using a different strategy, but an unique strategy can be used for several aggregators.
-
-    # the BAU strategy
-    strategy_elec = subclasses_dictionary["Strategy"]["AlwaysSatisfied"]()
-    
-    # the heat strategy
-    strategy_heat = subclasses_dictionary["Strategy"]["SubaggregatorHeatEmergency"]()
-
-Moreover, as the local electrical grid is connected to the national electrical grid, we need to create a strategy representing this national electrical grid.
-    
-    # the strategy grid, which always proposes an infinite quantity to sell and to buy
-    grid_strategy = subclasses_dictionary["Strategy"]["Grid"]()
 
 ### Creation of [natures](https://github.com/GAP4HS3/code-one/wiki/Classes:Nature)
 Here, we instantiate three natures of energy.
@@ -135,6 +121,20 @@ The second block simulates meteorology. Most of these daemons need a location. T
     # Wind
     # this daemon is responsible for updating the value of raw solar Wind
     wind_daemon = subclasses_dictionary["Daemon"]["WindDaemon"]({"location": "Pau"})
+
+### Creation of [strategies](https://github.com/GAP4HS3/code-one/wiki/Classes:Supervisor)
+First, we create the supervisors. In our case, we manage 2 aggregators: a district heating and a local electrical grid. Here, they are using a different strategy, but an unique strategy can be used for several aggregators.
+
+    # the BAU strategy
+    strategy_elec = subclasses_dictionary["Strategy"]["AlwaysSatisfied"]()
+    
+    # the heat strategy
+    strategy_heat = subclasses_dictionary["Strategy"]["SubaggregatorHeatEmergency"]()
+
+Moreover, as the local electrical grid is connected to the national electrical grid, we need to create a strategy representing this national electrical grid.
+    
+    # the strategy grid, which always proposes an infinite quantity to sell and to buy
+    grid_strategy = subclasses_dictionary["Strategy"]["Grid"]()
 
 ### Manual creation of [agents](https://github.com/GAP4HS3/code-one/wiki/Classes:Agent)
 An agent only needs a name to be created.
