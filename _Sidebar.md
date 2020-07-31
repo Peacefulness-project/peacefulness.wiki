@@ -1,35 +1,36 @@
 ## Presentation
 ### Or what are PEACEFULNESS purpose, methodology and features
 
-[Presentation](https://github.com/GAP4HS3/code-one/wiki)
+[Presentation](https://github.com/GAP4HS3/code-one/wiki/Home)
 
-[A description of our main algorithm without code]()
+[A description of our main algorithm without code](https://github.com/GAP4HS3/code-one/wiki/Presentation_Algorithm)
 
 ## Basic Tutorial
 ### Or how to use elements already available in the code to create cases
 
-[A step by step explanation of how to create cases]()
+[A series of exercises to learn how to create a case](https://github.com/GAP4HS3/code-one/wiki/Basic_tutorial_Exercise_0_Presentation)
 
-[A deconstructed example of a complex case](https://github.com/GAP4HS3/code-one/wiki/Tutorial_creating-a-case)
+[A deconstructed example of a complex case](https://github.com/GAP4HS3/code-one/wiki/Basic_tutorial_Deconstructed_complex_case)
 
-[Some tips to create a series of cases](https://github.com/GAP4HS3/code-one/wiki/Tutorial_creating-a-series-of-cases)
+[A list of all subclasses with detailed explanation for users](https://github.com/GAP4HS3/code-one/wiki/Basic_tutorial_Subclasses)
 
-## Advanced tutorial
+[Some tips to create a series of cases](https://github.com/GAP4HS3/code-one/wiki/Basic_tutorial_Series_of_cases)
+
+## Advanced Utilisation
 ### Or how to create agent templates, device profiles, datafiles for daemons or subclasses.
 
-[An explanation of how devices profiles work and how to create them]()
+[An explanation of how devices profiles work and how to create them](https://github.com/GAP4HS3/code-one/wiki/Advanced_utilisations_Device_profiles)
 
-[An explanation of how agent templates work and how to create them]()
+[An explanation of how agent templates work and how to create them](https://github.com/GAP4HS3/code-one/wiki/Advanced_utilisation_Agents_templates)
 
-[An explanation of data files of daemons work and how to create them]()
+[An explanation of data files of daemons work and how to create them](https://github.com/GAP4HS3/code-one/wiki/Advanced_utilisations_Daemons_data_files)
 
 ## Code description
 ### Or an extensive description of classes and of the progress of a run
 
 [A description of the classes](https://github.com/GAP4HS3/code-one/wiki/Classes)
 
-[A description of our main algorithm with code](https://github.com/GAP4HS3/code-one/wiki/Progress-of-a-round)
+[A description of our main algorithm with code](https://github.com/GAP4HS3/code-one/wiki/Code_description_Progress_of_a_round)
 
-[the settings](https://github.com/GAP4HS3/code-one/wiki/Settings)
 
 

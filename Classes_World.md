@@ -7,6 +7,9 @@ It has several important roles:
 * it is responsible for the **general execution of the calculus**, calling methods related to the other objects;
 * it **manages the time** during the calculus.
 
+
+## Programming perspective
+
 ## Attributes
 
 ### [Time management](https://github.com/GAP4HS3/code-one/wiki/Time-management)
@@ -18,7 +21,6 @@ It has several important roles:
 * `natures` is the dictionary containing [[nature]].
 * `agents` is the dictionary containing [[agent]].
 * `clusters` is the dictionary containing [[cluster]].
-* `grids` is the dictionary containing grids name. Unlike other other dictionaries, it does not contain the object but only their name. It is useful to find the default cluster without having to search for it manually in `clusters`.
 * `devices` is the dictionary containing [[device]].
 * `dataloggers` is the dictionary containing [[datalogger]].
 * `daemons` is the dictionary containing [[daemon]].

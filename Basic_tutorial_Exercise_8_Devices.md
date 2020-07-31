@@ -1,0 +1,25 @@
+# eigth exercise: devices
+### cases/Tutorial/BasicTutorial/exercises/Tutorial_8_Devices.py
+
+### explanation
+The eigth step is to create [devices](). Devices are objects consuming or producing energy. Creating a device require many different things: a name, a [contract](), an [agent](), an [aggregator](), one or several profiles and sometimes additional parameters.\
+Profiles define the characteristics of the device. It is a dictionary containing usually 2 profiles. The first, "user", represents the habits of the owner: when they use their dishwasher, what are their temperature for heating, etc. The second, "device", represent the technical chararacteristics: how much consumes the dishwasher and what is the efficiency of the heating, etc. Devices representing producers (PV, wind turbine, etc.) need only the "device" profile. Some devices also need additional parameters, like their location.\
+Like [daemons](), [strategies]() and [contracts](), each type of device has its own subclass. Therefore, creating a device is usually done like this for a consumer `subclasses_dictionary["Device"]["NameOfTheDeviceSubclass"]("name", contract, agent, aggregator, {"user": "profile_name" "device": "profile_name"}, {"parameter": value_of_the_prameter})` and like this for a producer `subclasses_dictionary["Device"]["NameOfTheDeviceSubclass"]("name", contract, agent, aggregator, {"device": "profile_name"}, {"parameter": value_of_the_parameter})`, parameters being additional information some device subclasses need..
+
+### task
+This exercise requires you to write 6 lines:
+* create a device of 'PV' type, called "PV_field". Its contract is an "EgoistContract" contract for the low voltage electricity nature, owned by the agent "producer" and supervised by the aggregator "aggregator_elec". Its technical profile is "standard_field", its surface is 1000 m2 and it is located is "Pau".
+
+* create a device of 'WindTurbine' type, called "wind_turbine". Its contract is a "CurtailmentContract" for the low voltage electricity nature, owned by the agent "producer" and supervised by the aggregator "aggregator_elec". Its technical profile is "standard" and it is located is "Pau".
+
+* create a device of 'Background' type, called "background". Its contract is an "EgoistContract" contract for the low voltage electricity nature, owned by the agent "consumer" and supervised by the aggregator "aggregator_elec". Its user profile is "family" and its technical profile is "family".
+
+* create a device of 'Dishwasher' type, called "dishwasher". Its contract is an "EgoistContract" contract for the low voltage electricity nature, owned by the agent "consumer" and supervised by the aggregator "aggregator_elec". Its user profile is "family" and its technical profile is "medium_consumption".
+
+* create a device of 'HotWaterTank' type, called "hot_water_tank". Its contract is a "CooperativeContract" for the low temperature heat nature, owned by the agent "consumer" and supervised by the aggregator "aggregator_heat". Its user profile is "family" and its technical profile is "family_heat".
+
+* create a device of 'Heating' type, called "heating". Its contract is a "CooperativeContract" for the low temperature heat nature, owned by the agent "consumer", and supervised by the aggregator "aggregator_heat". Its user profile is "residential" and its technical profile is "house_heat" and is located is "Pau".
+
+
+### [Previous exercise]()
+### [Next exercise]()

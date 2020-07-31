@@ -1,0 +1,20 @@
+# Sixth exercise: contracts
+### cases/Tutorial/BasicTutorial/exercises/Tutorial_6_Contracts.py
+
+### explanation
+The sixth step is to create [contracts](). Contracts define the rules between [devices](), [aggregators]() and their supervisor, especially the pricing. Creating a contract requires a name, the [nature]() managed by this contract and a [price_manager_daemon]().\
+Like [daemons](), each specific contract corresponds to a subclass. Therefore, creating a contract is done like this `subclasses_dictionary["Contract"]["NameOfTheContractSubclass"]("name", nature, price_manager_daemon, {"parameter": value_of_the_prameter})`, parameters being additional information some contract subclasses need.
+
+### task
+This exercise requires you to write 3 lines:
+* create a contract of 'EgoistContract' type, called "elec_contract_egoist". It is associated with the low voltage electricity nature and with the price manager daemon managing the TOU tariff of the low voltage electricity nature.
+
+* create a contract of 'CurtailmentContract' type, called "elec_contract_curtailment". It is associated with the low voltage electricity nature and with the price manager daemon managing the TOU tariff of the low voltage electricity nature.
+
+* create a contract of 'CooperativeContract' type, called "heat_contract_cooperative". It is associated with the low temperature heat nature and with the price manager daemon managing the TOU tariff of the low temperature heat nature.
+
+
+### [Previous exercise]()
+### [Next exercise]()
+
+

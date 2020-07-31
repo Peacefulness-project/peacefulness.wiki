@@ -5,8 +5,9 @@
 
 **Note that, as contracts are generally subclasses, the type signature and the attributes can vary.**
 
+## Programming perspective
 
-## Creation
+### Creation
 Creating a contract requires the following information:
 * `name`, which corresponds to the `_name` attribute
 * `nature`, which corresponds to the `_nature` attribute.
@@ -14,7 +15,7 @@ Creating a contract requires the following information:
 * `parameters` are optional attribute under the form of a dictionary.
 
 
-## Attributes
+### Attributes
 * `_name` is the root used for the name of the keys in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Classes_Catalog).
 
 * `_nature`, the unique nature in relation with this contract.
@@ -27,14 +28,14 @@ Creating a contract requires the following information:
 
 * `_catalog` is the reference to the catalog.
 
-## Catalog keys
+### Catalog keys
 * `name.money_earned` is the quantity of money earned by all the devices having this contract during the current round
 * `name.money_spent` is the quantity of money spent by all the devices having  this contract during the current round 
 * `name.energy_bought` is the quantity of energy bought by all the devices having  this contract during the current round
 * `name.energy_sold` is the quantity of energy sold by all the devices having  this contract during the current round.
 
 
-## Methods
+### Methods
 * `reinitialize` resets the keys related to balances.
 * `contract_modification` adds a price and may modify the message sent by the devices during the ascendant phase.
 * `billing` may modify the message sent by the aggregator to the device during the descendant phase.

@@ -1,0 +1,20 @@
+# seventh exercise: aggregators
+### cases/Tutorial/BasicTutorial/exercises/Tutorial_7_Aggregators.py
+
+### explanation
+The seventh step is to create [aggregators](). Aggregators can be in charge of [devices]() and other aggregators, applying to them its [strategy](). An aggregator needs at least a name, a [nature](), a strategy and an [agent](). Is the aggregator has a superior aggregator, it needs 4 additional information: the superior aggregator, the contract, the efficiency and the maximum capacity (in kW). By default, efficiency is equal to 1 and capacity is infinite.\
+Therefore, creating an aggregator is done like this `Aggregator("name", nature, strategy, agent)` or like this `Aggregator("name", nature, strategy, agent, superior_aggregator, contract, efficiency, capacity)`.
+
+### task
+This exercise requires you to write 3 lines:
+* create a general electrical aggregator called "grid". It is associated with the low voltage electricity nature, applies the "Grid" strategy and is owned by the agent "aggregators_owner".
+
+* create an aggregator called "aggregator_elec". It is associated with the low voltage electricity nature, applies the strategy "AlwaysSatisfied" and owned by the agent "aggregators_owner". Its superior is the aggregator "grid" and its contract is business as usual.
+
+* create an aggregator called "aggregator_heat". It is associated with the low temperature nature, applies the strategy "LightAutarkyEmergency" and owned by the agent "aggregators_owner". Its superior with the general electrical aggregator, its contract is business as usual "EgoistContract", its efficiency is 3.5 and the maximum power is 1 MW.
+
+
+### [Previous exercise]()
+### [Next exercise]()
+
+
