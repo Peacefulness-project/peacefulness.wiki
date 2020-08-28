@@ -241,6 +241,8 @@ Its arguments are the following:
 
     subclasses_dictionary["Daemon"]["OutdoorTemperatureDaemon"](name, {"nature": your_nature.name, "buying_price": your_buying_price, "selling_price": your_selling_price, "identifier": your_identifier})
     
+### SunPositionDaemon
+
 ### ValidationDaemon
 This daemon is here to check that some values in the catalog correspond to precalculated values.
 If a difference is detected, reference and simulation values are displayed and a summary is made at the end of the test.
@@ -254,6 +256,8 @@ Its arguments are the following:
 
 
     subclasses_dictionary["Daemon"]["ValidationDaemon"]("your_name", {"description": description, "reference_values": {"key": [list of reference values]}, "filename": filename, "tolerance": number})
+
+### WaterFlowDaemon
 
 ### WindDaemon
 This daemon actualizes the wind speed. It is necessary when a wind turbine is involved.
@@ -384,10 +388,10 @@ Its arguments are the following:
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
 * user_profile_name: the profile corresponding to the user habits
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
 
 
-    subclasses_dictionary["Device"]["Background"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "usage_profile_name"})
+    subclasses_dictionary["Device"]["Background"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "technical_profile_name"})
     
 "user" profiles available:
 
@@ -402,10 +406,10 @@ Its arguments are the following:
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
 * user_profile_name: the profile corresponding to the user habits
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
 
 
-    subclasses_dictionary["Device"]["Dishwasher"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "usage_profile_name"})
+    subclasses_dictionary["Device"]["Dishwasher"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "technical_profile_name"})
     
 "user" profiles available:
 
@@ -420,13 +424,31 @@ Its arguments are the following:
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
 * user_profile_name: the profile corresponding to the user habits
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
-* location: the place where this device is installed. It must correspond to a location updated by an [outdoor temperature daemon]()
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
+* outdoor_temperature_daemon: the [outdoor temperature daemon]() managing the value of outdoor temperature used by this device
 
 
-    subclasses_dictionary["Device"]["Cooling"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "usage_profile_name"}, {"location": "your_location"})
+    subclasses_dictionary["Device"]["Cooling"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "technical_profile_name"}, {"outdoor_temperature_daemon": outdoor_temperature_daemon})
     
 "user" profiles available:
+
+"device" profiles available:
+
+### CylindroParabolicCSP
+This device represents a cylindro-parabolic plant producing electricity.
+
+Its arguments are the following:
+* name: the name of the device
+* contract: the contract attached to this device
+* agent: the owner of this device
+* aggregator: the aggregator responsible for this device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
+* surface: the total surface covered by the receptor in m²
+* irradiation_daemon: the [irradiation daemon]() managing the value of direct normal irradiation used by this device
+* outdoor_temperature_daemon: the [outdoor temperature daemon]() managing the value of outdoor temperature used by this device
+
+
+    subclasses_dictionary["Device"]["CylindroParabolicCSP"]("name", contract, agent, aggregator, {"device": "technical_profile_name"}, {"surface": number, "irradiation_daemon": irradiation_daemon, "outdoor_temperature_daemon": outdoor_temperature_daemon})
 
 "device" profiles available:
 
@@ -439,14 +461,37 @@ Its arguments are the following:
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
 * user_profile_name: the profile corresponding to the user habits
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
 
 
-    subclasses_dictionary["Device"]["Dishwasher"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "usage_profile_name"})
+    subclasses_dictionary["Device"]["Dishwasher"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "technical_profile_name"})
     
 "user" profiles available:
 
 "device" profiles available:
+
+### DomesticHeatPump
+This device represents a PV with a static efficiency. It can represent both a single panel or an entire field, depending of the number of panels you indicated.
+
+Its arguments are the following:
+* name: the name of the device
+* contract: the contract attached to this device
+* agent: the owner of this device
+* aggregator: the aggregator responsible for this device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
+* panels: the number of panels. The surface of one panel can be found in the profile
+* irradiation_daemon: the [irradiation daemon]() managing the value of total irradiation used by this device
+
+
+    subclasses_dictionary["Device"]["DomesticHeatPump"]("name", contract, agent, aggregator, {"device": "technical_profile_name"}, {"surface": number, "irradiation_daemon": irradiation_daemon})
+
+"device" profiles available:
+
+### DomesticHeatPumpReversible
+
+### ElectricDam
+
+### FuelCell
 
 ### Dryer
 This device represents a dryer.
@@ -457,10 +502,10 @@ Its arguments are the following:
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
 * user_profile_name: the profile corresponding to the user habits
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
 
 
-    subclasses_dictionary["Device"]["Dryer"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "usage_profile_name"})
+    subclasses_dictionary["Device"]["Dryer"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "technical_profile_name"})
     
 "user" profiles available:
 
@@ -475,10 +520,10 @@ Its arguments are the following:
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
 * user_profile_name: the profile corresponding to the user habits
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
 
 
-    subclasses_dictionary["Device"]["Dryer"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "usage_profile_name"})
+    subclasses_dictionary["Device"]["Dryer"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "technical_profile_name"})
     
 "user" profiles available:
 
@@ -492,10 +537,28 @@ Its arguments are the following:
 * contract: the contract attached to this device
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
 
 
-    subclasses_dictionary["Device"]["DummyProducer"]("name", contract, agent, aggregator, {"device": "usage_profile_name"})
+    subclasses_dictionary["Device"]["DummyProducer"]("name", contract, agent, aggregator, {"device": "technical_profile_name"})
+
+"device" profiles available:
+
+### FresnelSolarPlant
+This device represents a cylindro-parabolic plant producing electricity.
+
+Its arguments are the following:
+* name: the name of the device
+* contract: the contract attached to this device
+* agent: the owner of this device
+* aggregator: the aggregator responsible for this device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
+* surface: the total surface covered by the receptor in m²
+* irradiation_daemon: the [irradiation daemon]() managing the value of direct normal irradiation used by this device
+* outdoor_temperature_daemon: the [outdoor temperature daemon]() managing the value of outdoor temperature used by this device
+
+
+    subclasses_dictionary["Device"]["FresnelSolarPlant"]("name", contract, agent, aggregator, {"device": "technical_profile_name"}, {"surface": number, "irradiation_daemon": irradiation_daemon, "outdoor_temperature_daemon": outdoor_temperature_daemon})
 
 "device" profiles available:
 
@@ -508,11 +571,11 @@ Its arguments are the following:
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
 * user_profile_name: the profile corresponding to the user habits
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
-* location: the place where this device is installed. It must correspond to a location updated by an [outdoor temperature daemon]()
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
+* outdoor_temperature_daemon: the [outdoor temperature daemon]() managing the value of outdoor temperature used by this device
 
 
-    subclasses_dictionary["Device"]["Heating"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "usage_profile_name"}, {"location": "your_location"})
+    subclasses_dictionary["Device"]["Heating"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "technical_profile_name"}, {"outdoor_temperature_daemon": outdoor_temperature_daemon})
     
 "user" profiles available:
 
@@ -530,11 +593,11 @@ Its arguments are the following:
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
 * user_profile_name: the profile corresponding to the user habits
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
-* location: the place where this device is installed. It must correspond to a location updated by a [cold water daemon]()
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
+* cold_water_temperature_daemon: the [cold_water temperature daemon]() managing the value of cold water temperature in the pipes used by this device
 
 
-    subclasses_dictionary["Device"]["HotWaterTank"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "usage_profile_name"}, {"location": "your_location"})
+    subclasses_dictionary["Device"]["HotWaterTank"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "technical_profile_name"}, {"cold_water_temperature": cold_water_temperature_daemon})
     
 "user" profiles available:
 
@@ -549,11 +612,11 @@ Its arguments are the following:
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
 * user_profile_name: the profile corresponding to the user habits
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
-* location: the place where this device is installed. It must correspond to a location updated by a [cold water daemon]()
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
+* cold_water_temperature_daemon: the [cold_water temperature daemon]() managing the value of cold water temperature in the pipes used by this device
 
 
-    subclasses_dictionary["Device"]["InstantHotWaterTank"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "usage_profile_name"}, {"location": "your_location"})
+    subclasses_dictionary["Device"]["InstantHotWaterTank"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "technical_profile_name"}, {"cold_water_temperature": cold_water_temperature_daemon})
     
 "user" profiles available:
 
@@ -567,27 +630,45 @@ Its arguments are the following:
 * contract: the contract attached to this device
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
 
 
-    subclasses_dictionary["Device"]["Methanizer"]("name", contract, agent, aggregator, {"device": "usage_profile_name"})
+    subclasses_dictionary["Device"]["Methanizer"]("name", contract, agent, aggregator, {"device": "technical_profile_name"})
 
 "device" profiles available:
 
 ## PV
-This device represents a PV. It can represent both a single panel or an entire field, depending of the surface you indicated.
+This device represents a PV with a static efficiency. It can represent both a single panel or an entire field, depending of the number of panels you indicated.
 
 Its arguments are the following:
 * name: the name of the device
 * contract: the contract attached to this device
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
-* surface: the total surface covered by the panel(s) in m²
-* location: the place where this device is installed. It must correspond to a location updated by an [irradiation daemon]()
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
+* panels: the number of panels. The surface of one panel can be found in the profile
+* irradiation_daemon: the [irradiation daemon]() managing the value of total irradiation used by this device
 
 
-    subclasses_dictionary["Device"]["PV"]("name", contract, agent, aggregator, {"device": "usage_profile_name"}, {"surface": number, "location": "your_location"})
+    subclasses_dictionary["Device"]["PV"]("name", contract, agent, aggregator, {"device": "technical_profile_name"}, {"surface": number, "irradiation_daemon": irradiation_daemon})
+
+"device" profiles available:
+
+## PVAdvanced
+This device represents a PV with a dynamic efficiency. It can represent both a single panel or an entire field, depending of the number of panels you indicated.
+
+Its arguments are the following:
+* name: the name of the device
+* contract: the contract attached to this device
+* agent: the owner of this device
+* aggregator: the aggregator responsible for this device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
+* panels: the number of panels. The surface of one panel can be found in the profile
+* irradiation_daemon: the [irradiation daemon]() managing the value of total irradiation used by this device
+* outdoor_temperature_daemon: the [outdoor temperature daemon]() managing the value of outdoor temperature used by this device
+
+
+    subclasses_dictionary["Device"]["PVAdvanced"]("name", contract, agent, aggregator, {"device": "technical_profile_name"}, {"surface": number, "irradiation_daemon": irradiation_daemon, "outdoor_temperature_daemon": outdoor_temperature_daemon})
 
 "device" profiles available:
 
@@ -600,32 +681,51 @@ Its arguments are the following:
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
 * user_profile_name: the profile corresponding to the user habits
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
 
 
-    subclasses_dictionary["Device"]["Refrigerator"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "usage_profile_name"})
+    subclasses_dictionary["Device"]["Refrigerator"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "technical_profile_name"})
 
 "user" profiles available:
 
 "device" profiles available:
 
 ### SolarThermalCollector
-This device represents a solar thermal collector. It can represent both a single panel or an entire field, depending of the surface you indicated.
+This device represents a solar thermal collector. It can represent both a single panel or an entire field, depending of the number of panels you indicated.
 
 Its arguments are the following:
 * name: the name of the device
 * contract: the contract attached to this device
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
-* surface: the total surface covered by the panel(s)
-* location: the place where this device is installed. It must correspond to a location updated by an [irradiation daemon]()
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
+* panels: the number of panels. The surface of one panel can be found in the profile
+* irradiation_daemon: the [irradiation daemon]() managing the value of direct normal irradiation used by this device
+* outdoor_temperature_daemon: the [outdoor temperature daemon]() managing the value of outdoor temperature used by this device
 
 
-    subclasses_dictionary["Device"]["SolarThermalCollector"]("name", contract, agent, aggregator, {"device": "usage_profile_name"}, {"surface": number, "location": "your_location"})
+    subclasses_dictionary["Device"]["SolarThermalCollector"]("name", contract, agent, aggregator, {"device": "technical_profile_name"}, {"panels": number, "irradiation_daemon": irradiation_daemon, "outdoor_temperature_daemon": outdoor_temperature_daemon})
 
 "device" profiles available:
-    
+   
+### SolarTower
+This device represents a cylindro-parabolic plant producing electricity.
+
+Its arguments are the following:
+* name: the name of the device
+* contract: the contract attached to this device
+* agent: the owner of this device
+* aggregator: the aggregator responsible for this device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
+* surface: the total surface covered by the captors in m²
+* irradiation_daemon: the [irradiation daemon]() managing the value of direct normal irradiation used by this device
+* outdoor_temperature_daemon: the [outdoor temperature daemon]() managing the value of outdoor temperature used by this device
+
+
+    subclasses_dictionary["Device"]["SolarTower"]("name", contract, agent, aggregator, {"device": "technical_profile_name"}, {"surface": number, "irradiation_daemon": irradiation_daemon, "outdoor_temperature_daemon": outdoor_temperature_daemon})
+
+"device" profiles available:
+
 ### WashingMachine
 This device represents a washing machine.
 
@@ -635,10 +735,10 @@ Its arguments are the following:
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
 * user_profile_name: the profile corresponding to the user habits
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
 
 
-    subclasses_dictionary["Device"]["WashingMachine"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "usage_profile_name"}, {"location": "your_location"})
+    subclasses_dictionary["Device"]["WashingMachine"]("name", contract, agent, aggregator, {"user": "user_profile_name", "device": "technical_profile_name"})
 
 "user" profiles available:
 
@@ -652,16 +752,32 @@ Its arguments are the following:
 * contract: the contract attached to this device
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
-* usage_profile_name: the profile corresponding to the technical characteristics of the device
-* location: the place where this device is installed. It must correspond to a location updated by a [wind daemon]()
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
+* wind_speed_daemon: the [wind_speed daemon]() managing the value of wind speed used by this device
 
 
-    subclasses_dictionary["Device"]["WindTurbine"]("name", contract, agent, aggregator, {"device": "usage_profile_name"}, {"location": "your_location"})
+    subclasses_dictionary["Device"]["WindTurbine"]("name", contract, agent, aggregator, {"device": "technical_profile_name"}, {"wind_speed_daemon": wind_speed_daemon})
 
 "device" profiles available:
 * ECOS: a profile used for the ECOS conference. Its max power is 1500 kW.
 * ECOS_low: a profile used for the ECOS conference. Its max power is 2000 kW.
 * ECOS_high: a profile used for the ECOS conference. Its max power is 6000 kW.
 
+### WindTurbineAdvanced
+This device represents a wind turbine.
+
+Its arguments are the following:
+* name: the name of the device
+* contract: the contract attached to this device
+* agent: the owner of this device
+* aggregator: the aggregator responsible for this device
+* technical_profile_name: the profile corresponding to the technical characteristics of the device
+* wind_speed_daemon: the [wind_speed daemon]() managing the value of wind speed used by this device
+* outdoor_temperature_daemon: the [outdoor temperature daemon]() managing the value of outdoor temperature used by this device
+
+
+    subclasses_dictionary["Device"]["WindTurbineAdvanced"]("name", contract, agent, aggregator, {"device": "technical_profile_name"}, {"wind_speed_daemon": wind_speed_daemon, "outdoor_temperature_daemon": outdoor_temperature_daemon})
+
+"device" profiles available:
 
 
