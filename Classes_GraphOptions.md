@@ -1,6 +1,6 @@
 # GraphOptions
 ## Presentation
-Graph options define the format of the graph and the type of drawing
+Graph options define the format of the graph and the type of drawing: "single_series" correspond to a graph with a single Y axis and "multiple_series" to a graph with 2 Y axis.
  
  The formats available are "csv", "LaTeX" and "matplotlib". While "csv" returns a csv file, "LaTeX" returns a tex file ready for compilation and "matplotlib" returns a python file ready to be run.
  

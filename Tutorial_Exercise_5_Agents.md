@@ -2,7 +2,7 @@
 ### cases/Tutorial/BasicTutorial/exercises/Tutorial_5_Agents.py
 
 ### explanation
-The fifth step is to create [agents](). Agent represent the owner of [aggregators](), [devices]() and sometimes other agents. An agent is typically created like this `Agent("name", superior_agent)`, the superior agent being optional.
+The fifth step is to create [agents](https://github.com/GAP4HS3/code-one/wiki/Classes_Agent). Agent represent the owner of [aggregators](https://github.com/GAP4HS3/code-one/wiki/Classes_Aggregator), [devices](https://github.com/GAP4HS3/code-one/wiki/Classes_Device) and sometimes other agents. An agent is typically created like this `Agent("name", superior_agent)`, the superior agent being optional.
 
 ### task
 This exercise requires you to write 3 lines:

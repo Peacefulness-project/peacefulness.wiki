@@ -27,7 +27,7 @@ Example:
 
 * `_catalog` is the reference to the catalog.
 
-* `_parameters` is a list containing all the parameters the user can need for his own subclasses. The only purpose of this attribute is to allow user-defined subclasses of daemons to be exported easily for the [save/load](https://github.com/GAP4HS3/code-one/wiki/) system.
+* `_parameters` is a list containing all the parameters the user can need for his own subclasses. The only purpose of this attribute is to allow user-defined subclasses of daemons to be exported easily for the [save/load](https://github.com/GAP4HS3/code-one/wiki/Basic_information_Save_load_system.md) system.
 
 ### Methods
 * `_launch` checks if the daemon has to be activated. It it is the case, it calls `_process`.

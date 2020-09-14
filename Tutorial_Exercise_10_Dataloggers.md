@@ -2,10 +2,10 @@
 ### cases/Tutorial/BasicTutorial/exercises/Tutorial_10_Dataloggers.py
 
 ### explanation
-The penultimate step is to create [dataloggers](). Datloggers export data in a ".txt" format and are also in charge of preformating graphs. 
+The penultimate step is to create [dataloggers](https://github.com/GAP4HS3/code-one/wiki/Classes_Datalogger). Datloggers export data in a ".txt" format and are also in charge of preformating graphs. 
 
 #### Key export
-Both the datalogger class and subclasses are used when creating a case. Same as in the previous exercises, dataloggers subclasses can be found [there](https://github.com/GAP4HS3/code-one/wiki/Basic_information_Subclasses.md) and need different arguments one from another: `subclasses_dictionary["Device"]["NameOfTheDataloggerSubclass"](period, graph_options)`.
+Both the datalogger class and subclasses are used when creating a case. Same as in the previous exercises, dataloggers subclasses can be found [there](https://github.com/GAP4HS3/code-one/wiki/Basic_information_Subclasses) and need different arguments one from another: `subclasses_dictionary["Device"]["NameOfTheDataloggerSubclass"](period, graph_options)`.
 
 
 A simple datalogger is created in two steps. First, the datalogger itself is created: `datalogger = Datalogger("name", "filename", period, graph_options, graph_labels)`. By default, the period is 1 iteration (the datalogger is activated at each turn) and graph_options and graph_labels are optional.

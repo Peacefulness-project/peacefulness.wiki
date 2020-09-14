@@ -2,11 +2,11 @@
 ### cases/Tutorial/BasicTutorial/exercises/Tutorial_3_Daemons.py
 
 ### explanation
-The third step is to create [daemons](). Roughly, daemons are here to update values not managed by other objects, like the irradiation, the price of energy or the indoor temperature of buildings. Most daemons do not need to be always created, but are required by other objects: as an example, a daemon in charge of the wind speed is not useful as long as no wind turbine is created.
+The third step is to create [daemons](https://github.com/GAP4HS3/code-one/wiki/Classes_Daemon). Roughly, daemons are here to update values not managed by other objects, like the irradiation, the price of energy or the indoor temperature of buildings. Most daemons do not need to be always created, but are required by other objects: as an example, a daemon in charge of the wind speed is not useful as long as no wind turbine is created.
 
 To each category of daemon corresponds a subclass. As an example, a daemon managing irradiation belongs to the subclass "IrradiationDaemon". Concretely, it means that, unlike natures, daemons are not created like this `Daemon(arguments)` but like this `subclasses_dictionary["Daemon"]["NameOfTheDaemonSubclass"](arguments)`. For daemons, arguments are very diverse.
 
-We are using subclasses for other objects of the code like strategies, contracts, devices and dataloggers. All the subclasses used in the code are presented [there]().
+We are using subclasses for other objects of the code like strategies, contracts, devices and dataloggers. All the subclasses used in the code are presented [there](https://github.com/GAP4HS3/code-one/wiki/Basic_information_Subclasses).
 
 
 ### task

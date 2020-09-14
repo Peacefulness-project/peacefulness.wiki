@@ -2,7 +2,7 @@
 ### cases/Tutorial/BasicTutorial/exercises/Tutorial_7_Aggregators.py
 
 ### explanation
-The seventh step is to create [aggregators](). Aggregators can be in charge of [devices]() and other aggregators, applying to them its [strategy](). An aggregator needs at least a name, a [nature](), a strategy and an [agent](). Is the aggregator has a superior aggregator, it needs 4 additional information: the superior aggregator, the contract, the efficiency and the maximum capacity (in kW). By default, efficiency is equal to 1 and capacity is infinite.\
+The seventh step is to create [aggregators](https://github.com/GAP4HS3/code-one/wiki/Classes_Aggregator). Aggregators can be in charge of [devices](https://github.com/GAP4HS3/code-one/wiki/Classes_Device) and other aggregators, applying to them its [strategy](https://github.com/GAP4HS3/code-one/wiki/Classes_Strategy). An aggregator needs at least a name, a [nature](https://github.com/GAP4HS3/code-one/wiki/Classes_Nature), a strategy and an [agent](https://github.com/GAP4HS3/code-one/wiki/Classes_Agent). Is the aggregator has a superior aggregator, it needs 4 additional information: the superior aggregator, the contract, the efficiency and the maximum capacity (in kW). By default, efficiency is equal to 1 and capacity is infinite.\
 Therefore, creating an aggregator is done like this `Aggregator("name", nature, strategy, agent)` or like this `Aggregator("name", nature, strategy, agent, superior_aggregator, contract, efficiency, capacity)`.
 
 ### task

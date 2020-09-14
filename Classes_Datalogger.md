@@ -1,7 +1,7 @@
 # Datalogger
 
 ## Presentation
-**Datalogger** is an object managing the results dedicated to **export tables of data**: if you want to save **some data** from the simulation, you have to **put them in a datalogger**. Each datalogger creates a file (you choose the name) in which data will be written. This file is put in a "output" directory being in the "path" directory defined in [World](https://github.com/GAP4HS3/code-one/wiki/Classes_World). Dataloggers are also in charge of tracing graphs, using [graph options](https://github.com/GAP4HS3/code-one/wiki/Classes_GraphOptions), and naming the labels. Dataloggers can be created both as "normal" dataloggers" and as [subclasses](/home/tim/PycharmProjects/code-one.wiki/Basic_tutorial_Subclasses).
+**Datalogger** is an object managing the results dedicated to **export tables of data**: if you want to save **some data** from the simulation, you have to **put them in a datalogger**. Each datalogger creates a file (you choose the name) in which data will be written. This file is put in a "output" directory being in the "path" directory defined in [World](https://github.com/GAP4HS3/code-one/wiki/Classes_World). Dataloggers are also in charge of tracing graphs, using [graph options](https://github.com/GAP4HS3/code-one/wiki/Classes_GraphOptions), and naming the labels. Dataloggers can be created both as "normal" dataloggers" and as [subclasses](/home/tim/PycharmProjects/code-one.wiki/Basic_information_Subclasses).
 
 ## Creation
 The creation of a datalogger is made in 2 steps. First, the datalogger itself is created, requiring the following information:
