@@ -66,7 +66,7 @@ This exercise require you to write 24 lines:
 * add to the datalogger "consumer_datalogger_4" the key "consumer.LTH.energy_bought" as a "Y2" series, with "$\mathcal{C}$" as a legend and with a graph style "points"
 
 
-### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_9_Automated_generation.md)
-### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_11_Launch_simulations_save_load_case.md)
+### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_9_Automated_generation)
+### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_11_Launch_simulations_save_load_case)
 
 

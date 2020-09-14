@@ -21,5 +21,5 @@ This exercise requires you to write 6 lines:
 * create a device of 'Heating' type, called "heating". Its contract is a "CooperativeContract" for the low temperature heat nature, owned by the agent "consumer", and supervised by the aggregator "aggregator_heat". Its user profile is "residential" and its technical profile is "house_heat" and is located is "Pau".
 
 
-### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_7_Aggregators.md)
-### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_9_Automated_generation.md)
+### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_7_Aggregators)
+### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_9_Automated_generation)
