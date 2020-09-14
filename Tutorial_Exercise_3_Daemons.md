@@ -37,5 +37,5 @@ This exercise requires you to write 9 lines:
 * create a daemon whose role is to manage the cold water temperature. It is located in "France".
 
 
-### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/)
-### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/)
+### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_2_Natures)
+### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_4_Strategies)
