@@ -67,7 +67,6 @@ Last, temporal parameters are defined.
 * `update_time` corresponds to the operations to be performed during each round before the [[supervision|supervisor]] step. Today, it consists only in incrementing both [[physical and simulation time| time management]].
 
 ### Utility
-* `save` see [the dedicated page](https://github.com/GAP4HS3/code-one/wiki/save-load-system-(work-in-progress))
-* `load` see [the dedicated page](https://github.com/GAP4HS3/code-one/wiki/save-load-system-(work-in-progress))
+* `save_load_system` see [the dedicated page](https://github.com/GAP4HS3/code-one/wiki/Basic_information_Save_load_system.md))
 
 
