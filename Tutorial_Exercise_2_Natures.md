@@ -15,7 +15,7 @@ This exercise requires you to write 3 lines:
 
 
 ### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_1_Settings)
-### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_3_Daemons.md)
+### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_3_Daemons)
 
 
 
