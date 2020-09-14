@@ -30,5 +30,12 @@ This exercise requires you to write 9 lines:
 * create a daemon whose role is to manage the wind. It is located in "Pau".
 
 
-### [Previous exercise]()
-### [Next exercise]()
+* create a daemon whose role is to manage the wind. It is located in "Pau".
+
+* create a daemon whose role is to manage the water flow of a river. It is located in "GaveDePau_Pau".
+
+* create a daemon whose role is to manage the cold water temperature. It is located in "France".
+
+
+### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/)
+### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/)

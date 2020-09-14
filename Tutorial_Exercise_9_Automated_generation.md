@@ -8,10 +8,10 @@ Therefore, generating agents using two natures is done like this `world.agent_ge
 
 ### task
 This exercise requires you to write 1 line:
-* create automatically 500 agents using the template "DummyAgent.json". They are supervised by the aggregators "aggregators_elec" and "aggregators_heat". The management of prices is done by the daemon "price_manager_TOU_elec" for the low voltage electricity, and by the daemon "price_manager_flat_heat" for the low temperature heat.
+* create automatically 50 agents using the template "DummyAgent.json". They are supervised by the aggregators "aggregators_elec" and "aggregators_heat". The management of prices is done by the daemon "price_manager_TOU_elec" for the low voltage electricity, and by the daemon "price_manager_heat" for the low temperature heat.
 
 
 
-### [Previous exercise]()
-### [Next exercise]()
+### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_8_Devices)
+### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_10_Dataloggers)
 

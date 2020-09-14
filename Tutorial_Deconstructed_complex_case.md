@@ -59,7 +59,7 @@ Last but not least, we have to set a temporal environment: the length of a time 
 Here begins the real case construction. Objects are defined classes by classes in the following order: Strategies, natures, aggregators, contracts, agents, devices, automated generations of dwellings, daemons and dataloggers.
 ![](https://user-images.githubusercontent.com/45936732/79547540-5b177300-8094-11ea-8b9b-f882a37847b2.png)
 
-**Note** that when you create supervisors, contracts, devices, daemons (and sometimes dataloggers), you are in fact creating subclasses of them. The following way is used to instantiate classes:
+**Note** that when you create strategies, contracts, devices, daemons (and sometimes dataloggers), you are in fact creating subclasses of them. The following way is used to instantiate classes:
 `subclasses["name_of_the_principal_class"]["name_of_the_subclass"](arguments)`
 
 **Note** that, as the software wants to study massive amount of devices, a method to generate them massively is proposed. Meanwhile, it is possible to create them manually, as detailed below. Generally, we generate consumers (thousands dwellings) automatically and producers (wind turbines or PV fields owners) manually.
@@ -112,7 +112,7 @@ The second block simulates meteorology. Most of these daemons need a location. T
     
     # Water temperature
     # this daemon is responsible for the value of the water temperature in the catalog
-    water_temperature_daemon = subclasses_dictionary["Daemon"]["ColdWaterDaemon"]({"location": "Pau"})
+    water_temperature_daemon = subclasses_dictionary["Daemon"]["ColdWaterDaemon"]({"location": "France"})
     
     # Irradiation
     # this daemon is responsible for updating the value of raw solar irradiation
@@ -122,8 +122,8 @@ The second block simulates meteorology. Most of these daemons need a location. T
     # this daemon is responsible for updating the value of raw solar Wind
     wind_daemon = subclasses_dictionary["Daemon"]["WindDaemon"]({"location": "Pau"})
 
-### Creation of [strategies](https://github.com/GAP4HS3/code-one/wiki/Classes:Supervisor)
-First, we create the supervisors. In our case, we manage 2 aggregators: a district heating and a local electrical grid. Here, they are using a different strategy, but an unique strategy can be used for several aggregators.
+### Creation of [strategies](https://github.com/GAP4HS3/code-one/wiki/Classes:Strategy)
+First, we create the strategies. In our case, we manage 2 aggregators: a district heating and a local electrical grid. Here, they are using a different strategy, but an unique strategy can be used for several aggregators.
 
     # the BAU strategy
     strategy_elec = subclasses_dictionary["Strategy"]["AlwaysSatisfied"]()
@@ -180,13 +180,13 @@ The national electrical grid aggregator has no superior.
     aggregator_name = "Enedis"
     aggregator_grid = Aggregator(aggregator_name, LVE, grid_strategy, grid_manager)
 
-The local electrical grid aggregator has a supervisor, who is the national electrical grid. Meanwhile, it doesn't indicate nor the efficiency with which it exchanges with it nor the maximal power of the connection between them. By default, the value of efficiency is 1 (no loss or gain) and the maximal power is the infinite (we can exchange as much energy as we want).
+The local electrical grid aggregator has a strategy, who is the national electrical grid. Meanwhile, it doesn't indicate nor the efficiency with which it exchanges with it nor the maximal power of the connection between them. By default, the value of efficiency is 1 (no loss or gain) and the maximal power is the infinite (we can exchange as much energy as we want).
 
     # here we create a second one put under the orders of the first
     aggregator_name = "general_aggregator"
     aggregator_elec = Aggregator(aggregator_name, LVE, strategy_elec, local_electrical_grid, aggregator_grid, contract_grid)  # creation of a aggregator
 
-The district heating network  has a supervisor, who is the local electrical grid. There, as the connection is made with a heatpump, we need a value for the efficiency ( 1 kWh elec = 3.6 kWh heat) and a maximum power (2 MW).
+The district heating network  has a strategy, who is the local electrical grid. There, as the connection is made with a heatpump, we need a value for the efficiency ( 1 kWh elec = 3.6 kWh heat) and a maximum power (2 MW).
 
     # here we create another aggregator dedicated to heat, under the order of the local electrical grid
     aggregator_name = "Local_DHN"

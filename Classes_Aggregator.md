@@ -1,22 +1,25 @@
 # Aggregator
 
 ## Presentation
-**Aggregator** are managers in charge of applying the Direct-Load Control to a crowd of [devices](https://github.com/GAP4HS3/code-one/wiki/Classes_Device) and other aggregators sharing **the same [nature](https://github.com/GAP4HS3/code-one/wiki/Classes_Nature) of energy**. All aggregators need a [strategy](https://github.com/GAP4HS3/code-one/wiki/Classes_Strategy) defining the rules they apply in Direct-Load Control.
-If aggregator A manages aggregator B, we use to say that aggregator A is the superior of aggregator B and that aggregator B is a sub-aggregator of aggregator A.\
-Moreover, 
+**Aggregator** are managers in charge of applying a Direct-Load Control [strategy](https://github.com/GAP4HS3/code-one/wiki/Classes_Strategy) to a crowd of [devices](https://github.com/GAP4HS3/code-one/wiki/Classes_Device) and other aggregators sharing **the same [nature](https://github.com/GAP4HS3/code-one/wiki/Classes_Nature) of energy**. Aggregators must belong to an [agent](https://github.com/GAP4HS3/code-one/wiki/Classes_Agent), like devices.
+If aggregator A manages aggregator B, we use to say that aggregator A is the superior of aggregator B and that aggregator B is a sub-aggregator of aggregator A.
+*Last but not least, it is possible to add a forecaster to the aggregator. A forecaster makes predictions about the consumption and the production in the following turns in order to help the strategy to take relevant decisions.*
 
-### Creation
-Creating an aggregator requires at least the following information:
-* `name`, which corresponds to the `_name` attribute.
+
+## Creation
+The creation of an aggregator requires at least the following information:
+* `name`, a string used to identify the aggregator. **It must be different from other names given to other objects, whatever their class**.
 * `nature`, the only nature managed by this aggregator.
 * `strategy`, the strategy applied during the supervision.
-* `agent`, which corresponds to the `_agent` attribute.
+* `agent`, the owner of the aggregator.
 
-If a superior is wanted, the follwing arguments are necessary:
+If a superior is wanted, the following arguments are necessary:
 * `superior`, an object of class aggregator being the superior aggregator.
-* `contract`, the [contract](https://github.com/GAP4HS3/code-one/wiki/Classes_Nature) binding one aggregator to its superior.
+* `contract`, the [contract](https://github.com/GAP4HS3/code-one/wiki/Classes_Contract) binding one aggregator to its superior.
 * `efficiency`, the ratio between the quantity of energy received by the aggregator and the quantity of energy given by the superior. As an example, an aggregator with an efficiency of 2 needing 10kWh will ask only for 5kWh. The higher, the better. The default value is 1, which means that the quantity received = quantity given.
 * `capacity`, the maximum quantity of energy that can be exchanged with the superior. The default value is `inf`, which means that there is no limit.
+
+*Later: forecaster*
 
 The following lines are an example of the creation of two aggregators. aggregator_1 is not managed by another aggregator but is the superior of aggregator_2.
 
@@ -37,18 +40,21 @@ The following lines are an example of the creation of two aggregators. aggregato
 * `efficiency`is the value of the efficiency between this aggregator and its superior.
 * `capacity` is the value of the capacity between this aggregator and its superior.
 
-### Catalog entries
-* `quantities_asked` is a dictionary containing the couples quantity/price asked by this aggregator to its superior during the current round.
-* `quantities_given` is a dictionary containing the couples quantity/price given to this aggregator by its superior during the current round.
-* `energy_bought` is the quantity of energy bought by the aggregator during the round. It is a dictionary separating energy coming from `inside` and `outside`.
-* `energy_sold` is the quantity of energy sold by the aggregator during the round. It is a dictionary separating energy coming from `inside` and `outside`.
-* `money_earned` is the quantity of money earned by the aggregator during the round. It is a dictionary separating energy coming from `inside` and `outside`.
-* `money_spent` is the quantity of money spent by the aggregator during the round. It is a dictionary separating energy coming from `inside` and `outside`.
+*Later: forecaster*
 
+### Catalog entries
+* `name.energy_bought` is the quantity of energy bought by the aggregator during the round. It is a dictionary separating energy coming from `inside` and `outside`.
+* `name.energy_sold` is the quantity of energy sold by the aggregator during the round. It is a dictionary separating energy coming from `inside` and `outside`.
+* `name.money_earned` is the quantity of money earned by the aggregator during the round. It is a dictionary separating energy coming from `inside` and `outside`.
+* `name.money_spent` is the quantity of money spent by the aggregator during the round. It is a dictionary separating energy coming from `inside` and `outside`.
+For each nature in `_natures`, the following entries are created:
+* `name.nature.energy_wanted` is the quantity of energy for a specific nature which is asked or proposed by the aggregator at the current iteration.
+* `name.nature.energy_accorded` is the quantity of energy for a specific nature which is delivered or accepted by the strategy to the aggregator at the current iteration.
 
 ### Methods
 * `ask` is a recursive function. The aggregator calls the method `ask` for all its subaggregators. Then, the aggregator makes local energy balances and then formulate the couple quantity/price to its superior, according to its strategy. This chain is initiated by [world](https://github.com/GAP4HS3/code-one/wiki/Classes_World), who calls this method for all the aggregators without superiors.
 * `distribute` is a recursive function. The aggregator distributes the energy available among all its devices and subaggregators. Then it calls the method `distribute` for all its subaggregators. This chain is initiated by world, who calls this method for all the aggregators without superiors.
+* `make_balances` is a recursive function. The aggregator asks its subaggregators to make their own balances of energy and money.
 * `add_device` is a method used by devices to register themselves in the dedicated dictionary of their aggregator.
 * `add_subaggregator` is a method used by aggregators to register themselves in the dedicated dictionary of their aggregator.
 

@@ -1,10 +1,7 @@
 ### Nature
 
 ## Presentation
-A **nature** is an object which serves to identify and separate the different types of energy present in the simulation. Once they are defined, nature objects are not active during the simulation (they have no methods called during the simulation).
-
-First, there are natures, which represent the different types of energy involved in one case, such as electricity, heat or gas. These natures are only used to separate energies and does not contain physical properties in themselves.
-Examples of nature: electricity, heat, gas.
+A **nature** is an object which serves to identify and separate the different types of energy present in the simulation. Once they are defined, natures do not play an active role during the simulation. All the natures used in the different profiles are pre-defined.
 
 ## Pre-defined natures
 Natures are used to define consumption profiles of devices and agent templates. Therefore, the natures used in our default profiles and templates are hard-coded and can be imported using the following line:
@@ -30,13 +27,12 @@ The list of the pre-defined natures is the following:
 * LPG: Low Pressure Gas
 * HPG: High Pressure Gas
 
-
-## Programming perspective
-
-### Creation
-Creating a device requires the following information:
+## Creation
+The creation of a nature requires the following information:
 * `name`, which corresponds to the `_name` attribute.
 * `description` is a short description of the nature.
+
+## Programming perspective
 
 ### Attributes
 * `_name` is the name used in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Classes_Catalog) entries. It is also added to the `_list`.

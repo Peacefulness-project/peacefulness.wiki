@@ -1,6 +1,6 @@
 # Validation cases
 Validation cases are designed to test the different features of PEACEFULNESS. Each case is about one feature and checks that numerical values calculated during the run correspond to reference values.
-Most of them compare similar situations, where the feature tested is the only element changing.
+Most of them are a replication of a simple situation, where the feature tested is the only element changing. As an example, the case testing the tariffs is made of several identical devices, differentiated only by the tariffs practiced by their contracts.
 
 
 ## Agents
@@ -35,7 +35,7 @@ The background device with a TOU prices pays 10c from 23 to 7 and 20c from 7 to 
 The background device with a flat price never pays its energy the same price.
 
 
-## Converters simple
+## Converters
 This case checks that converters are working well. There are two aggregators, one electrical and one "heat". There is a background device wanting to consume heat. One converter is placed between the electrical and the heat aggregators and is the only thing able to supply the background device.
 
 Then, the converter must produce exactly the amount of heat consumed by the background device on the heat aggregator side. On the electrical side, the converter must consume 3.6 (its efficiency) less.
@@ -99,7 +99,7 @@ This case checks that natures work equally. Several background devices are creat
 Three natures are tested:
 - LVE: low voltage electricity, used in the domestic devices relying on electricity
 - LTH: low temperature heat, used in domestic devices relying on heat
-- LPG: low pressure gas, used in... Look ! A plane !
+- LPG: low pressure gas, used in domestic devices relying on gas
 
 As natures should not behave differently, all the devices must consume the same amount of energy.
 

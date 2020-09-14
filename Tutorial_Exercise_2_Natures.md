@@ -14,8 +14,8 @@ This exercise requires you to write 3 lines:
 * create a new type of nature, called PW, with the following description: "Pressurized Water".
 
 
-### [Previous exercise]()
-### [Next exercise]()
+### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_1_Settings)
+### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_3_Daemons.md)
 
 
 

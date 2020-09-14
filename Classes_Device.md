@@ -1,20 +1,13 @@
 # Device
 
 ## Presentation
-The **device** class regroups all the points of **consumption, production, storage or conversion**. The main role of these object is to manage their energy: they ask or propose some energy and then adapt themselves to the decisions of the [strategy](https://github.com/GAP4HS3/code-one/wiki/Classes_Strategy).
+The **device** class regroups all the appliances **consuming, producing, storing or converting** energy. The main role of these object is to express their needs: they ask or propose some energy and then adapt themselves to the decisions taken by the [strategy](https://github.com/GAP4HS3/code-one/wiki/Classes_Strategy).
+Instantiation of devices is made through the utilisation of [subclasses](/home/tim/PycharmProjects/code-one.wiki/Basic_information_Subclasses). To each type of device (PV panel, dishwasher, heating, battery, etc) corresponds a specific subclass.
 
-This class serves as a basic class gathering generic methods and attributes for devices. 3 different types of devices have been defined: non-controllable devices (devices for an immediate need with no adaptation possible like TV or lights), shiftable devices (devices for a non immediate need, like washing machines) and adjustable devices (devices whose power can be adapted, like heating).
-Then, to each [specific kind of device](https://github.com/GAP4HS3/code-one/wiki/User%5CClasses%5CDevices/_edit) (PV panel, dishwasher, heating, battery, etc) corresponds a specific class (which can be user-defined) which inherits from one the above great types of devices. Thus, it gives to the user the possibility to modify the behavior of the devices. Therefore, the user has to create [profiles](https://github.com/GAP4HS3/code-one/wiki/User%5CData%5CConsumption-profiles) for each device.
+Each device must be attached to an [agent](https://github.com/GAP4HS3/code-one/wiki/Classes_Agent), who represents its owner and is attached to a [aggregator](https://github.com/GAP4HS3/code-one/wiki/Classes_Aggregator). Devices are also attached to [contracts](https://github.com/GAP4HS3/code-one/wiki/Classes_Contract), who rule the interaction between devices and aggregators.
 
-In Device definition, some methods are declared but not defined. It allows to have known methods to call for [world](https://github.com/GAP4HS3/code-one/wiki/World) and the [strategy](https://github.com/GAP4HS3/code-one/wiki/Classes_Strategy), and at the same time, allows the user to adapt the treatment that has to be done.
-
-Each device must be attached to an [agent](https://github.com/GAP4HS3/code-one/wiki/Classes_Agent), who represents its owner and is attached to a [aggregator](https://github.com/GAP4HS3/code-one/wiki/Classes_Aggregator).
-A device instance can represent a lone device or a group of device having the same properties (like a PV plant).
-
-## Programming perspective
-
-### Creation
-Creating a device requires the following information:
+## Creation
+The creation of a device requires the following information:
 * `name`, which corresponds to the `_name` attribute.
 * `contracts`, which corresponds to the values in the `_natures` attribute.
 * `agent`, which corresponds to the `_agent` attribute.
@@ -23,6 +16,13 @@ Creating a device requires the following information:
 * `user_profile_name`, which corresponds to the `_user_profile` attribute.
 * `usage_profile_name`, which corresponds to the `_usage_profile` attribute.
 * `parameters` are optional attribute under the form of a dictionary.
+* `filename` is an optional attribute allowing to change the file the different profiles are taken from.
+
+Example:
+
+    subclasses_dictionary["Device"]["NameOfTheDeviceSubclass"]("name", contract, agent, aggregator, {"user": "profile_name" "device": "profile_name"}, {"parameter": value_of_the_prameter}, "filename")
+
+## Programming perspective
 
 ### Attributes
 * `_name` is the name used in the [catalog](https://github.com/GAP4HS3/code-one/wiki/Classes_Catalog) entries.
@@ -56,7 +56,7 @@ Creating a device requires the following information:
 For each nature in `_natures`, the following entries are created:
 * `name.nature.energy_wanted` is the quantity of energy for a specific nature which is asked or proposed by the device at the current iteration.
 
-* `name.name_of_the_energy.energy_accorded` is the quantity of energy for a specific nature which is delivered or accepted by the strategy to the device at the current iteration.
+* `name.nature.energy_accorded` is the quantity of energy for a specific nature which is delivered or accepted by the strategy to the device at the current iteration.
 
 Note that the quantity asked/proposed for energy X can depends on the quantity asked/proposed for energy Y (co-generation, e.g). Later, assigning a "main energy" for multi-energy devices is considered.
 

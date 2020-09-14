@@ -1,18 +1,35 @@
 # World
 
 ## Presentation
-**World** is the **background of a case**. It is the first object being instantiated and is absolutely necessary.
+**World** is the **background of a case**. It is the first object being instantiated and is absolutely necessary. Each other object in the code is registered in world, who activates them during the run.
+
 It has several important roles:
 * it has a **dictionary for each different type of objects** in the code. It means that it is the only object who know all the other objects;
-* it is responsible for the **general execution of the calculus**, calling methods related to the other objects;
-* it **manages the time** during the calculus.
+* it is responsible for the **general execution of the calculation**, calling methods related to the other objects;
+* it **manages the time** during the calculation.
 
+## Creation
+The creation of a world is made in several steps. The first step is to create the world itself and give it a name.
+
+    world = World("name_of_the_world")
+
+Then, the path to the directory where results of the run will be found is created.
+
+    world.set_directory("path")
+    
+Then, the random seed used to generate random numbers is defined.
+    
+    world.set_random_seed("seed")
+    
+Last, temporal parameters are defined.
+
+    world.set_time(start_date, length_of_a_round, length_of_the_simulation)
 
 ## Programming perspective
 
 ## Attributes
 
-### [Time management](https://github.com/GAP4HS3/code-one/wiki/Time-management)
+### Time management
 * `timestep_value` represents the value of one step of simulation in hours.
 * `time_limit` is the latest step of the simulation
 

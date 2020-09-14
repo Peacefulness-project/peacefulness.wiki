@@ -11,10 +11,10 @@ This exercise requires you to write 3 lines:
 
 * create a contract of 'CurtailmentContract' type, called "elec_contract_curtailment". It is associated with the low voltage electricity nature and with the price manager daemon managing the TOU tariff of the low voltage electricity nature.
 
-* create a contract of 'CooperativeContract' type, called "heat_contract_cooperative". It is associated with the low temperature heat nature and with the price manager daemon managing the TOU tariff of the low temperature heat nature.
+* create a contract of 'CooperativeContract' type, called "heat_contract_cooperative". It is associated with the low temperature heat nature and with the price manager daemon managing the flat tariff of the low temperature heat nature.
 
 
-### [Previous exercise]()
-### [Next exercise]()
+### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_5_Agents)
+### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_7_Aggregators)
 
 

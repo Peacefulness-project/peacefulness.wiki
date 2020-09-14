@@ -14,7 +14,7 @@ This exercise requires you to write 3 lines:
 * create a strategy "LightAutarkyEmergency".
 
 
-### [Previous exercise]()
-### [Next exercise]()
+### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_3_Daemons)
+### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_5_Agents)
 
 

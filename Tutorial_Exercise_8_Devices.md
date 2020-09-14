@@ -8,7 +8,7 @@ Like [daemons](), [strategies]() and [contracts](), each type of device has its 
 
 ### task
 This exercise requires you to write 6 lines:
-* create a device of 'PV' type, called "PV_field". Its contract is an "EgoistContract" contract for the low voltage electricity nature, owned by the agent "producer" and supervised by the aggregator "aggregator_elec". Its technical profile is "standard_field", its surface is 1000 m2 and it is located is "Pau".
+* create a device of 'Photovoltaics' type, called "PV_field". Its contract is an "EgoistContract" contract for the low voltage electricity nature, owned by the agent "producer" and supervised by the aggregator "aggregator_elec". Its technical profile is "standard_field", its surface is 1000 m2 and it is located is "Pau".
 
 * create a device of 'WindTurbine' type, called "wind_turbine". Its contract is a "CurtailmentContract" for the low voltage electricity nature, owned by the agent "producer" and supervised by the aggregator "aggregator_elec". Its technical profile is "standard" and it is located is "Pau".
 
@@ -21,5 +21,5 @@ This exercise requires you to write 6 lines:
 * create a device of 'Heating' type, called "heating". Its contract is a "CooperativeContract" for the low temperature heat nature, owned by the agent "consumer", and supervised by the aggregator "aggregator_heat". Its user profile is "residential" and its technical profile is "house_heat" and is located is "Pau".
 
 
-### [Previous exercise]()
-### [Next exercise]()
+### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/)
+### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/)

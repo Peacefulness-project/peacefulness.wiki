@@ -14,7 +14,7 @@ This exercise requires you to write 3 lines:
 * create an aggregator called "aggregator_heat". It is associated with the low temperature nature, applies the strategy "LightAutarkyEmergency" and owned by the agent "aggregators_owner". Its superior with the general electrical aggregator, its contract is business as usual "EgoistContract", its efficiency is 3.5 and the maximum power is 1 MW.
 
 
-### [Previous exercise]()
-### [Next exercise]()
+### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_6_Contracts)
+### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_8_Devices)
 
 
