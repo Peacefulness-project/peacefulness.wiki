@@ -13,6 +13,6 @@ This exercise requires you to write 3 lines:
 * create an agent called "consumer"
 
 
-### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_5_Agents)
+### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_4_Strategies)
 ### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_6_Contracts)
 
