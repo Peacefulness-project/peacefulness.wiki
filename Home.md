@@ -7,7 +7,6 @@ Contributors (alphabetical order): Dr E. Franquet, Dr S. Gibout, T. Gronier
 
 
 ## Presentation
--->éléments de contexte
 
 PEACEFULNESS is a program designed to perform real-time management of energy grids. Its main principle is its ability to act at the scale of devices, by two means: by delaying the beginning of devices(dishwashers, washing machines,...) or by modulating the power given to them (heating or HVAC). Furthermore, it integrates the notion of contracts: according to the contract they have, consumers and producers are not managed the same way by the supervisor.
 It is able to simulate different energies at the same time and to manage interactions between them.
