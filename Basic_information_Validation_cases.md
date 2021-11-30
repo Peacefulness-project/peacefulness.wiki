@@ -7,6 +7,11 @@ Most of them are a replication of a simple situation, where the feature tested i
 This case checks that, when one agents owns another, balances are reported correctly.
 Two agents are created with an identical background device. One of these agents, called the superior agent, is the owner of the other. Then, this superior agent consumes twice the quantity ot the inferior agent.
 
+## Complex contracts
+This case checks that complex contracts behave as they should. 
+
+Currently, only one contract is tested:
+ - curtailment ramp contract: curtailment contract stores the effort already sustained by the agent to gie him refunds. The amounts of refund increases with effort but decreases along time. The first contract is tested without degradation (to check the increasing effort effect) when the second one is tested with.
 
 ## Contracts flexibility
 This case checks that all the different flexibility options for the contract work well. Several dishwashers are created, only differentiated by their contracts.
@@ -35,7 +40,11 @@ The background device with a TOU prices pays 10c from 23 to 7 and 20c from 7 to 
 The background device with a flat price never pays its energy the same price.
 
 
-## Converters
+## Complex converters
+
+
+
+## Simple converters
 This case checks that converters are working well. There are two aggregators, one electrical and one "heat". There is a background device wanting to consume heat. One converter is placed between the electrical and the heat aggregators and is the only thing able to supply the background device.
 
 Then, the converter must produce exactly the amount of heat consumed by the background device on the heat aggregator side. On the electrical side, the converter must consume 3.6 (its efficiency) less.
@@ -103,6 +112,12 @@ Three natures are tested:
 
 As natures should not behave differently, all the devices must consume the same amount of energy.
 
+## Storage
+This case checks that different storage technologies work well. For each technology, situations are checked: one with and one without degradation other energy stored along the time.
+
+For the moment, 2 technologies are tested:
+- batteries
+- sensible heat storage
 
 ## Subaggregators
 This case checks that aggregators and devices are treated similarly by strategies.

@@ -4,7 +4,7 @@
 ### explanation
 The last step is to start the simulation. It consists in calling a method for world called "start": `world.start()`.
 
-*save/load system is broken for the moment*
+*save/load system is outdated for the moment*
 
 ### task
 This exercise requires you to write 1 line:

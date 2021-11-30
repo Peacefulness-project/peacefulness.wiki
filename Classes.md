@@ -1,7 +1,7 @@
 # Classes
 
 ### Initialization
-In PEACEFULNESS, each case is equivalent to a ["world"](https://github.com/GAP4HS3/code-one/wiki/Classes_World), which is an object containing all others. In a world, all the data needed to be shared by different objects are put into a [catalog](https://github.com/GAP4HS3/code-one/wiki/Classes_Catalog). **Strategys, contracts and devices** are the core classes of PEACEFULNESS. When creating a case, the user has to create the objects in the following order:
+In PEACEFULNESS, each case is equivalent to a ["world"](https://github.com/GAP4HS3/code-one/wiki/Classes_World), which is an object containing all others. In a world, all the data needed to be shared by different objects are put into a [catalog](https://github.com/GAP4HS3/code-one/wiki/Classes_Catalog). **Strategies, contracts and devices** are the core classes of PEACEFULNESS. When creating a case, the user has to create the objects in the following order:
 * parameters: length of the run, time step, seed used for random generation.
 * [agents](https://github.com/GAP4HS3/code-one/wiki/Classes_Agent): agent represent the owner of devices and aggregators. They bear useful information (bills, energy curtailed, etc) but do noy play an active role. 
 * [aggregators](https://github.com/GAP4HS3/code-one/wiki/Classes_Aggregator): aggregators are in charge of applying a strategy to devices ad other aggregators. 

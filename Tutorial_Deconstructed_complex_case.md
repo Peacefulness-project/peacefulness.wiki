@@ -6,29 +6,38 @@ This script must be place at the root of the project.
 ## Settings
 
 ### imports
-The library datetime is the only external library needed in a main. 
+The libraries datetime (to manage dates) and os (to indicate the path to the code) are the only external library needed in a main. 
 
     from datetime import datetime
+    from os import chdir
+
 
 Then come the different objects of the software.
 
-    from src.tools.Utilities import adapt_path
     from src.common.World import World
     from src.common.Nature import Nature
+
+The following import is the pre-defined natures of the software. These natures are those used in the default consumption profiles of the devices and agent profiles.
+    
+    from lib.DefaultNatures.DefaultNatures import *
+    
     from src.common.Agent import Agent
     from src.common.Aggregator import Aggregator
     from src.common.Datalogger import Datalogger
 
-The following import is the pre-defined natures of the software. These natures are those used in the default consumption profiles of the devices and agent profiles.
-
-    # pre-defined natures
-    from lib.DefaultNatures.DefaultNatures import *
-
-The last import concerns subclasses. The function get_subclasses is a dictionary importing automatically all the subclasses defined. It avoids to import them one y one.
-This dictionary is called "subclasses_dictionary".
+The last import concerns subclasses. The function get_subclasses is a dictionary importing automatically all the subclasses defined. It avoids to import them manually one y one.
 
     # all the subclasses are imported in the following dictionary
     from src.tools.SubclassesDictionary import get_subclasses
+
+### Setting of the working repertory and creation of the dictionary containing all subclasses
+
+Then, the working repertory is moved to the root of the project (to make all imports work). It is the only line you may change in this part
+
+    chdir("../../../")
+
+Then, the function get_subclasses() is called and the dictionary is put into a dictionary called here "subclasses_dictionary".
+
     subclasses_dictionary = get_subclasses()
 
 
@@ -44,25 +53,25 @@ Here, we have to choose a directory where results will be written.
     pathExport = "cases/Tutorial/DeconstructedExample/Results"
     world.set_directory(pathExport)  # registration
 
-Here, we choose the [random seed](https://en.wikipedia.org/wiki/Random_seed) used when generating random numbers is needed. The random seed can be a number or a string.
+Here, we choose the [random seed](https://en.wikipedia.org/wiki/Random_seed) used when generating random numbers is needed. The random seed can be a number or a string. It allows to be sure that 2 identical runs give the same results.
 
-    world.set_random_seed("tournesol")
+    world.set_random_seed("sunflower")
 
-Last but not least, we have to set a temporal environment: the length of a time step (in hours), the start date and the number of time step simulated. In the following example, we simulate the whole 2019 year with a time step of 1 hour. The start date has to be given in the datetime format, available in the [datetime library](https://docs.python.org/3.5/library/datetime.html).
+Last but not least, we have to set a temporal environment: the length of a time step (in hours), the start date and the number of time step simulated. In the following example, we simulate the 14th of May in 2019 with a time step of 0.25 hour (15 minutes). The start date has to be given in the datetime format, available in the [datetime library](https://docs.python.org/3.5/library/datetime.html).
 
     start_date = datetime(year=2019, month=1, day=1, hour=0, minute=0, second=0, microsecond=0)  # a start date in the datetime format
     world.set_time(start_date,  # time management: start date
-                   1,  # value of a time step (in hours)
-                   24*365)  # number of time steps simulated
+                   0.25,  # value of a time step (in hours)
+                   24*4)  # number of time steps simulated
 
 ## Model
-Here begins the real case construction. Objects are defined classes by classes in the following order: Strategies, natures, aggregators, contracts, agents, devices, automated generations of dwellings, daemons and dataloggers.
-![](https://user-images.githubusercontent.com/45936732/79547540-5b177300-8094-11ea-8b9b-f882a37847b2.png)
+Here begins the real case construction. Objects are defined classes by classes in the following order: natures, daemons, strategies, agents, contracts, aggregators, devices, automated generations of dwellings and dataloggers.
+![](https://user-images.githubusercontent.com/45936732/144044611-19937803-c0f1-4a1b-89ef-1e195d8523ca.png)
 
 **Note** that when you create strategies, contracts, devices, daemons (and sometimes dataloggers), you are in fact creating subclasses of them. The following way is used to instantiate classes:
 `subclasses["name_of_the_principal_class"]["name_of_the_subclass"](arguments)`
 
-**Note** that, as the software wants to study massive amount of devices, a method to generate them massively is proposed. Meanwhile, it is possible to create them manually, as detailed below. Generally, we generate consumers (thousands dwellings) automatically and producers (wind turbines or PV fields owners) manually.
+**Note** that, as the software wants to study massive amount of devices, a method to generate them massively is proposed. Meanwhile, it is possible to create them manually, as detailed below. Generally, we generate consumers (thousands dwellings) automatically and producers (wind turbines or PV fields) manually.
 
 ### Creation of [natures](https://github.com/GAP4HS3/code-one/wiki/Classes:Nature)
 Here, we instantiate three natures of energy.
@@ -186,46 +195,46 @@ The local electrical grid aggregator has a strategy, who is the national electri
     aggregator_name = "general_aggregator"
     aggregator_elec = Aggregator(aggregator_name, LVE, strategy_elec, local_electrical_grid, aggregator_grid, contract_grid)  # creation of a aggregator
 
-The district heating network  has a strategy, who is the local electrical grid. There, as the connection is made with a heatpump, we need a value for the efficiency ( 1 kWh elec = 3.6 kWh heat) and a maximum power (2 MW).
+The district heating network  has a strategy, who is the local electrical grid. There, as the connection is made with a heatpump, we need a value for the efficiency ( 1 kWh elec = 3.6 kWh heat) and a maximum power (2 MW). Note that in this case, the selling energy value being equal to 0, it is not possible to transform heart into electricity.
 
     # here we create another aggregator dedicated to heat, under the order of the local electrical grid
     aggregator_name = "Local_DHN"
-    aggregator_heat = Aggregator(aggregator_name, LTH, strategy_heat, DHN_manager, aggregator_elec, cooperative_contract_elec, 3.6, 2000)  # creation of a aggregator
+    aggregator_heat = Aggregator(aggregator_name, LTH, strategy_heat, DHN_manager, aggregator_elec, cooperative_contract_elec, 3.6, {"buying": 2000, "selling": 0})  # creation of a aggregator
 
 ### Manual creation of [devices](https://github.com/GAP4HS3/code-one/wiki/Classes:Device)
 Devices are quite complex to instantiate. First, they need a name, a contract and an aggregator.
 Then, it needs two different profiles, specific to the device subclass: a user profile, modelling the habits of the owner of the device, and a technical profile, modelling the characteristics of the device itself. These profiles can be found in the same directory as the subclass itself (lib/Subclasses/Device/NameOfTheSubclass).
-Lastly, some subclasses require parameters. As an example, a surface is needed to create PV panels.
-**Note** that if your device is related to several energies, it needs one aggregator per energy.
+Lastly, some subclasses require parameters. As an example, a surface is needed to create PV panels. All these parameters, ofr each subclass, are presented [here](https://github.com/GAP4HS3/code-one/wiki/Basic_information_Subclasses).
+**Note** that if your device is related to several energies, it needs one aggregator and one contract per energy.
 
     PV_field = subclasses_dictionary["Device"]["PV"]("PV_field", BAU_elec, PV_producer, aggregator_elec, "ECOS", "ECOS_field", {"surface": 2500, "location": "Pau"})  # creation of a photovoltaic panel field
     
     wind_turbine = subclasses_dictionary["Device"]["WindTurbine"]("wind_turbine", cooperative_contract_elec, WT_producer, aggregator_elec, "ECOS", "ECOS", {"location": "Pau"})  # creation of a wind turbine
     
-    heat_production = subclasses_dictionary["Device"]["DummyProducer"]("heat_production", cooperative_contract_heat, DHN_producer, aggregator_heat, "ECOS", "ECOS")  # creation of a heat production unit
+    heat_production = subclasses_dictionary["Device"]["DummyProducer"]("heat_production", cooperative_contract_heat, DHN_producer, aggregator_heat, {"device": "heat"}, {"max_power": 1000})  # creation of a heat production unit
 
 
 ### [Automated creation of agents](https://github.com/GAP4HS3/code-one/wiki/Agent-Generation), with their own contracts and devices
 In order to create easily several thousands of dwellings, we created "agent templates". In these templates is specified the devices owned by the agent and the contracts attached to them.
-First, you need to specify the number of agents and the path to the template you have chosen (some are proposed in lib/AgentTemplates). Then, you need to specify the aggregators to which each device is linked: exactly one aggregator is needed per nature. Last, you have to specify to which range of price the contract is attached.
+First, you need to give a name to the series of agent, to specify the number of agents and the path to the template you have chosen (some are proposed in lib/AgentTemplates). Then, you need to specify the aggregators to which each device is linked: exactly one aggregator is needed per nature. Last, you have to specify to which range of price the contract is attached.
 
 In the following example, 9 different agent templates are used. Each block corresponds to a different kind of contract.
 In each block, three different agents are considered: a people living alone in a flat, 2 people living together in a flat and 5 people living in a house.
 
     # BAU contracts
-    world.agent_generation(165, "cases/TutorialAndExamples/agent_templates/AgentGitHub_1_BAU.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
-    world.agent_generation(330, "cases/TutorialAndExamples/agent_templates/AgentGitHub_2_BAU.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
-    world.agent_generation(165, "cases/TutorialAndExamples/agent_templates/AgentGitHub_5_BAU.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
+    world.agent_generation("A1BAU", 165, "cases/Tutorial/DeconstructedExample/agent_templates/AgentGitHub_1_BAU.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat}, {"outdoor_temperature_daemon": outdoor_temperature_daemon, "cold_water_temperature_daemon": water_temperature_daemon})
+    world.agent_generation("A2BAU", 330, "cases/Tutorial/DeconstructedExample/agent_templates/AgentGitHub_2_BAU.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat}, {"outdoor_temperature_daemon": outdoor_temperature_daemon, "cold_water_temperature_daemon": water_temperature_daemon})
+    world.agent_generation("M5BAU", 165, "cases/Tutorial/DeconstructedExample/agent_templates/AgentGitHub_5_BAU.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat}, {"outdoor_temperature_daemon": outdoor_temperature_daemon, "cold_water_temperature_daemon": water_temperature_daemon})
     
     # DLC contracts
-    world.agent_generation(200, "cases/TutorialAndExamples/agent_templates/AgentGitHub_1_DLC.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
-    world.agent_generation(400, "cases/TutorialAndExamples/agent_templates/AgentGitHub_2_DLC.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
-    world.agent_generation(200, "cases/TutorialAndExamples/agent_templates/AgentGitHub_5_DLC.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
+    world.agent_generation("A1Coop", 200, "cases/Tutorial/DeconstructedExample/agent_templates/AgentGitHub_1_DLC.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat}, {"outdoor_temperature_daemon": outdoor_temperature_daemon, "cold_water_temperature_daemon": water_temperature_daemon})
+    world.agent_generation("A2Coop", 400, "cases/Tutorial/DeconstructedExample/agent_templates/AgentGitHub_2_DLC.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat}, {"outdoor_temperature_daemon": outdoor_temperature_daemon, "cold_water_temperature_daemon": water_temperature_daemon})
+    world.agent_generation("M5Coop", 200, "cases/Tutorial/DeconstructedExample/agent_templates/AgentGitHub_5_DLC.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat}, {"outdoor_temperature_daemon": outdoor_temperature_daemon, "cold_water_temperature_daemon": water_temperature_daemon})
     
     # Curtailment contracts
-    world.agent_generation(135, "cases/TutorialAndExamples/agent_templates/AgentGitHub_1_curtailment.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
-    world.agent_generation(270, "cases/TutorialAndExamples/agent_templates/AgentGitHub_2_curtailment.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
-    world.agent_generation(135, "cases/TutorialAndExamples/agent_templates/AgentGitHub_5_curtailment.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat})
+    world.agent_generation("A1Curt", 135, "cases/Tutorial/DeconstructedExample/agent_templates/AgentGitHub_1_curtailment.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat}, {"outdoor_temperature_daemon": outdoor_temperature_daemon, "cold_water_temperature_daemon": water_temperature_daemon})
+    world.agent_generation("A2Curt", 270, "cases/Tutorial/DeconstructedExample/agent_templates/AgentGitHub_2_curtailment.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat}, {"outdoor_temperature_daemon": outdoor_temperature_daemon, "cold_water_temperature_daemon": water_temperature_daemon})
+    world.agent_generation("M5Curt", 135, "cases/Tutorial/DeconstructedExample/agent_templates/AgentGitHub_5_curtailment.json", [aggregator_elec, aggregator_heat], {"LVE": price_manager_elec_TOU, "LTH": price_manager_heat}, {"outdoor_temperature_daemon": outdoor_temperature_daemon, "cold_water_temperature_daemon": water_temperature_daemon})
 
 
 ### Creation of [dataloggers](https://github.com/GAP4HS3/code-one/wiki/Classes:Datalogger)
@@ -261,6 +270,3 @@ If you want, you can save the world you've created using the [save command](http
 Starting a simulation consists only in calling a method of world.
 
     world.start()
-
-What happens during a round is explained [here](https://github.com/GAP4HS3/code-one/wiki/Progress-of-a-round)
-

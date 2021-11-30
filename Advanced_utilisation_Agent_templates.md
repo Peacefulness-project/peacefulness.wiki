@@ -8,7 +8,7 @@ Each dwelling is equivalent to an [agent](https://github.com/GAP4HS3/code-one/wi
 ## Using pre-defined templates
 The following line is required to use a template:
 
-    world.agent_generation(quantity, "relative_path", [aggregators], {"nature_name": price_manager_daemon})
+    world.agent_generation("root_name", quantity, "relative/path", [aggregators], {"nature_name": price_manager_daemon}, {"daemon_name": daemon})
 
 
 ## Creating a template
@@ -30,12 +30,6 @@ The following piece of code is an example of template
     
       "composition": {
         "Background": [{"name": "Background", "data_profiles": {"user": "ECOS", "device": "ECOS_5"}, "quantity": [1,1], "contract": "LVE_BAU"}],
-        
-      "contracts": {
-        "LVE_BAU":  {"nature_name": "LVE", "contract_subclass": "EgoistContract"},
-        "LTH_BAU":  {"nature_name": "LTH", "contract_subclass": "EgoistContract"}
-      },
-    
         "WashingMachine": [{"name": "WashingMachine", "data_profiles": {"user": "ECOS_1", "device": "ECOS"}, "quantity": [1,1], "contract": "LVE_BAU"}],
         "Dryer": [{"name": "Dryer", "data_profiles": {"user": "family", "device": "medium_consumption"}, "quantity": [1,1], "contract": "LVE_BAU"}],
     
@@ -49,6 +43,11 @@ The following piece of code is an example of template
         "PV": [{"name": "PV", "data_profiles": {"device": "standard"}, "quantity": [1,1], "contract": "LVE_BAU", "parameters": {"surface": 5, "location":  "Pau"}}],
         "SolarThermalCollector": [{"name": "SolarThermalCollector", "data_profiles": {"device": "standard"}, "quantity": [1,1], "contract": "LTH_BAU", "parameters": {"surface": 1, "location":  "Pau"}}]
       }
+        
+      "contracts": {
+        "LVE_BAU":  {"nature_name": "LVE", "contract_subclass": "EgoistContract"},
+        "LTH_BAU":  {"nature_name": "LTH", "contract_subclass": "EgoistContract"}
+      },
     }
 
 

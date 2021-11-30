@@ -23,16 +23,11 @@
 
 [An explanation of how devices profiles work and how to create them](https://github.com/GAP4HS3/code-one/wiki/Advanced_utilisation_Device_profiles)
 
-[An explanation of how agent templates work and how to create them](https://github.com/GAP4HS3/code-one/wiki/Advanced_utilisation_Agents_templates)
+[An explanation of how agent templates work and how to create them](https://github.com/GAP4HS3/code-one/wiki/Advanced_utilisation_Agent_templates)
 
 [An explanation of data files of daemons work and how to create them](https://github.com/GAP4HS3/code-one/wiki/Advanced_utilisation_Daemons_data_files)
 
-## Code description
-### Or an extensive description of classes and of the progress of a run
 
-[A description of the classes](https://github.com/GAP4HS3/code-one/wiki/Classes)
-
-[A description of our main algorithm with code](https://github.com/GAP4HS3/code-one/wiki/Code_description_Progress_of_a_round)
 
 
 

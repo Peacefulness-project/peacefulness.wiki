@@ -2,7 +2,7 @@
 ## Presentation
 An **agent** represents the **owner of [devices](https://github.com/GAP4HS3/code-one/wiki/Classes_Device) and [aggregators](https://github.com/GAP4HS3/code-one/wiki/Classes_Aggregator)**, like people, enterprises, institutions, etc. Agents can also "own" other agents: it allows to represent the hierarchical structure of some organisations (like universities "owning" laboratories).
 An agent can own devices, aggregators and agents using **different [energy natures](https://github.com/GAP4HS3/code-one/wiki/Classes_Nature)**.\
-They do not play an active role but are useful to get meaningful data like the money spent by a housing or the energy produced by a renewable company owning multiple means of production.
+They do not play an active role but are useful to get meaningful data like the money spent by a housing or the energy produced by a renewable company owning multiple units of production.
 
 ## Creation
 The creation of an agent requires the following information:

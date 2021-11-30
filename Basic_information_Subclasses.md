@@ -626,10 +626,11 @@ Its arguments are the following:
 * agent: the owner of this device
 * aggregator: the aggregator responsible for this device
 * technical_profile_name: the profile corresponding to the technical characteristics of the device
+* max_power: the maximum power this production unit can reach, in kW. The code adapts this power to the time step of the run.
 * filename is an optional attribute allowing to change the file the different profiles are taken from.
 
 
-    subclasses_dictionary["Device"]["DummyProducer"]("name", contract, agent, aggregator, {"device": "technical_profile_name"}, "filename")
+    subclasses_dictionary["Device"]["DummyProducer"]("name", contract, agent, aggregator, {"device": "technical_profile_name"}, {"max_power": power}, "filename")
 
 "device" profiles available: ECOS.
 
