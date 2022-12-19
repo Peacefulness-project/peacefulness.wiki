@@ -19,7 +19,6 @@ PEACEFULNESS is able to simulate **multi-energy grids**, including **several tho
 
 ### not added yet
 Are scheduled:
-* storage: storage devices are a must-have in smart grids, as they are a way to reduce the problem caused by renewable energy plants.
 * forecasting: integrating a forecaster in our supervisors would allow them to do far smarter choices.
 
 
