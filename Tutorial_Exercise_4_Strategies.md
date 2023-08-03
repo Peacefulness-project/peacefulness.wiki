@@ -11,7 +11,7 @@ This exercise requires you to write 3 lines:
 
 * create a strategy "AlwaysSatisfied".
 
-* create a strategy "LightAutarkyEmergency".
+* create a strategy "LightAutarkyFullButFew" with the get_emergency priority.
 
 
 ### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_3_Daemons)

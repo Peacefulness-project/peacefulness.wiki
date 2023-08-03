@@ -6,16 +6,15 @@ This script must be place at the root of the project.
 ## Settings
 
 ### imports
-The libraries datetime (to manage dates) and os (to indicate the path to the code) are the only external library needed in a main. 
+The libraries datetime (to manage dates) is the only external library needed in a main. 
 
     from datetime import datetime
-    from os import chdir
 
 
 Then come the different objects of the software.
 
     from src.common.World import World
-    from src.common.Nature import Nature
+    from src.common.Strategy import *
 
 The following import is the pre-defined natures of the software. These natures are those used in the default consumption profiles of the devices and agent profiles.
     
@@ -30,12 +29,7 @@ The last import concerns subclasses. The function get_subclasses is a dictionary
     # all the subclasses are imported in the following dictionary
     from src.tools.SubclassesDictionary import get_subclasses
 
-### Setting of the working repertory and creation of the dictionary containing all subclasses
-
-Then, the working repertory is moved to the root of the project (to make all imports work). It is the only line you may change in this part
-
-    chdir("../../../")
-
+### Creation of the dictionary containing all subclasses
 Then, the function get_subclasses() is called and the dictionary is put into a dictionary called here "subclasses_dictionary".
 
     subclasses_dictionary = get_subclasses()
@@ -138,7 +132,7 @@ First, we create the strategies. In our case, we manage 2 aggregators: a distric
     strategy_elec = subclasses_dictionary["Strategy"]["AlwaysSatisfied"]()
     
     # the heat strategy
-    strategy_heat = subclasses_dictionary["Strategy"]["SubaggregatorHeatEmergency"]()
+    strategy_heat = subclasses_dictionary["Strategy"]["LightAutarkyFullButFew"](get_emergency)
 
 Moreover, as the local electrical grid is connected to the national electrical grid, we need to create a strategy representing this national electrical grid.
     
