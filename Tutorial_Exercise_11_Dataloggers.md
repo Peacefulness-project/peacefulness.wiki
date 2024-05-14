@@ -2,7 +2,7 @@
 ### cases/Tutorial/BasicTutorial/exercises/Tutorial_10_Dataloggers.py
 
 ### explanation
-The penultimate step is to create [dataloggers](https://github.com/GAP4HS3/code-one/wiki/Classes_Datalogger). Datloggers export data in a ".txt" format and are also in charge of preformating graphs. 
+The penultimate step is to create [dataloggers](https://github.com/GAP4HS3/code-one/wiki/Classes_Datalogger). Dataloggers export data in a ".txt" format and are also in charge of preformating graphs. 
 
 #### Key export
 Both the datalogger class and subclasses are used when creating a case. Same as in the previous exercises, dataloggers subclasses can be found [there](https://github.com/GAP4HS3/code-one/wiki/Basic_information_Subclasses) and need different arguments one from another: `subclasses_dictionary["Device"]["NameOfTheDataloggerSubclass"](period, graph_options)`.
@@ -66,7 +66,7 @@ This exercise require you to write 24 lines:
 * add to the datalogger "consumer_datalogger_4" the key "consumer.LTH.energy_bought" as a "Y2" series, with "$\mathcal{C}$" as a legend and with a graph style "points"
 
 
-### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_9_Automated_generation)
-### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_11_Launch_simulations_save_load_case)
+### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_10_Forecasters)
+### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_12_Launch_simulations_save_load_case)
 
 

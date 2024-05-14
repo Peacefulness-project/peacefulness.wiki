@@ -14,5 +14,5 @@ This exercise requires you to write 1 line:
 
 
 ### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_8_Devices)
-### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_10_Dataloggers)
+### [Next exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_10_Forecasters)
 

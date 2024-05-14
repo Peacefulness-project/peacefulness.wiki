@@ -17,8 +17,9 @@ The exercises pages:
 * [Aggregators](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_7_Aggregators)
 * [Devices](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_8_Devices)
 * [Automated generation](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_9_Automated_generation)
-* [Datalogger](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_10_Dataloggers)
-* [Launch a simulation and save/load a case](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_11_Launch_simulations_save_load_case)
+* [Forecaster](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_10_Forecasters)
+* [Datalogger](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_11_Dataloggers)
+* [Launch a simulation and save/load a case](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_12_Launch_simulations_save_load_case)
 
 
 
