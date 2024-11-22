@@ -18,7 +18,7 @@ This exercise requires you to write 6 lines:
 
 * create a device of 'HotWaterTank' type, called "hot_water_tank". Its contract is a "CooperativeContract" for the low temperature heat nature, owned by the agent "consumer" and supervised by the aggregator "aggregator_heat". Its user profile is "family" and its technical profile is "family_heat".
 
-* create a device of 'Heating' type, called "heating". Its contract is a "CooperativeContract" for the low temperature heat nature, owned by the agent "consumer", and supervised by the aggregator "aggregator_heat". Its user profile is "residential" and its technical profile is "house_heat" and is located is "Pau".
+* create a device of 'Heating' type, called "heating". Its contract is a "CooperativeContract" for the low temperature heat nature, owned by the agent "consumer", and supervised by the aggregator "aggregator_heat". Its user profile is "residential", its technical profile is "house_heat", it is located is "Pau" and its initial temperature is 15°C.
 
 
 ### [Previous exercise](https://github.com/GAP4HS3/code-one/wiki/Tutorial_Exercise_7_Aggregators)
